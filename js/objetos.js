@@ -187,7 +187,7 @@ CAJA_IMG.src = CAJA.archivo;
 // tamaño de la caja: en PC, igual que el fondo; en celular, como la caja anterior
 function cajaEscala(){
   const fp = fondoPC(); if(fp) return fp.k;
-  const fc = fondoCel(); if(fc) return CAJA_FONDO_CEL.escala*fc.k;
+  const fc = fondoCel(); if(fc) return CAJA_FONDO_CEL.escala*fc.u;
   return 100*G*depth(box.y) / CAJA.anchoFrente;
 }
 // a qué altura queda sentado un gato dentro de la caja

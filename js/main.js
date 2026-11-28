@@ -57,6 +57,7 @@ function heartPath(g, x, y, s){
 function render(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.drawImage(bgC, 0, 0, W, H);
+  dibujarLuces();   // brillo de las lucecitas del fondo
 
   const items = [];
   for(const c of cats) if(!c.hidden) items.push({ k: catKey(c), f: () => drawCatWorld(c) });

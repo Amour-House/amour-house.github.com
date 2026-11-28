@@ -22,7 +22,9 @@ function layout(){
   W = window.innerWidth; H = window.innerHeight;
   cv.width = W*DPR; cv.height = H*DPR;
   G = clamp(Math.min(W/1250, H/780), .5, 1.4);
-  floorTop = H*.5; floorBot = Math.min(H*.9, H-95); walkTop = floorTop + 16*G;
+  floorTop = H*.5; floorBot = Math.min(H*.9, H-95);
+  const fpPiso = fondoPC(); if(fpPiso) floorTop = clamp(fpPiso.muro + 2, H*.35, floorBot - 80);   // en PC el piso empieza donde termina la pared del dibujo
+  walkTop = floorTop + 16*G;
   const fy = f => floorTop + (floorBot-floorTop)*f;
 
   tree.x = W*.86; tree.y = fy(.36);
@@ -36,7 +38,7 @@ function layout(){
   // la caja: en PC va donde está dibujada sobre el fondo; en celular, a la izquierda
   const fp = fondoPC(), fc = fondoCel();
   if(fp){ box.x = fp.x + CAJA.enFondo[0]*fp.k; box.y = fp.y + CAJA.enFondo[1]*fp.k; }
-  else if(fc){ box.x = fc.x + CAJA_FONDO_CEL.en[0]*fc.k; box.y = fc.y + CAJA_FONDO_CEL.en[1]*fc.k; }
+  else if(fc){ box.x = fc.x + CAJA_FONDO_CEL.en[0]*fc.u; box.y = fc.y + CAJA_FONDO_CEL.en[1]*fc.u; }
   else { box.x = W*.11; box.y = fy(.7); }
   box.x = clamp(box.x, 60, W-60); box.y = clamp(box.y, walkTop + 20, floorBot);
   Object.assign(spotById('box'), {x:box.x, y:box.y, z:cajaAlturaGato(), ay:box.y+2, appr:70});
@@ -87,8 +89,9 @@ const MUEBLES_CEL = {
 };
 const LINEA_MURO = 548;   // altura (en el lienzo) donde termina la pared y empieza el piso
 
-/* Celular con FondoMobile.png: posiciones copiadas de la imagen de referencia,
-   en píxeles de FondoMobile.png (1080x2400). Así calzan con el fondo en cualquier celular.
+/* Celular con FondoMobile: posiciones copiadas de la imagen de referencia, medidas
+   sobre un fondo de 1080x2400. Si FondoMobile tiene otro tamaño (por ejemplo 720x1600),
+   se ajustan solas. Así calzan con el fondo en cualquier celular.
    ancla:  punto de la imagen del mueble (lienzo 1920x1080) que se usa para ubicarlo
    en:     dónde va ese punto sobre FondoMobile.png
    escala: tamaño (1 = igual que en el lienzo de 1920x1080)
@@ -102,10 +105,10 @@ const MUEBLES_FONDO_CEL = {
 const CAJA_FONDO_CEL = { en:[773, 1545], escala:.985 };   // centro de abajo del frente de la caja
 // platos en celular: tipo, dónde va el centro de abajo y ancho, en FondoMobile.png
 const PLATOS_FONDO_CEL = [
-  { tipo:'food',  en:[645, 1925], ancho:120 },
-  { tipo:'food',  en:[885, 2108], ancho:150 },
-  { tipo:'water', en:[204, 1920], ancho:146 },
-  { tipo:'water', en:[278, 2093], ancho:171 },
+  { tipo:'food',  en:[623, 1817], ancho:119 },   // encima de los platos dibujados en FondoMobile.jpg
+  { tipo:'food',  en:[863, 2000], ancho:147 },
+  { tipo:'water', en:[182, 1811], ancho:143 },
+  { tipo:'water', en:[255, 1985], ancho:168 },
 ];
 // devuelve el fondo solo si es FondoMobile.png (en celular)
 function fondoCel(){ const fi = fondoImg(); return fi && fi.img === FONDO_CEL ? fi : null; }
@@ -115,8 +118,8 @@ function transformarMueble(grupo){
   const fp = fondoPC(); if(fp) return { ox:fp.x, oy:fp.y, s:fp.k };
   const fc = fondoCel(), R = MUEBLES_FONDO_CEL[grupo];
   if(fc && R){
-    const s = R.escala*fc.k;
-    return { ox:fc.x + R.en[0]*fc.k - R.ancla[0]*s, oy:fc.y + R.en[1]*fc.k - R.ancla[1]*s, s, suelo:fc.y + R.suelo*fc.k };
+    const s = R.escala*fc.u;
+    return { ox:fc.x + R.en[0]*fc.u - R.ancla[0]*s, oy:fc.y + R.en[1]*fc.u - R.ancla[1]*s, s, suelo:fc.y + R.suelo*fc.u };
   }
   const fi = fondoImg(), M = MUEBLES_CEL[grupo]; if(!fi || !M) return null;
   const s = G*MUEBLES_CEL.escala;
@@ -139,8 +142,8 @@ function colocarMuebles(){
     for(const b of bowls){
       const lista = PLATOS_FONDO_CEL.filter(p => p.tipo === b.kind), P = lista[usados[b.kind]++];
       if(!P){ b.off = true; continue; }
-      b.x = fc.x + P.en[0]*fc.k; b.y = fc.y + P.en[1]*fc.k;
-      b.sCel = P.ancho/PLATO[b.kind].anchoDibujo*fc.k;
+      b.x = fc.x + P.en[0]*fc.u; b.y = fc.y + P.en[1]*fc.u;
+      b.sCel = P.ancho/PLATO[b.kind].anchoDibujo*fc.u;
     }
     return;
   }
@@ -155,16 +158,46 @@ function colocarMuebles(){
   }
 }
 
+/* ── Luces de la guirnalda (solo PC) ──
+   Posición de cada ampolleta en Fondo.png (1920x1080). Cada una brilla y titila a su ritmo. */
+const LUCES = [[21,82],[64,70],[105,48],[138,18],[165,34],[201,58],[252,71],[307,70],[350,58],[394,40],[429,20],[461,38],[497,62],[535,74],[578,80],[628,75],[673,60],[714,33],[756,26],[798,47],[841,56],[896,52],[939,29],[978,28],[1021,52],[1076,56],[1119,47],[1160,26],[1203,33],[1243,60],[1289,75],[1339,80],[1382,74],[1420,62],[1456,38],[1488,20],[1523,40],[1566,58],[1609,70],[1665,70],[1716,58],[1752,34],[1779,18],[1811,48],[1853,70],[1896,82]];
+const BRILLO = { tamano:34, fuerza:.75, velocidad:1.6 };   // tamaño del halo (px del lienzo), intensidad y rapidez del titileo
+const _halo = document.createElement('canvas');
+(function(){
+  _halo.width = _halo.height = 128; const g = _halo.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,236,170,1)'); gr.addColorStop(.18, 'rgba(255,214,120,.75)');
+  gr.addColorStop(.5, 'rgba(255,180,80,.22)'); gr.addColorStop(1, 'rgba(255,160,60,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+})();
+function dibujarLuces(){
+  const fp = fondoPC(); if(!fp) return;
+  const r = BRILLO.tamano*fp.k;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for(let i = 0; i < LUCES.length; i++){
+    const [x, y] = LUCES[i];
+    // titileo suave + de vez en cuando un destello
+    const t = time*BRILLO.velocidad + i*2.39;
+    let a = .55 + .3*Math.sin(t) + .15*Math.sin(t*2.7 + i);
+    a *= BRILLO.fuerza;
+    const rr = r*(.9 + .15*Math.sin(t*1.3));
+    ctx.globalAlpha = clamp(a, 0, 1);
+    ctx.drawImage(_halo, fp.x + x*fp.k - rr, fp.y + y*fp.k - rr, rr*2, rr*2);
+  }
+  ctx.restore();
+}
+
 /* El fondo dibujado cubre toda la pantalla (en celular se ve la parte del centro).
    fondoImg(): escala y esquina de la imagen, en PC y en celular.
    fondoPC():  lo mismo, pero solo en PC (ahí los muebles van donde están dibujados). */
-/* Fondo para celular (Imagenes/FondoMobile.png, vertical). Si no carga, en celular
+/* Fondo para celular (Imagenes/FondoMobile.jpg, vertical). Si no carga, en celular
    se usa la parte del centro de Fondo.png. */
 const FONDO_CEL = new Image();
-const LINEA_MURO_CEL = 1170;     // altura (en FondoMobile.png) donde termina la pared y empieza el piso
+const LINEA_MURO_CEL = 1170;     // altura donde termina la pared y empieza el piso (medida en 1080x2400)
+const ANCHO_BASE_CEL = 1080;     // ancho con el que están medidas las posiciones de celular
 const CENTRO_FONDO_CEL = 1150;   // si no hay FondoMobile: qué parte de Fondo.png se ve en celular
 FONDO_CEL.onload = () => { if(W) layout(); };
-FONDO_CEL.src = 'Imagenes/FondoMobile.png';
+FONDO_CEL.src = 'Imagenes/FondoMobile.jpg';
 
 function fondoImg(){
   const cel = W < ANCHO_MIN_PC, usarCel = cel && FONDO_CEL.complete && FONDO_CEL.naturalWidth;
@@ -174,8 +207,10 @@ function fondoImg(){
   const k = Math.max(W / iw, H / ih);
   let x = (W - iw*k)/2;
   if(cel && !usarCel) x = clamp(W/2 - CENTRO_FONDO_CEL*k, W - iw*k, 0);
-  const y = (H - ih*k)/2;
-  return { img, k, x, y, muro: y + (usarCel ? LINEA_MURO_CEL : LINEA_MURO)*k };
+  // en PC el fondo va pegado arriba (si sobra, se recorta abajo) para que siempre se vean las luces
+  const y = cel ? (H - ih*k)/2 : 0;
+  const u = usarCel ? k*iw/ANCHO_BASE_CEL : k;   // u: píxeles de pantalla por cada píxel de las medidas de celular
+  return { img, k, u, x, y, muro: y + (usarCel ? LINEA_MURO_CEL*u : LINEA_MURO*k) };
 }
 function fondoPC(){ return W >= ANCHO_MIN_PC ? fondoImg() : null; }
 FONDO_PC.src = 'Imagenes/Fondo.png';

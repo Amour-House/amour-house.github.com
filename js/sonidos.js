@@ -37,7 +37,7 @@ function guardarVolumen(){
 function pintarBarrita(r, v){ if(r){ r.value = v; r.style.setProperty('--lleno', v + '%'); } }
 function actualizarPanelVolumen(){
   const b = document.getElementById('btnMusica');
-  if(b) b.textContent = (volMusica === 0 && volGatos === 0) ? '🔇' : (volMusica + volGatos < 100 ? '🔉' : '🔊');
+  if(b) b.classList.toggle('silenciado', volMusica === 0 && volGatos === 0);   // ícono más suave si todo está en cero
   pintarBarrita(document.getElementById('volMusica'), volMusica);
   pintarBarrita(document.getElementById('volGatos'), volGatos);
 }

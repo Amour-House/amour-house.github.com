@@ -35,7 +35,9 @@
   .toolbar button:hover{transform:translateY(-2px)}
   .toolbar button:active{transform:translateY(1px)}
   .toolbar button.active{background:var(--gold)}
-  .toolbar .ico{font-size:18px;line-height:1}
+  .toolbar .ico{width:20px;height:20px;object-fit:contain;display:block;pointer-events:none}
+  .btn-musica .ico{width:24px;height:24px;object-fit:contain;display:block;pointer-events:none;transition:opacity .15s}
+  .btn-musica.silenciado .ico{opacity:.35}
   .toolbar .sep{width:2px;background:var(--ink);opacity:.2;margin:4px 2px}
 
 
@@ -80,6 +82,7 @@
 
   @media (max-width:760px){
     .toolbar .lbl{display:none}
+    .toolbar .ico{width:24px;height:24px}
     .volumen{top:12px;right:12px}
     .btn-musica{width:44px;height:44px;font-size:20px}
     .panel-volumen{min-width:210px}
