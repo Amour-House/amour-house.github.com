@@ -26,6 +26,23 @@ const CAT_DEFS = [
     p:{energy:1.2,hunger:1,social:1.1,sleepy:1,vocal:1.8,playful:1.3},   // vocal: qué tan seguido maúlla (Billie Jean es conversadora)
     tags:['Blanco y negro','Elegante'],
     edad:'1 año', foto:'Portraits/BillieJeanPortrait.png' },
+  { name:'Zyra', desc:'Atigrada de ojos verdes enormes. Curiosa y siempre atenta a todo.',
+    base:'#c9998a', pattern:'tabby', c2:'#5a3a2e', eyes:['#8fd16a','#8fd16a'], ear:'pointy',
+    size:1, head:1.15, leg:1,
+    p:{energy:1.1,hunger:1,social:1.2,sleepy:1,vocal:1,playful:1.2},
+    tags:['Atigrada','Curiosa'],
+    foto:'Portraits/ZyraPortrait.jpg' },
+  { name:'Newen', desc:'Gris con pecho blanco y una mirada única. Tranquilo, pero valiente.',
+    base:'#a59b90', pattern:'bicolor', c2:'#ffffff', eyes:['#8fd16a','#8fd16a'], ear:'pointy',
+    size:1, head:1.15, leg:1,
+    p:{energy:1.1,hunger:1,social:1.2,sleepy:1.1,vocal:1,playful:1.2},
+    tags:['Gris','Tranquilo'],
+    foto:'Portraits/NewenPortrait.jpg' },
+  { name:'Merlot', desc:'Negrito como la noche y de ojos verde limón. Misterioso, pero muy cariñoso.',
+    base:'#1c1c1c', pattern:'solid', c2:'#1c1c1c', eyes:['#cfe36a','#cfe36a'], ear:'pointy',
+    size:1, head:1.15, leg:1,
+    p:{energy:1.2,hunger:1.1,social:1.3,sleepy:1,vocal:1,playful:1.3},
+    tags:['Negro','Cariñoso'] },
 ];
 
 /* Forma de la cabeza y orejas (se calcula una vez por gato) */

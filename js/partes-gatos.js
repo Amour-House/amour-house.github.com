@@ -55,6 +55,9 @@ const PLANTILLA = {
 const BOCAS = {
   'Boca01': { cerrada:'Boca01-cerrada.png', abierta:'Boca01-abierta.png', centro:[15, 13] },
   'Boca02': { cerrada:'Boca02-cerrada.png', abierta:'Boca02-abierta.png', centro:[21, 13] },
+  'Boca03': { cerrada:'Boca03-cerrada.png', abierta:'Boca03-abierta.png', centro:[14, 14] },
+  'Boca04': { cerrada:'Boca04-cerrada.png', abierta:'Boca04-abierta.png', centro:[14, 14] },
+  'Boca05': { cerrada:'Boca05-cerrada.png', abierta:'Boca05-abierta.png', centro:[13, 15] },
 };
 const CARPETA_BOCAS = 'gatos/Bocas/';
 
@@ -102,6 +105,48 @@ const PIEZAS_GATOS = {
     patas:{ arriba:[36, 20], pie:[36, 133] },
     cola: { base:[93, 162], rigida:true }
   }, 
+
+  // Zyra: misma plantilla y escala que Lechuga y Billie Jean.
+  'Zyra': { carpeta:'gatos/Zyra/', tamano:0.78, patasDetras:true,
+    torso:  { centro:[132, 78], hombro:[149, 124], cadera:[121, 120],
+              hombroLejos:[222, 111], caderaLejos:[37, 106], cuello:[188, 46], cola:[35, 50] },
+    cabeza: { cuello:[57, 148], centro:[97, 89], orejaAtras:[48, 75], orejaAdelante:[149, 86],
+              ojoCerca:[103, 88], ojoLejos:[103, 88], boca:[109, 128] },
+    orejaAtras:    { base:[47, 133], angulo:0 },
+    orejaAdelante: { base:[52, 131], angulo:0 },
+    ojo:  { centro:[77, 38], unico:true, cerrado:'ojo-cerrado.png' },
+    boca: { estilo:'Boca03' },
+    patas:{ arriba:[36, 20], pie:[36, 133] },
+    cola: { base:[93, 162], rigida:true }
+  },
+
+  // Newen: misma plantilla y escala que los demás.
+  'Newen': { carpeta:'gatos/Newen/', tamano:0.78, patasDetras:true,
+    torso:  { centro:[132, 78], hombro:[149, 124], cadera:[121, 120],
+              hombroLejos:[222, 111], caderaLejos:[37, 106], cuello:[188, 46], cola:[35, 50] },
+    cabeza: { cuello:[57, 148], centro:[97, 89], orejaAtras:[48, 75], orejaAdelante:[149, 86],
+              ojoCerca:[103, 88], ojoLejos:[103, 88], boca:[108, 128] },
+    orejaAtras:    { base:[47, 133], angulo:0 },
+    orejaAdelante: { base:[52, 138], angulo:0 },
+    ojo:  { centro:[77, 38], unico:true, cerrado:'ojo-cerrado.png' },
+    boca: { estilo:'Boca04' },
+    patas:{ arriba:[36, 20], pie:[36, 133] },
+    cola: { base:[93, 162], rigida:true }
+  },
+
+  // Merlot: misma plantilla y escala que los demás.
+  'Merlot': { carpeta:'gatos/Merlot/', tamano:0.78, patasDetras:true,
+    torso:  { centro:[132, 78], hombro:[149, 124], cadera:[121, 120],
+              hombroLejos:[222, 111], caderaLejos:[37, 106], cuello:[188, 46], cola:[35, 50] },
+    cabeza: { cuello:[57, 148], centro:[97, 89], orejaAtras:[48, 75], orejaAdelante:[149, 86],
+              ojoCerca:[103, 88], ojoLejos:[103, 88], boca:[109, 129] },
+    orejaAtras:    { base:[47, 133], angulo:0 },
+    orejaAdelante: { base:[52, 138], angulo:0 },
+    ojo:  { centro:[77, 38], unico:true, cerrado:'ojo-cerrado.png' },
+    boca: { estilo:'Boca05' },
+    patas:{ arriba:[36, 20], pie:[36, 133] },
+    cola: { base:[93, 162], rigida:true }
+  },
 
   // 'Calcetin':  { carpeta:'gatos/calcetin/' },
 };

@@ -23,7 +23,7 @@ function layout(){
   cv.width = W*DPR; cv.height = H*DPR;
   G = clamp(Math.min(W/1250, H/780), .5, 1.4);
   floorTop = H*.5; floorBot = Math.min(H*.9, H-95);
-  const fpPiso = fondoPC(); if(fpPiso) floorTop = clamp(fpPiso.muro + 2, H*.35, floorBot - 80);   // en PC el piso empieza donde termina la pared del dibujo
+  const fpPiso = fondoImg(); if(fpPiso) floorTop = clamp(fpPiso.muro + 2, H*.3, floorBot - 80);   // los gatos caminan desde donde termina la pared del dibujo
   walkTop = floorTop + 16*G;
   const fy = f => floorTop + (floorBot-floorTop)*f;
 
@@ -37,8 +37,8 @@ function layout(){
   }
   // la caja: en PC va donde está dibujada sobre el fondo; en celular, a la izquierda
   const fp = fondoPC(), fc = fondoCel();
-  if(fp){ box.x = fp.x + CAJA.enFondo[0]*fp.k; box.y = fp.y + CAJA.enFondo[1]*fp.k; }
-  else if(fc){ box.x = fc.x + CAJA_FONDO_CEL.en[0]*fc.u; box.y = fc.y + CAJA_FONDO_CEL.en[1]*fc.u; }
+  if(fp){ box.x = fp.x + CAJA.enFondo[0]*fp.k; box.y = fp.y + (CAJA.enFondo[1] - SUBIR_PC)*fp.k; }
+  else if(fc){ box.x = fc.x + CAJA_FONDO_CEL.en[0]*fc.u; box.y = fc.y + (CAJA_FONDO_CEL.en[1] - SUBIR_CEL)*fc.u; }
   else { box.x = W*.11; box.y = fy(.7); }
   box.x = clamp(box.x, 60, W-60); box.y = clamp(box.y, walkTop + 20, floorBot);
   Object.assign(spotById('box'), {x:box.x, y:box.y, z:cajaAlturaGato(), ay:box.y+2, appr:70});
@@ -84,10 +84,16 @@ const MUEBLES_CEL = {
   escala: .75,                                            // tamaño de los muebles (respecto a los gatos)
   rascador:  { ancla:[155, 632],  x:.15, piso:.4 },    // sobre el arbusto de la izquierda
   repisaIzq: { ancla:[1067, 552], x:.84, piso:'muro' },   // la repisa alta
-  amarra:    { ancla:[576, 565],  x:.5,  piso:'muro' },
+  amarra:    { ancla:[576, 565],  x:.5,  piso:'muro', bajar:100 },   // bajar: cuánto más abajo (px de FondoMobile)
   repisaDer: { ancla:[1660, 552], x:.13, piso:'muro' },   // la repisa baja
 };
-const LINEA_MURO = 548;   // altura (en el lienzo) donde termina la pared y empieza el piso
+const LINEA_MURO = 452;   // altura (en Fondo.png) donde termina la pared y empieza el piso
+/* Cuánto se suben todos los muebles respecto a donde estaban dibujados originalmente
+   (el fondo nuevo tiene la pared más baja). En píxeles de cada fondo. */
+const SUBIR_PC = 96;      // Fondo.png: la pared bajó de 548 a 452
+const SUBIR_CEL = 230;    // FondoMobile: la pared bajó de 1170 a 940
+// en PC, cuánto más abajo van algunos muebles (px de Fondo.png)
+const BAJAR_PC = { repisaIzq:70, repisaDer:70, amarra:80 };
 
 /* Celular con FondoMobile: posiciones copiadas de la imagen de referencia, medidas
    sobre un fondo de 1080x2400. Si FondoMobile tiene otro tamaño (por ejemplo 720x1600),
@@ -99,7 +105,7 @@ const LINEA_MURO = 548;   // altura (en el lienzo) donde termina la pared y empi
 const MUEBLES_FONDO_CEL = {
   rascador:  { ancla:[155, 632],  en:[183, 1272], escala:1.17, suelo:1272 },
   repisaIzq: { ancla:[969, 258],  en:[261, 735],  escala:1.11, suelo:1170 },   // repisa alta (izquierda)
-  repisaDer: { ancla:[1562, 357], en:[826, 819],  escala:1.11, suelo:1170 },   // repisa baja (derecha)
+  repisaDer: { ancla:[1562, 357], en:[826, 819],  escala:1.11, suelo:1170, bajar:80 },   // repisa baja (derecha); bajar: cuánto más abajo
   // la amarra no está en la referencia: usa MUEBLES_CEL
 };
 const CAJA_FONDO_CEL = { en:[773, 1545], escala:.985 };   // centro de abajo del frente de la caja
@@ -115,16 +121,16 @@ function fondoCel(){ const fi = fondoImg(); return fi && fi.img === FONDO_CEL ? 
 
 // cómo se pasa de píxeles del lienzo a la pantalla para cada mueble
 function transformarMueble(grupo){
-  const fp = fondoPC(); if(fp) return { ox:fp.x, oy:fp.y, s:fp.k };
+  const fp = fondoPC(); if(fp) return { ox:fp.x, oy:fp.y + ((BAJAR_PC[grupo] || 0) - SUBIR_PC)*fp.k, s:fp.k };
   const fc = fondoCel(), R = MUEBLES_FONDO_CEL[grupo];
   if(fc && R){
     const s = R.escala*fc.u;
-    return { ox:fc.x + R.en[0]*fc.u - R.ancla[0]*s, oy:fc.y + R.en[1]*fc.u - R.ancla[1]*s, s, suelo:fc.y + R.suelo*fc.u };
+    return { ox:fc.x + R.en[0]*fc.u - R.ancla[0]*s, oy:fc.y + (R.en[1] - SUBIR_CEL + (R.bajar || 0))*fc.u - R.ancla[1]*s, s, suelo:fc.y + (R.suelo - SUBIR_CEL)*fc.u };
   }
   const fi = fondoImg(), M = MUEBLES_CEL[grupo]; if(!fi || !M) return null;
   const s = G*MUEBLES_CEL.escala;
   const muro = fi.muro;
-  const sx = W*M.x, sy = M.piso === 'muro' ? muro + 2 : floorTop + (floorBot - floorTop)*M.piso;
+  const sx = W*M.x, sy = (M.piso === 'muro' ? muro + 2 : floorTop + (floorBot - floorTop)*M.piso) + (M.bajar || 0)*(fi.u || 1);
   return { ox:sx - M.ancla[0]*s, oy:sy - M.ancla[1]*s, s };
 }
 function colocarMuebles(){
@@ -133,7 +139,8 @@ function colocarMuebles(){
     if(!T) continue;
     if(id === 'bed') yPie = AMARRA.pivote[1] + (yPie - AMARRA.pivote[1])*AMARRA.escala;   // por si la cama colgante está agrandada
     const px = T.ox + x*T.s, py = T.suelo !== undefined ? T.suelo : T.oy + ySuelo*T.s;
-    Object.assign(s, { x:px, y:py, z:(ySuelo - yPie)*T.s, ay:clamp(py + 10*T.s, walkTop + 8, floorBot), appr:id === 'bed' ? 55 : 65, off:false });
+    const pie = T.oy + yPie*T.s;   // altura en pantalla de la superficie donde se para el gato
+    Object.assign(s, { x:px, y:py, z:Math.max(0, py - pie), ay:clamp(py + 10*T.s, walkTop + 8, floorBot), appr:id === 'bed' ? 55 : 65, off:false });
   }
   // celular con FondoMobile: platos según la referencia
   const fc = fondoCel();
@@ -142,7 +149,7 @@ function colocarMuebles(){
     for(const b of bowls){
       const lista = PLATOS_FONDO_CEL.filter(p => p.tipo === b.kind), P = lista[usados[b.kind]++];
       if(!P){ b.off = true; continue; }
-      b.x = fc.x + P.en[0]*fc.u; b.y = fc.y + P.en[1]*fc.u;
+      b.x = fc.x + P.en[0]*fc.u; b.y = fc.y + (P.en[1] - SUBIR_CEL)*fc.u;
       b.sCel = P.ancho/PLATO[b.kind].anchoDibujo*fc.u;
     }
     return;
@@ -153,7 +160,7 @@ function colocarMuebles(){
   // el primero de cada tipo va en enFondo y el segundo en enFondo2
   const usados = { food:0, water:0 };
   for(const b of bowls){
-    const e = usados[b.kind]++ ? PLATO[b.kind].enFondo2 : PLATO[b.kind].enFondo, [px, py] = P(e[0], e[1]);
+    const e = usados[b.kind]++ ? PLATO[b.kind].enFondo2 : PLATO[b.kind].enFondo, [px, py] = P(e[0], e[1] - SUBIR_PC);
     b.x = px; b.y = py;
   }
 }
@@ -193,7 +200,7 @@ function dibujarLuces(){
 /* Fondo para celular (Imagenes/FondoMobile.jpg, vertical). Si no carga, en celular
    se usa la parte del centro de Fondo.png. */
 const FONDO_CEL = new Image();
-const LINEA_MURO_CEL = 1170;     // altura donde termina la pared y empieza el piso (medida en 1080x2400)
+const LINEA_MURO_CEL = 940;      // altura donde termina la pared y empieza el piso (medida en 1080x2400)
 const ANCHO_BASE_CEL = 1080;     // ancho con el que están medidas las posiciones de celular
 const CENTRO_FONDO_CEL = 1150;   // si no hay FondoMobile: qué parte de Fondo.png se ve en celular
 FONDO_CEL.onload = () => { if(W) layout(); };
