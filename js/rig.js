@@ -166,6 +166,11 @@ function cargarPiezasGato(nombre, alListo){
     im.onload = () => { sp.img[key] = im; fin(); };
     im.onerror = () => {
       if(opcional){ fin(); return; }
+      // si falta la boca de gatos/Bocas, se usa la boca de la carpeta del gato (y sin boca abierta)
+      if(ruta === bocaRuta && ruta !== cfg.carpeta){
+        if(key === 'bocaA'){ fin(); return; }
+        if(key === 'boca' && !im._reintento){ im._reintento = true; console.warn(`No encontré "${ruta + file}". ${nombre} usa su propia boca.`); im.src = cfg.carpeta + 'boca.png'; return; }
+      }
       sp.failed = true;
       console.warn(`No encontré "${ruta + file}". ${nombre} se dibuja con el estilo de código.`);
     };
