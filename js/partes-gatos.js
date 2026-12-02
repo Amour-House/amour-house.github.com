@@ -58,6 +58,7 @@ const BOCAS = {
   'Boca03': { cerrada:'Boca03-cerrada.png', abierta:'Boca03-abierta.png', centro:[14, 14] },
   'Boca04': { cerrada:'Boca04-cerrada.png', abierta:'Boca04-abierta.png', centro:[14, 14] },
   'Boca05': { cerrada:'Boca05-cerrada.png', abierta:'Boca05-abierta.png', centro:[13, 15] },
+  'Boca06': { cerrada:'Boca06-cerrada.png', abierta:'Boca06-abierta.png', centro:[21, 15] },
 };
 const CARPETA_BOCAS = 'gatos/Bocas/';
 
@@ -146,6 +147,20 @@ const PIEZAS_GATOS = {
     boca: { estilo:'Boca05' },
     patas:{ arriba:[36, 20], pie:[36, 133] },
     cola: { base:[93, 162], rigida:true }
+  },
+
+  // Bebe: cabeza ancha (como la de Dorito).
+  'Bebe': { carpeta:'gatos/Bebe/', tamano:0.78, patasDetras:true,
+    torso:  { centro:[133, 80], hombro:[149, 125], cadera:[121, 121],
+              hombroLejos:[222, 112], caderaLejos:[37, 107], cuello:[177, 46], cola:[36, 48] },
+    cabeza: { cuello:[66, 146], centro:[116, 91], orejaAtras:[62, 77], orejaAdelante:[170, 86],
+              ojoCerca:[123, 88], ojoLejos:[123, 88], boca:[128, 129] },
+    orejaAtras:    { base:[47, 133], angulo:0 },
+    orejaAdelante: { base:[52, 138], angulo:0 },
+    ojo:  { centro:[77, 38], unico:true, cerrado:'ojo-cerrado.png' },
+    boca: { estilo:'Boca06' },
+    patas:{ arriba:[36, 20], pie:[36, 133] },
+    cola: { base:[111, 169], rigida:true }
   },
 
   // 'Calcetin':  { carpeta:'gatos/calcetin/' },

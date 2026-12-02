@@ -43,6 +43,11 @@ const CAT_DEFS = [
     size:1, head:1.15, leg:1,
     p:{energy:1.2,hunger:1.1,social:1.3,sleepy:1,vocal:1,playful:1.3},
     tags:['Negro','Cariñoso'] },
+  { name:'Bebe', desc:'Café y blanco, de ojitos celestes. Pequeño, juguetón y muy regalón.',
+    base:'#ffffff', pattern:'bicolor', c2:'#8a5a3c', eyes:['#7fc4ea','#7fc4ea'], ear:'pointy',
+    size:1, head:1.15, leg:1,
+    p:{energy:1.3,hunger:1.1,social:1.3,sleepy:1.1,vocal:1,playful:1.4},
+    tags:['Café y blanco','Regalón'] },
 ];
 
 /* Forma de la cabeza y orejas (se calcula una vez por gato) */
