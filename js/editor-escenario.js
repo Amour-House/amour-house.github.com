@@ -1,0 +1,159 @@
+'use strict';
+/* ---------- EDITOR DE ESCENARIO (parte que va dentro del juego) ----------
+   Solo se activa cuando el juego se abre dentro de editor-escenario.html
+   (index.html?editar). En la página normal no hace nada.
+   Permite arrastrar los muebles y platos; el panel de afuera guarda los cambios. */
+(function(){
+  if(!/[?&]editar\b/.test(location.search)) return;
+
+  const NOMBRES = {
+    rascador:'Rascador', repisaIzq:'Repisa alta', repisaDer:'Repisa baja', amarra:'Cama colgante',
+    caja:'Caja', comida1:'Comida 1', comida2:'Comida 2', agua1:'Agua 1', agua2:'Agua 2',
+  };
+  let elegido = null, arrastre = null, verGatos = false;
+
+  // sin sonido, sin botones del juego y sin gatos (se pueden mostrar desde el panel)
+  try { volMusica = 0; volGatos = 0; musica.pause(); } catch(e){}
+  const css = document.createElement('style');
+  css.textContent = '.brand,.toolbar,.volumen,.panel-fondo{display:none!important} #scene{cursor:default;touch-action:none}';
+  document.head.appendChild(css);
+  function mostrarGatos(v){ verGatos = v; for(const c of cats) c.hidden = !v; }
+  mostrarGatos(false);
+
+  // mientras los gatos están ocultos, el juego queda en pausa
+  const updateJuego = update;
+  update = function(dt){ if(verGatos) updateJuego(dt); else time += dt; };
+
+  // ── rectángulo de cada objeto en pantalla ──
+  function rectMueble(grupo){
+    const T = transformarMueble(grupo); if(!T) return null;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for(const m of MUEBLES_PC){
+      if(m.grupo !== grupo) continue;
+      const [x, y, w, h] = m.caja, e = m.escala || 1, [px, py] = m.pivote || [0, 0];
+      const X = T.ox + (px + (x - px)*e)*T.s, Y = T.oy + (py + (y - py)*e)*T.s;
+      x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X + w*e*T.s); y1 = Math.max(y1, Y + h*e*T.s);
+    }
+    return { x:x0, y:Math.max(y0, 0), w:x1 - x0, h:y1 - Math.max(y0, 0) };
+  }
+  function rectObjeto(id){
+    if(PIVOTE_MUEBLE[id]) return rectMueble(id);
+    if(id === 'caja'){
+      const s = cajaEscala(), [, , rw, rh] = CAJA.recorte;
+      return { x:box.x - CAJA.base[0]*s, y:box.y - CAJA.base[1]*s, w:rw*s, h:rh*s };
+    }
+    const b = bowls.find(b => b.id === id); if(!b || b.off) return null;
+    const P = PLATO[b.kind], s = platoEscala(b);
+    return { x:b.x - P.base[0]*s, y:b.y - P.base[1]*s, w:P.recorte[2]*s, h:P.recorte[3]*s };
+  }
+  const IDS = Object.keys(NOMBRES);
+  // el objeto bajo el dedo: si hay varios, el más chico (así los platos ganan a los muebles)
+  function objetoEn(x, y){
+    let mejor = null, area = Infinity;
+    for(const id of IDS){
+      const r = rectObjeto(id); if(!r) continue;
+      const m = 6;
+      if(x >= r.x - m && x <= r.x + r.w + m && y >= r.y - m && y <= r.y + r.h + m && r.w*r.h < area){ mejor = id; area = r.w*r.h; }
+    }
+    return mejor;
+  }
+
+  // ── cambios ──
+  function ajuste(id){
+    const m = modoEscenario();
+    AJUSTES_ESCENARIO[m] = AJUSTES_ESCENARIO[m] || {};
+    return AJUSTES_ESCENARIO[m][id] = AJUSTES_ESCENARIO[m][id] || { x:0, y:0, escala:1 };
+  }
+  function limpiar(){   // quita los objetos que quedaron sin cambios
+    for(const m in AJUSTES_ESCENARIO) for(const id in AJUSTES_ESCENARIO[m]){
+      const a = AJUSTES_ESCENARIO[m][id];
+      a.x = Math.round(a.x || 0); a.y = Math.round(a.y || 0); a.escala = Math.round((a.escala || 1)*100)/100;
+      if(!a.x && !a.y && a.escala === 1) delete AJUSTES_ESCENARIO[m][id];
+    }
+  }
+  const avisar = msg => parent !== window && parent.postMessage(Object.assign({ deEditorEscenario:true }, msg), '*');
+  function cambiado(){ layout(); avisar({ tipo:'ajustes', ajustes:AJUSTES_ESCENARIO }); }
+  function elegir(id){ elegido = id; avisar({ tipo:'elegido', id, modo:modoEscenario(), ajuste:id ? ajuste(id) : null }); }
+
+  // ── arrastrar ──
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)*W/r.width, (e.clientY - r.top)*H/r.height]; };
+  window.addEventListener('pointerdown', e => {
+    if(e.target !== cv) return;
+    e.stopPropagation(); e.preventDefault();
+    const [x, y] = pos(e), id = objetoEn(x, y);
+    elegir(id);
+    if(id){ const a = ajuste(id); arrastre = { id, x, y, ax:a.x, ay:a.y, u:unidadEscenario(), p:e.pointerId }; cv.setPointerCapture(e.pointerId); }
+  }, true);
+  window.addEventListener('pointermove', e => {
+    if(e.target !== cv && !arrastre) return;
+    e.stopPropagation();
+    const [x, y] = pos(e);
+    if(!arrastre){ cv.style.cursor = objetoEn(x, y) ? 'grab' : 'default'; return; }
+    cv.style.cursor = 'grabbing';
+    const a = ajuste(arrastre.id);
+    a.x = Math.round(arrastre.ax + (x - arrastre.x)/arrastre.u);
+    a.y = Math.round(arrastre.ay + (y - arrastre.y)/arrastre.u);
+    cambiado();
+  }, true);
+  const soltar = e => { if(!arrastre) return; e.stopPropagation(); arrastre = null; limpiar(); cambiado(); elegir(elegido); };
+  window.addEventListener('pointerup', soltar, true);
+  window.addEventListener('pointercancel', soltar, true);
+  // rueda del mouse sobre el objeto elegido: más grande o más chico
+  window.addEventListener('wheel', e => {
+    if(!elegido) return;
+    e.preventDefault();
+    const a = ajuste(elegido);
+    a.escala = clamp((a.escala || 1)*(e.deltaY < 0 ? 1.03 : 1/1.03), .3, 3);
+    limpiar(); cambiado(); elegir(elegido);
+  }, { passive:false });
+  window.addEventListener('keydown', e => {
+    if(!elegido) return;
+    const paso = e.shiftKey ? 10 : 1, a = ajuste(elegido);
+    const d = { ArrowLeft:[-paso, 0], ArrowRight:[paso, 0], ArrowUp:[0, -paso], ArrowDown:[0, paso] }[e.key];
+    if(!d) return;
+    e.preventDefault(); a.x += d[0]; a.y += d[1]; limpiar(); cambiado(); elegir(elegido);
+  });
+
+  // ── órdenes del panel de afuera ──
+  window.addEventListener('message', e => {
+    const m = e.data; if(!m || !m.aEditorEscenario) return;
+    if(m.tipo === 'hola') avisar({ tipo:'listo', modo:modoEscenario(), nombres:NOMBRES, ajustes:AJUSTES_ESCENARIO });
+    else if(m.tipo === 'ajustes'){ AJUSTES_ESCENARIO = JSON.parse(JSON.stringify(m.ajustes || {})); layout(); if(elegido) elegir(elegido); }
+    else if(m.tipo === 'elegir') elegir(m.id);
+    else if(m.tipo === 'gatos') mostrarGatos(!!m.ver);
+    else if(m.tipo === 'mover' && elegido){ const a = ajuste(elegido); a.x += m.dx || 0; a.y += m.dy || 0; limpiar(); cambiado(); elegir(elegido); }
+    else if(m.tipo === 'escala' && elegido){ ajuste(elegido).escala = m.valor; limpiar(); cambiado(); elegir(elegido); }
+    else if(m.tipo === 'reiniciar' && elegido){ delete (AJUSTES_ESCENARIO[modoEscenario()] || {})[elegido]; cambiado(); elegir(elegido); }
+  });
+
+  // ── marcas encima del dibujo ──
+  const renderJuego = render;
+  render = function(){
+    renderJuego();
+    const g = ctx; g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    g.font = '600 13px Fredoka, sans-serif'; g.textBaseline = 'bottom';
+    for(const id of IDS){
+      const r = rectObjeto(id); if(!r) continue;
+      const sel = id === elegido;
+      g.lineWidth = sel ? 3 : 1.5; g.setLineDash(sel ? [] : [6, 5]);
+      g.strokeStyle = sel ? '#e8616b' : 'rgba(43,33,30,.55)';
+      g.strokeRect(r.x, r.y, r.w, r.h);
+      if(sel){
+        const t = NOMBRES[id], tw = g.measureText(t).width + 12, ty = Math.max(r.y, 22);
+        g.setLineDash([]); g.fillStyle = '#e8616b'; g.fillRect(r.x, ty - 20, tw, 20);
+        g.fillStyle = '#fff'; g.fillText(t, r.x + 6, ty - 3);
+      }
+    }
+    // dónde se paran los gatos en cada mueble (puntito amarillo)
+    g.setLineDash([]);
+    for(const s of spots){
+      if(s.off || s.x === undefined || !['t1','t2','t3','s1','s2','bed','box'].includes(s.id)) continue;
+      g.fillStyle = '#ffd56b'; g.strokeStyle = INK; g.lineWidth = 2;
+      g.beginPath(); g.arc(s.x, s.y - s.z, 5, 0, TAU); g.fill(); g.stroke();
+    }
+    g.restore();
+  };
+
+  avisar({ tipo:'listo', modo:modoEscenario(), nombres:NOMBRES, ajustes:AJUSTES_ESCENARIO });
+  window.addEventListener('resize', () => avisar({ tipo:'modo', modo:modoEscenario() }));
+})();

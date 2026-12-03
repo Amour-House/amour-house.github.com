@@ -5,8 +5,29 @@ const box = { x:0, y:0 };
 const bed = { x:0, y:0 };
 const ball = { x:0, y:0, vx:0, vy:0, rot:0 };
 // en celular los platos van en estas posiciones (en PC van donde están dibujados)
-const bowls = [ {kind:'food', food:1, fx:.2, fy:.84, user:null}, {kind:'food', food:1, fx:.4, fy:.88, user:null},
-                {kind:'water', food:1, fx:.6, fy:.84, user:null}, {kind:'water', food:1, fx:.8, fy:.88, user:null} ];
+const bowls = [ {id:'comida1', kind:'food', food:1, fx:.2, fy:.84, user:null}, {id:'comida2', kind:'food', food:1, fx:.4, fy:.88, user:null},
+                {id:'agua1', kind:'water', food:1, fx:.6, fy:.84, user:null}, {id:'agua2', kind:'water', food:1, fx:.8, fy:.88, user:null} ];
+
+/* ── Ajustes del editor de escenario (editor-escenario.html) ──
+   Lo que se mueve o agranda en el editor se guarda en js/escenario-guardado.js.
+   Por cada objeto: x, y = cuánto se corrió (en píxeles del fondo) y escala = tamaño (1 = normal).
+   Hay ajustes separados para PC ('pc') y para celular ('cel'). */
+let AJUSTES_ESCENARIO = JSON.parse(JSON.stringify(window.ESCENARIO_GUARDADO || {}));
+const modoEscenario = () => W >= ANCHO_MIN_PC ? 'pc' : 'cel';
+function ajusteEscenario(id){ const a = (AJUSTES_ESCENARIO[modoEscenario()] || {})[id]; return a || null; }
+// píxeles de pantalla por cada píxel del fondo (Fondo.png en PC, medidas de 1080 de ancho en celular)
+function unidadEscenario(){ const fi = fondoImg(); return fi ? (W >= ANCHO_MIN_PC ? fi.k : fi.u) : G; }
+function corrimiento(id){ const a = ajusteEscenario(id), u = unidadEscenario(); return a ? [(a.x || 0)*u, (a.y || 0)*u, a.escala || 1] : [0, 0, 1]; }
+// punto desde el que se agranda cada mueble (en el lienzo de 1920x1080): abajo al centro; la cama, desde donde cuelga
+const PIVOTE_MUEBLE = { rascador:[160, 665], repisaIzq:[1067, 300], repisaDer:[1662, 400], amarra:[576, 0] };
+function ajustarMueble(grupo, T){
+  if(!T) return T;
+  const [dx, dy, e] = corrimiento(grupo), P = PIVOTE_MUEBLE[grupo] || [0, 0];
+  if(!dx && !dy && e === 1) return T;
+  const s = T.s*e, r = { ox:T.ox + P[0]*T.s - P[0]*s + dx, oy:T.oy + P[1]*T.s - P[1]*s + dy, s };
+  if(T.suelo !== undefined) r.suelo = T.suelo + dy;
+  return r;
+}
 const spots = [
   {kind:'tree', id:'t1', occ:null}, {kind:'tree', id:'t2', occ:null}, {kind:'tree', id:'t3', occ:null, off:true},
   {kind:'shelf', id:'s1', occ:null, fx:.2, zz:150}, {kind:'shelf', id:'s2', occ:null, fx:.6, zz:215},
@@ -40,6 +61,7 @@ function layout(){
   if(fp){ box.x = fp.x + CAJA.enFondo[0]*fp.k; box.y = fp.y + (CAJA.enFondo[1] - SUBIR_PC)*fp.k; }
   else if(fc){ box.x = fc.x + CAJA_FONDO_CEL.en[0]*fc.u; box.y = fc.y + (CAJA_FONDO_CEL.en[1] - SUBIR_CEL)*fc.u; }
   else { box.x = W*.11; box.y = fy(.7); }
+  { const [dx, dy] = corrimiento('caja'); box.x += dx; box.y += dy; }   // ajuste del editor
   box.x = clamp(box.x, 60, W-60); box.y = clamp(box.y, walkTop + 20, floorBot);
   Object.assign(spotById('box'), {x:box.x, y:box.y, z:cajaAlturaGato(), ay:box.y+2, appr:70});
   bed.x = W*.66; bed.y = fy(.3);
@@ -120,7 +142,8 @@ const PLATOS_FONDO_CEL = [
 function fondoCel(){ const fi = fondoImg(); return fi && fi.img === FONDO_CEL ? fi : null; }
 
 // cómo se pasa de píxeles del lienzo a la pantalla para cada mueble
-function transformarMueble(grupo){
+function transformarMueble(grupo){ return ajustarMueble(grupo, transformarMuebleBase(grupo)); }
+function transformarMuebleBase(grupo){
   const fp = fondoPC(); if(fp) return { ox:fp.x, oy:fp.y + ((BAJAR_PC[grupo] || 0) - SUBIR_PC)*fp.k, s:fp.k };
   const fc = fondoCel(), R = MUEBLES_FONDO_CEL[grupo];
   if(fc && R){
@@ -152,6 +175,7 @@ function colocarMuebles(){
       b.x = fc.x + P.en[0]*fc.u; b.y = fc.y + (P.en[1] - SUBIR_CEL)*fc.u;
       b.sCel = P.ancho/PLATO[b.kind].anchoDibujo*fc.u;
     }
+    ajustarPlatos();
     return;
   }
   // platos (solo PC): dos de comida y dos de agua donde están dibujados
@@ -163,7 +187,9 @@ function colocarMuebles(){
     const e = usados[b.kind]++ ? PLATO[b.kind].enFondo2 : PLATO[b.kind].enFondo, [px, py] = P(e[0], e[1] - SUBIR_PC);
     b.x = px; b.y = py;
   }
+  ajustarPlatos();
 }
+function ajustarPlatos(){ for(const b of bowls){ const [dx, dy, e] = corrimiento(b.id); b.x += dx; b.y += dy; b.esc = e; } }
 
 /* ── Luces de la guirnalda (solo PC) ──
    Posición de cada ampolleta en Fondo.png (1920x1080). Cada una brilla y titila a su ritmo. */

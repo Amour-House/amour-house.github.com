@@ -37,9 +37,14 @@ function comerDelPlato(b){
 function actualizarPlatos(){
   for(const b of bowls) if(b.kind === 'food' && b.food <= .02 && b.rellenoEn && time >= b.rellenoEn){ b.food = 1; b.rellenoEn = 0; }
 }
+// tamaño del plato: en PC como el fondo; en celular, según la referencia; más el tamaño del editor
+function platoEscala(b){
+  const fp = fondoPC(), rw = PLATO[b.kind].recorte[2];
+  return (fp ? fp.k*PLATO.tamano : b.sCel ? b.sCel : PLATO.anchoCelular*G*depth(b.y) / rw) * (b.esc || 1);
+}
 function dibujarPlatoImagen(b){
   const P = PLATO[b.kind], fp = fondoPC(), [rx, ry, rw, rh] = P.recorte;
-  const s = fp ? fp.k*PLATO.tamano : b.sCel ? b.sCel : PLATO.anchoCelular*G*depth(b.y) / rw;   // en celular, según la referencia
+  const s = platoEscala(b);
   const img = platoVacio(b) ? PLATO_IMG['food-vacio'] : PLATO_IMG[b.kind + '-lleno'];
   ctx.fillStyle = 'rgba(60,35,20,.2)'; ctx.beginPath(); ctx.ellipse(b.x, b.y, rw*.5*s, 8*s, 0, 0, TAU); ctx.fill();
   ctx.drawImage(img, rx, ry, rw, rh, b.x - P.base[0]*s, b.y - P.base[1]*s, rw*s, rh*s);
@@ -185,7 +190,8 @@ CAJA_IMG.onload = () => { cajaLista = true; if(W) layout(); };
 CAJA_IMG.src = CAJA.archivo;
 
 // tamaño de la caja: en PC, igual que el fondo; en celular, como la caja anterior
-function cajaEscala(){
+function cajaEscala(){ return cajaEscalaBase()*corrimiento('caja')[2]; }   // con el tamaño del editor
+function cajaEscalaBase(){
   const fp = fondoPC(); if(fp) return fp.k;
   const fc = fondoCel(); if(fc) return CAJA_FONDO_CEL.escala*fc.u;
   return 100*G*depth(box.y) / CAJA.anchoFrente;
