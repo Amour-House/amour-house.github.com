@@ -53,7 +53,10 @@ function openCard(c){
   else sonidoMiau(c, true);
   document.getElementById('cName').textContent = c.def.name;
   document.getElementById('cDesc').textContent = c.def.desc;
-  document.getElementById('cTags').innerHTML = c.def.tags.map(t => `<span>${t}</span>`).join('');
+  const D = c.def, tags = [...(D.salud || []), D.personalidad, ...(D.tags || [])].filter(Boolean);
+  document.getElementById('cTags').innerHTML = tags.map(t => t[0] === '!' ? `<span class="pendiente">${t.slice(1)}</span>` : `<span>${t}</span>`).join('');
+  const hg = document.getElementById('cHogar'); hg.hidden = !D.hogar; document.getElementById('cHogarTxt').textContent = D.hogar || '';
+  document.getElementById('cRegion').textContent = D.region || 'Santiago';
   document.getElementById('cEdad').textContent = c.def.edad || 'Por confirmar';
   // foto real si la tiene; si no, el dibujo animado
   const foto = document.getElementById('cFoto');
@@ -63,7 +66,7 @@ function openCard(c){
   document.getElementById('paso1').hidden = false;
   document.getElementById('paso2').hidden = true;
   const btn = document.getElementById('cardAccion');
-  btn.textContent = 'Siguiente →'; btn.classList.remove('adoptar');
+  btn.innerHTML = 'Ver edad <img class="flecha" src="Imagenes/Flecha.png" alt="">'; btn.classList.remove('adoptar');
   updateCard();
 }
 function stateText(c){
@@ -89,7 +92,7 @@ function stateText(c){
 let cardT = 0;
 function updateCard(){
   if(!selected) return;
-  document.getElementById('cState').textContent = stateText(selected);
+  const est = document.getElementById('cState'); if(est) est.textContent = stateText(selected);
 }
 // Retrato grande y animado del gato en la ficha (hace lo mismo que en el catio)
 function drawPortrait(){

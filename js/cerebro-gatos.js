@@ -63,6 +63,42 @@ function climbTasks(c, s){
     {type:'jump', x:s.x, y:s.y, z:s.z, h:(s.kind==='box' ? 26 : 30)*k, dur:.42 + s.z/650, spot:s}
   ];
 }
+/* ── Espacio personal ──
+   Para que no se amontonen: los gatos eligen lugares lejos de los demás
+   (contando también hacia dónde va caminando cada uno). */
+const QUIETOS = new Set(['idle','sleep','groom','stretch','meow']);
+const ESPACIO_GATO = 150;   // distancia mínima cómoda entre gatos (más grande = más separados)
+// dónde está (o va a estar) otro gato en el piso
+function posicionFinal(o){
+  if(o.spot) return null;                                  // está arriba de un mueble: no estorba en el piso
+  const t = o.task && o.task.type === 'move' ? o.task : o.tasks.find(x => x.type === 'move');
+  return t ? { x:t.x, y:t.y } : { x:o.x, y:o.y };
+}
+// distancia "en el piso": lo vertical cuenta doble, porque se ve más apretado
+function distPiso(ax, ay, bx, by){ return Math.hypot(ax - bx, (ay - by)*2); }
+function holgura(c, x, y){
+  let m = 1e9;
+  for(const o of cats){ if(o === c || o.hidden) continue; const p = posicionFinal(o); if(p) m = Math.min(m, distPiso(x, y, p.x, p.y)); }
+  return m;
+}
+// de varios puntos al azar, elige el que queda más lejos de los otros gatos
+function puntoLibre(c, cerca){
+  let mejor = null, mh = -1;
+  for(let i = 0; i < 10; i++){
+    const pt = (cerca && i < 6) ? nearPoint(c, 260) : { x:rand(40, W-40), y:rand(walkTop, floorBot) };
+    const h = holgura(c, pt.x, pt.y);
+    if(h > mh){ mh = h; mejor = pt; }
+    if(h > ESPACIO_GATO*G*2.2) break;
+  }
+  return mejor;
+}
+// si el gato va a quedarse quieto en el piso y tiene a otro encima, primero se corre
+function correrseSiHaceFalta(c){
+  if(c.spot || holgura(c, c.x, c.y) > ESPACIO_GATO*G) return;
+  const pt = puntoLibre(c, true);
+  if(pt) c.tasks.unshift({type:'move', x:pt.x, y:pt.y});
+}
+
 function nearPoint(c, r){ return { x: clampX(c.x + rand(-r, r)*G), y: clampY(c.y + rand(-r*.45, r*.45)*G) }; }
 
 function plan(c){
@@ -105,11 +141,11 @@ function plan(c){
     case 'eat': c.tasks = [...bowlTasks(c, food), {type:'idle', pose:'sit', dur:rand(.8,1.6)}, {type:'groom', dur:rand(1.5,3)}]; break;
     case 'drink': c.tasks = [...bowlTasks(c, water), {type:'idle', pose:'sit', dur:1}]; break;
     case 'treat': c.tasks = [{type:'treat', treat}]; tomarTicket(c, 'premio', treat); break;
-    case 'wander': { const pt = R()<.6 ? nearPoint(c, 260) : {x:rand(40,W-40), y:rand(walkTop,floorBot)}; c.tasks = [{type:'move', x:pt.x, y:pt.y}, {type:'idle', dur:rand(1,4), pose:pick(['sit','stand','sit','loaf'])}]; break; }
-    case 'sit': c.tasks = [{type:'idle', dur:rand(3,7), pose:'sit'}]; break;
-    case 'loaf': c.tasks = [{type:'idle', dur:rand(4,9), pose:'loaf'}]; break;
-    case 'groom': c.tasks = [{type:'idle', dur:.4, pose:'sit'}, {type:'groom', dur:rand(2,4.5)}]; break;
-    case 'stretch': c.tasks = [{type:'stretch', dur:1.9}, {type:'idle', dur:.5, pose:'stand'}]; break;
+    case 'wander': { const pt = puntoLibre(c, R() < .6); c.tasks = [{type:'move', x:pt.x, y:pt.y}, {type:'idle', dur:rand(1,4), pose:pick(['sit','stand','sit','loaf'])}]; break; }
+    case 'sit': c.tasks = [{type:'idle', dur:rand(3,7), pose:'sit'}]; correrseSiHaceFalta(c); break;
+    case 'loaf': c.tasks = [{type:'idle', dur:rand(4,9), pose:'loaf'}]; correrseSiHaceFalta(c); break;
+    case 'groom': c.tasks = [{type:'idle', dur:.4, pose:'sit'}, {type:'groom', dur:rand(2,4.5)}]; correrseSiHaceFalta(c); break;
+    case 'stretch': c.tasks = [{type:'stretch', dur:1.9}, {type:'idle', dur:.5, pose:'stand'}]; correrseSiHaceFalta(c); break;
     case 'meow': c.tasks = [{type:'meow'}, {type:'idle', dur:rand(1,2), pose:'sit'}]; tomarTicket(c, 'maullar'); break;
     case 'sleep': {
       const o = [['floor',1]], bd = freeSpot(['bed']), tr = spotById('t2'), bx = freeSpot(['box']), sh = freeSpot(['shelf']);
@@ -120,7 +156,7 @@ function plan(c){
       else if(ch==='tree') c.tasks = [...climbTasks(c, tr), {type:'sleep', dur:rand(12,25)}];
       else if(ch==='box') c.tasks = [...climbTasks(c, bx), {type:'sleep', dur:rand(10,20)}];
       else if(ch==='shelf') c.tasks = [...climbTasks(c, sh), {type:'sleep', dur:rand(10,20)}];
-      else c.tasks = [{type:'idle', dur:1.5, pose:'loaf'}, {type:'sleep', dur:rand(8,16)}];
+      else { c.tasks = [{type:'idle', dur:1.5, pose:'loaf'}, {type:'sleep', dur:rand(8,16)}]; correrseSiHaceFalta(c); }
       break; }
     case 'chase': {
       const o = pick(others);
@@ -406,6 +442,17 @@ function updateCat(c, dt){
     if(t.type==='wrestle') c.hidden = false;
     if(t.type==='pet' || t.type==='sniffAt') pararRonroneo(c);
     c.task = null;
+  }
+  // si dos gatos quietos quedaron encimados en el piso, se separan despacito
+  if(!c.spot && !c.hidden && c.z < 1 && c.task && QUIETOS.has(c.task.type)){
+    for(const o of cats){
+      if(o === c || o.spot || o.hidden || o.z >= 1 || !o.task || !QUIETOS.has(o.task.type)) continue;
+      const dx = c.x - o.x, dy = (c.y - o.y)*2, d = Math.hypot(dx, dy), min = 85*G;
+      if(d < min){
+        const f = (min - d)/min*30*G*dt, l = d || 1;
+        c.x = clampX(c.x + (d ? dx/l : (R() < .5 ? -1 : 1))*f); c.y = clampY(c.y + (dy/l)*f*.4);
+      }
+    }
   }
   // miau suelto: un gato sentado o mirando a veces maúlla y sigue en lo suyo
   if(c.task && c.task.type === 'idle' && !c.task.face && R() < dt*MIAU_SUELTO*p.vocal && hayTicket('maullar')){

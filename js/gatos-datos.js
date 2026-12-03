@@ -7,47 +7,61 @@
 const TAMANO_GATO = 2;
 function escalaGato(){ return G*TAMANO_GATO; }
 
+/* Datos del panel de "Conocer":
+   salud:        etiquetas de salud. Las que empiezan con "!" salen en rosado pastel
+                 (lo pendiente o importante de saber), ej: '!Sin microchip'
+   personalidad: un rasgo (Tímida, Tranquilo, Juguetón...)
+   region:       dónde está el gato
+   hogar:        (opcional) hogar ideal; aparece junto a la edad */
 const CAT_DEFS = [
-  { name:'Lechuga', desc:'Tricolor de ojos verdes enormes. Lo mira todo como si fuera la primera vez.',
+  { name:'Lechuga', desc:'Rescatada junto a sus bebés en condiciones muy difíciles. Tímida y tranquila, aún aprende a confiar; con paciencia es una gran compañera.',
     base:'#ffffff', pattern:'calico', c2:'#b0864a', c3:'#4a4238', eyes:['#c8dd6a','#c8dd6a'], ear:'pointy',
     size:1, head:1.15, leg:1,
     p:{energy:1.2,hunger:1,social:1.3,sleepy:.9,vocal:.8,playful:1.3},
-    tags:['Tricolor','Ojos verdes'],
+    salud:['Vacunada','Con microchip','Esterilizada'], personalidad:'Tímida', hogar:'Depto con malla, máximo 2 personas, sin niños ni perros, máximo 1 gato más y con experiencia en gatos.', region:'Santiago',
     edad:'2 años', foto:'Portraits/LechugaPortrait.png' },
-  { name:'Dorito', desc:'Naranjo con blanco y siempre guiñando un ojo. Un coqueto de tomo y lomo.',
+  { name:'Dorito', desc:'Rescatado de un estacionamiento, perdió su ojo derecho pero se recuperó por completo. Mamón, regalón y muy compañero. 💜',
     base:'#ffffff', pattern:'bicolor', c2:'#f0913c', eyes:['#e8a33c','#e8a33c'], ear:'pointy',
     size:1, head:1.15, leg:1,
     p:{energy:1.3,hunger:1.1,social:1.3,sleepy:.9,vocal:1,playful:1.4},
-    tags:['Naranjo','Guiñador'],
+    salud:['Vacunado','Con microchip','Desparasitado','!Leucemia felina +'], personalidad:'Regalón', hogar:'Depto con malla, apto para niños. Hijo único o con otros gatos positivos a leucemia felina.', region:'Valparaíso',
     edad:'3 años', foto:'Portraits/DoritoPortrait.png' },
-  { name:'Billie Jean', desc:'Blanca y negra, con smoking de gala. Elegante y con ganas de bailar.',
+  { name:'Billie Jean', desc:'Valiente: se rescató solito, llegando por su cuenta al patio del refugio. Hoy busca un hogar definitivo que lo cuide con amor. 💛',
     base:'#ffffff', pattern:'bicolor', c2:'#1c1c1c', eyes:['#8fd16a','#8fd16a'], ear:'pointy',
     size:1, head:1.15, leg:1,
     p:{energy:1.2,hunger:1,social:1.1,sleepy:1,vocal:1.8,playful:1.3},   // vocal: qué tan seguido maúlla (Billie Jean es conversadora)
-    tags:['Blanco y negro','Elegante'],
+    salud:['Vacunado','Con microchip','Esterilizado'], personalidad:'Valiente', hogar:'Depto con malla. Puede vivir con niños, con otros gatos o como hijo único.', region:'Santiago',
     edad:'1 año', foto:'Portraits/BillieJeanPortrait.png' },
-  { name:'Zyra', desc:'Atigrada de ojos verdes enormes. Curiosa y siempre atenta a todo.',
+  { name:'Zyra', desc:'Rescatada de una colonia de más de 30 gatos sin contacto humano. Tímida, pero sociable y juguetona con otros gatos.',
     base:'#c9998a', pattern:'tabby', c2:'#5a3a2e', eyes:['#8fd16a','#8fd16a'], ear:'pointy',
     size:1, head:1.15, leg:1,
     p:{energy:1.1,hunger:1,social:1.2,sleepy:1,vocal:1,playful:1.2},
-    tags:['Atigrada','Curiosa'],
+    salud:['Vacunada','Esterilizada','Desparasitada'], personalidad:'Juguetona', hogar:'Familia con experiencia en gatos tímidos.', region:'Santiago', edad:'2 años',
     foto:'Portraits/ZyraPortrait.jpg' },
-  { name:'Newen', desc:'Gris con pecho blanco y una mirada única. Tranquilo, pero valiente.',
+  { name:'Newen', desc:'Rescatada de un estacionamiento, muy delgada y enfermita. Hoy está sana y es una gatita muy amorosa que busca un hogar donde la amen.',
     base:'#a59b90', pattern:'bicolor', c2:'#ffffff', eyes:['#8fd16a','#8fd16a'], ear:'pointy',
     size:1, head:1.15, leg:1,
     p:{energy:1.1,hunger:1,social:1.2,sleepy:1.1,vocal:1,playful:1.2},
-    tags:['Gris','Tranquilo'],
+    salud:['Vacunada','Con microchip','Esterilizada'], personalidad:'Amorosa', hogar:'Depto con malla, apto para niños. Debe ser hija única gatuna.', region:'Santiago', edad:'6 años',
     foto:'Portraits/NewenPortrait.jpg' },
-  { name:'Merlot', desc:'Negrito como la noche y de ojos verde limón. Misterioso, pero muy cariñoso.',
+  { name:'Merlot', desc:'Rescatada junto a sus bebés del entretecho de un colegio. Tímida y suave, pero muy regalona cuando se siente segura.',
     base:'#1c1c1c', pattern:'solid', c2:'#1c1c1c', eyes:['#cfe36a','#cfe36a'], ear:'pointy',
     size:1, head:1.15, leg:1,
     p:{energy:1.2,hunger:1.1,social:1.3,sleepy:1,vocal:1,playful:1.3},
-    tags:['Negro','Cariñoso'] },
-  { name:'Bebe', desc:'Café y blanco, de ojitos celestes. Pequeño, juguetón y muy regalón.',
+    salud:['Vacunada','Esterilizada','Desparasitada'], personalidad:'Tranquila', region:'Valdivia', edad:'4 años',
+    foto:'Portraits/MerlotPortrait.png' },
+  { name:'Bebe', desc:'Lo abandonaron y lo atropellaron en la calle, con varias fracturas. Gracias al veterinario y a las donaciones se recuperó muy bien. 🩷',
     base:'#ffffff', pattern:'bicolor', c2:'#8a5a3c', eyes:['#7fc4ea','#7fc4ea'], ear:'pointy',
     size:1, head:1.15, leg:1,
     p:{energy:1.3,hunger:1.1,social:1.3,sleepy:1.1,vocal:1,playful:1.4},
-    tags:['Café y blanco','Regalón'] },
+    salud:['Vacunado','Con microchip','Esterilizado'], personalidad:'Juguetón', region:'Santiago', edad:'3 años',
+    foto:'Portraits/BebePortrait.jpg' },
+  { name:'Panqueque', desc:'Hermosa gatita naranja rescatada de una toma en Cerrillos. Dulce como su nombre y lista para un hogar que la quiera.',
+    base:'#f6c26b', pattern:'tabby', c2:'#e39a45', eyes:['#f2b437','#f2b437'], ear:'pointy',
+    size:1, head:1.15, leg:1,
+    p:{energy:1.1,hunger:1.3,social:1.3,sleepy:1.1,vocal:1,playful:1.2},
+    salud:['Vacunada','!Sin microchip','!Sin esterilizar'], personalidad:'Dulce', region:'Concepción', edad:'5 años',
+    foto:'Portraits/PanquequePortrait-web.jpg' },
 ];
 
 /* Forma de la cabeza y orejas (se calcula una vez por gato) */

@@ -59,6 +59,7 @@ const BOCAS = {
   'Boca04': { cerrada:'Boca04-cerrada.png', abierta:'Boca04-abierta.png', centro:[14, 14] },
   'Boca05': { cerrada:'Boca05-cerrada.png', abierta:'Boca05-abierta.png', centro:[13, 15] },
   'Boca06': { cerrada:'Boca06-cerrada.png', abierta:'Boca06-abierta.png', centro:[21, 15] },
+  'Boca07': { cerrada:'Boca07-cerrada.png', abierta:'Boca07-abierta.png', centro:[17, 14] },
 };
 const CARPETA_BOCAS = 'gatos/Bocas/';
 
@@ -161,6 +162,20 @@ const PIEZAS_GATOS = {
     boca: { estilo:'Boca06' },
     patas:{ arriba:[36, 20], pie:[36, 133] },
     cola: { base:[111, 169], rigida:true }
+  },
+
+  // Panqueque: misma plantilla y escala que los demás.
+  'Panqueque': { carpeta:'gatos/Panqueque/', tamano:0.78, patasDetras:true,
+    torso:  { centro:[132, 78], hombro:[149, 124], cadera:[121, 120],
+              hombroLejos:[222, 111], caderaLejos:[37, 106], cuello:[188, 46], cola:[35, 50] },
+    cabeza: { cuello:[57, 148], centro:[97, 89], orejaAtras:[42, 76], orejaAdelante:[149, 86],
+              ojoCerca:[103, 88], ojoLejos:[103, 88], boca:[108, 129] },
+    orejaAtras:    { base:[47, 133], angulo:0 },
+    orejaAdelante: { base:[52, 138], angulo:0 },
+    ojo:  { centro:[77, 39], unico:true, cerrado:'ojo-cerrado.png' },
+    boca: { estilo:'Boca07' },
+    patas:{ arriba:[36, 20], pie:[36, 133] },
+    cola: { base:[93, 162], rigida:true }
   },
 
   // 'Calcetin':  { carpeta:'gatos/calcetin/' },

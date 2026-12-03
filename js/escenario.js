@@ -103,9 +103,9 @@ const BAJAR_PC = { repisaIzq:70, repisaDer:70, amarra:80 };
    escala: tamaño (1 = igual que en el lienzo de 1920x1080)
    suelo:  altura del suelo bajo el mueble, en FondoMobile.png */
 const MUEBLES_FONDO_CEL = {
-  rascador:  { ancla:[155, 632],  en:[183, 1272], escala:1.17, suelo:1272, bajar:40 },   // bajar negativo = más arriba
-  repisaIzq: { ancla:[969, 258],  en:[261, 735],  escala:1.11, suelo:1170 },   // repisa alta (izquierda)
-  repisaDer: { ancla:[1562, 357], en:[826, 819],  escala:1.11, suelo:1170, bajar:-45 },   // repisa baja (derecha); bajar: cuánto más abajo
+  rascador:  { ancla:[155, 632],  en:[183, 1272], escala:1.17, suelo:1272, bajar:-50 },   // bajar negativo = más arriba
+  repisaIzq: { ancla:[969, 258],  en:[226, 735],  escala:1.11, suelo:1170 },   // repisa alta (izquierda)
+  repisaDer: { ancla:[1562, 357], en:[829, 819],  escala:1.11, suelo:1170, bajar:-45 },   // repisa baja (derecha); bajar: cuánto más abajo
   // la amarra no está en la referencia: usa MUEBLES_CEL
 };
 const CAJA_FONDO_CEL = { en:[773, 1545], escala:.985 };   // centro de abajo del frente de la caja
