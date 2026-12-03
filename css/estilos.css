@@ -62,6 +62,7 @@
   .panel .accion:hover{transform:translateY(-2px)}
   .panel .accion{display:flex;align-items:center;justify-content:center;gap:10px}
   .panel .accion .flecha{height:1.3em;width:auto;display:block;pointer-events:none}
+  .panel .accion{background:var(--accent)}   /* mismo verde que "Adoptar" */
   .panel .accion.adoptar{background:var(--accent);color:var(--ink)}
   /* Computador: panel ancho, foto a la izquierda y texto a la derecha (en celular queda vertical) */
   @media (min-width:761px){

@@ -67,7 +67,7 @@ function climbTasks(c, s){
    Para que no se amontonen: los gatos eligen lugares lejos de los demás
    (contando también hacia dónde va caminando cada uno). */
 const QUIETOS = new Set(['idle','sleep','groom','stretch','meow']);
-const ESPACIO_GATO = 150;   // distancia mínima cómoda entre gatos (más grande = más separados)
+const ESPACIO_GATO = 300;   // distancia mínima cómoda entre gatos (más grande = más separados)
 // dónde está (o va a estar) otro gato en el piso
 function posicionFinal(o){
   if(o.spot) return null;                                  // está arriba de un mueble: no estorba en el piso
@@ -84,11 +84,11 @@ function holgura(c, x, y){
 // de varios puntos al azar, elige el que queda más lejos de los otros gatos
 function puntoLibre(c, cerca){
   let mejor = null, mh = -1;
-  for(let i = 0; i < 10; i++){
+  for(let i = 0; i < 18; i++){
     const pt = (cerca && i < 6) ? nearPoint(c, 260) : { x:rand(40, W-40), y:rand(walkTop, floorBot) };
     const h = holgura(c, pt.x, pt.y);
     if(h > mh){ mh = h; mejor = pt; }
-    if(h > ESPACIO_GATO*G*2.2) break;
+    if(h > ESPACIO_GATO*G*1.8) break;
   }
   return mejor;
 }
@@ -141,7 +141,7 @@ function plan(c){
     case 'eat': c.tasks = [...bowlTasks(c, food), {type:'idle', pose:'sit', dur:rand(.8,1.6)}, {type:'groom', dur:rand(1.5,3)}]; break;
     case 'drink': c.tasks = [...bowlTasks(c, water), {type:'idle', pose:'sit', dur:1}]; break;
     case 'treat': c.tasks = [{type:'treat', treat}]; tomarTicket(c, 'premio', treat); break;
-    case 'wander': { const pt = puntoLibre(c, R() < .6); c.tasks = [{type:'move', x:pt.x, y:pt.y}, {type:'idle', dur:rand(1,4), pose:pick(['sit','stand','sit','loaf'])}]; break; }
+    case 'wander': { const pt = puntoLibre(c, R() < .35); c.tasks = [{type:'move', x:pt.x, y:pt.y}, {type:'idle', dur:rand(1,4), pose:pick(['sit','stand','sit','loaf'])}]; break; }
     case 'sit': c.tasks = [{type:'idle', dur:rand(3,7), pose:'sit'}]; correrseSiHaceFalta(c); break;
     case 'loaf': c.tasks = [{type:'idle', dur:rand(4,9), pose:'loaf'}]; correrseSiHaceFalta(c); break;
     case 'groom': c.tasks = [{type:'idle', dur:.4, pose:'sit'}, {type:'groom', dur:rand(2,4.5)}]; correrseSiHaceFalta(c); break;
@@ -447,7 +447,7 @@ function updateCat(c, dt){
   if(!c.spot && !c.hidden && c.z < 1 && c.task && QUIETOS.has(c.task.type)){
     for(const o of cats){
       if(o === c || o.spot || o.hidden || o.z >= 1 || !o.task || !QUIETOS.has(o.task.type)) continue;
-      const dx = c.x - o.x, dy = (c.y - o.y)*2, d = Math.hypot(dx, dy), min = 85*G;
+      const dx = c.x - o.x, dy = (c.y - o.y)*2, d = Math.hypot(dx, dy), min = 160*G;
       if(d < min){
         const f = (min - d)/min*30*G*dt, l = d || 1;
         c.x = clampX(c.x + (d ? dx/l : (R() < .5 ? -1 : 1))*f); c.y = clampY(c.y + (dy/l)*f*.4);
