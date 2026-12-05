@@ -85,6 +85,8 @@
   .panel{background:var(--ink);color:#fbe9c8;border-color:var(--paper);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
   .panel .panel-foto{border:0}
   .panel{border:0}   /* sin bordes en la ficha del gato */
+  /* ventana de los productos: mismo estilo que la ficha, por ahora vacía */
+  .panel.panel-producto{display:block;min-height:min(420px,70vh)}
   .panel .tags span{color:var(--ink);background:#fbe9c8}   /* etiquetas crema */
   .panel .tags span.pendiente{background:#f6c1bd}
   .panel .close{color:var(--ink);background:var(--accent)}   /* X verde, como los botones */

@@ -130,6 +130,19 @@ function dibujarConBrillo(m, T, x, y0, w, hh, X, Y, e){
   }
   ctx.drawImage(m.img, x, y0, w, hh, dx, dy, dw, dh);
 }
+/* ── Ventana de cada producto (al hacerle clic) ──
+   Por ahora está vacía; data-producto dice cuál se abrió (poster, sacos o aguaVaso),
+   para después ponerle contenido distinto a cada uno. */
+const ventanaProducto = document.getElementById('producto');
+let productoAbiertoEn = 0;
+function abrirProducto(grupo){ if(!ventanaProducto) return; ventanaProducto.dataset.producto = grupo; ventanaProducto.hidden = false; productoAbiertoEn = performance.now(); }
+function cerrarProducto(){ if(ventanaProducto) ventanaProducto.hidden = true; }
+if(ventanaProducto){
+  document.getElementById('productoClose').addEventListener('click', cerrarProducto);
+  // clic fuera la cierra (no el mismo toque que la abrió: en el celular ese toque termina encima del fondo)
+  ventanaProducto.addEventListener('click', e => { if(e.target === ventanaProducto && performance.now() - productoAbiertoEn > 400) cerrarProducto(); });
+  window.addEventListener('keydown', e => { if(e.key === 'Escape') cerrarProducto(); });
+}
 // qué objeto con brillo está bajo el punto (x, y) de la pantalla
 function objetoConBrillo(x, y){
   for(let i = MUEBLES_PC.length - 1; i >= 0; i--){
@@ -147,9 +160,12 @@ function objetoConBrillo(x, y){
     objetoBajoMouse = objetoConBrillo(...pos(e)); toqueHasta = 0;
   });
   cv.addEventListener('pointerleave', () => { objetoBajoMouse = null; });
-  cv.addEventListener('pointerdown', e => {   // en el celular: brilla un ratito al tocarlo
-    if(e.pointerType === 'mouse') return;
-    const g = objetoConBrillo(...pos(e)); if(g){ objetoBajoMouse = g; toqueHasta = performance.now() + 1200; }
+  cv.addEventListener('pointerdown', e => {
+    const g = objetoConBrillo(...pos(e)); if(!g) return;
+    if(typeof hitCat === 'function' && hitCat(e.clientX, e.clientY)) return;   // si hay un gato encima, gana el gato
+    if(e.pointerType !== 'mouse'){ objetoBajoMouse = g; toqueHasta = performance.now() + 1200; }   // celular: brilla un ratito
+    e.stopImmediatePropagation();   // que no se active la herramienta (láser, premio...)
+    abrirProducto(g);
   });
 })();
 // agrega los muebles a la lista de cosas a dibujar, ordenados por profundidad
