@@ -67,7 +67,19 @@ function climbTasks(c, s){
    Para que no se amontonen: los gatos eligen lugares lejos de los demás
    (contando también hacia dónde va caminando cada uno). */
 const QUIETOS = new Set(['idle','sleep','groom','stretch','meow']);
-const ESPACIO_GATO = 300;   // distancia mínima cómoda entre gatos (más grande = más separados)
+const ESPACIO_GATO = 380;   // distancia cómoda que buscan al elegir dónde ir (más grande = más separados)
+/* Radio personal: ningún gato deja que otro se le acerque más que esto en el piso
+   (si pasa, los dos se van separando). No cuenta cuando están haciendo algo juntos
+   o en algo puntual: cariño, juego, pelea, comer, tomar agua, premio, pelota, láser... */
+const RADIO_GATO = 200;     // tamaño del radio (más grande = más separados)
+const FUERZA_RADIO = 110;   // qué tan rápido se separan cuando se meten en el radio del otro
+const INTERACCIONES = new Set(['carino','erizado','wrestle','chase','flee','sniffAt','pounceTo','crouch',
+  'eat','drink','munch','treat','ball','laser','zoom','pet','jump','hop','occupy','esperar']);
+// el gato está (o va camino a) hacer algo con otro o con un objeto
+function enInteraccion(c){
+  if(c.task && INTERACCIONES.has(c.task.type)) return true;
+  return c.tasks.some(t => INTERACCIONES.has(t.type));
+}
 // dónde está (o va a estar) otro gato en el piso
 function posicionFinal(o){
   if(o.spot) return null;                                  // está arriba de un mueble: no estorba en el piso
@@ -94,9 +106,10 @@ function puntoLibre(c, cerca){
 }
 // si el gato va a quedarse quieto en el piso y tiene a otro encima, primero se corre
 function correrseSiHaceFalta(c){
-  if(c.spot || holgura(c, c.x, c.y) > ESPACIO_GATO*G) return;
+  if(c.spot || holgura(c, c.x, c.y) > RADIO_GATO*1.4*G) return;   // solo si alguien está cerca de su radio
+  if(!hayTicket('caminar')) return;   // correrse también es caminar: sin ticket, se queda (el radio igual los separa)
   const pt = puntoLibre(c, true);
-  if(pt) c.tasks.unshift({type:'move', x:pt.x, y:pt.y});
+  if(pt && tomarTicket(c, 'caminar')) c.tasks.unshift({type:'move', x:pt.x, y:pt.y}, {type:'soltarTicket'});
 }
 
 function nearPoint(c, r){ return { x: clampX(c.x + rand(-r, r)*G), y: clampY(c.y + rand(-r*.45, r*.45)*G) }; }
@@ -119,10 +132,11 @@ function plan(c){
   const food = freeBowl('food', c), water = freeBowl('water', c);
   const treat = treats.find(t => !t.eaten && hayTicket('premio', t));
   const opts = [
-    ['wander', 1.3], ['sit', .9], ['loaf', .5], ['groom', .6], ['stretch', .3],
+    ['sit', .9], ['loaf', .5], ['groom', .6], ['stretch', .3],
     ['sleep', .7*p.sleepy]
   ];
   // actividades con ticket: solo se ofrecen si queda cupo
+  opts.push(['wander', 1.3]);
   if(hayTicket('maullar')) opts.push(['meow', 2.2*p.vocal]);   // maúllan seguido (antes .35)
   if(hayTicket('pelota'))  opts.push(['ball', .55*p.playful]);
   if(hayTicket('zoomies')) opts.push(['zoom', .1*p.playful]);
@@ -135,13 +149,19 @@ function plan(c){
   }
   if(freeSpot(['tree','shelf'])) opts.push(['climb', (.5*p.energy + .2)*(c.def.climber ? 2.5 : 1)]);
   if(freeSpot(['box'])) opts.push(['box', .35]);
+  // caminar también usa tickets: si ya hay CUPOS gatos caminando, este elige algo sin caminar
+  const sinTicket = !hayTicket('caminar');
+  for(let i = opts.length - 1; i >= 0; i--) if(sinTicket && CAMINAN.has(opts[i][0])) opts.splice(i, 1);
 
   const k = escalaGato();
-  switch(weighted(opts)){
+  const eleccion = weighted(opts);
+  let caminaDormir = false;
+  switch(eleccion){
     case 'eat': c.tasks = [...bowlTasks(c, food), {type:'idle', pose:'sit', dur:rand(.8,1.6)}, {type:'groom', dur:rand(1.5,3)}]; break;
     case 'drink': c.tasks = [...bowlTasks(c, water), {type:'idle', pose:'sit', dur:1}]; break;
     case 'treat': c.tasks = [{type:'treat', treat}]; tomarTicket(c, 'premio', treat); break;
-    case 'wander': { const pt = puntoLibre(c, R() < .35); c.tasks = [{type:'move', x:pt.x, y:pt.y}, {type:'idle', dur:rand(1,4), pose:pick(['sit','stand','sit','loaf'])}]; break; }
+    case 'wander': { const pt = puntoLibre(c, R() < .25);
+      c.tasks = [{type:'move', x:pt.x, y:pt.y}, {type:'idle', dur:rand(1,4), pose:pick(['sit','stand','sit','loaf'])}]; break; }
     case 'sit': c.tasks = [{type:'idle', dur:rand(3,7), pose:'sit'}]; correrseSiHaceFalta(c); break;
     case 'loaf': c.tasks = [{type:'idle', dur:rand(4,9), pose:'loaf'}]; correrseSiHaceFalta(c); break;
     case 'groom': c.tasks = [{type:'idle', dur:.4, pose:'sit'}, {type:'groom', dur:rand(2,4.5)}]; correrseSiHaceFalta(c); break;
@@ -149,8 +169,10 @@ function plan(c){
     case 'meow': c.tasks = [{type:'meow'}, {type:'idle', dur:rand(1,2), pose:'sit'}]; tomarTicket(c, 'maullar'); break;
     case 'sleep': {
       const o = [['floor',1]], bd = freeSpot(['bed']), tr = spotById('t2'), bx = freeSpot(['box']), sh = freeSpot(['shelf']);
-      if(bd) o.push(['bed',3]); if(!tr.occ) o.push(['tree',1.2]); if(bx) o.push(['box',1]); if(sh) o.push(['shelf',.8]);
-      const ch = weighted(o);
+      if(!sinTicket){   // ir a dormir a un mueble también es caminar: si no hay ticket, duerme donde está
+        if(bd) o.push(['bed',3]); if(!tr.occ) o.push(['tree',1.2]); if(bx) o.push(['box',1]); if(sh) o.push(['shelf',.8]);
+      }
+      const ch = weighted(o); caminaDormir = ch !== 'floor';
       if(ch==='bed' && bd.z > 20) c.tasks = [...climbTasks(c, bd), {type:'idle', dur:.8, pose:'loaf'}, {type:'sleep', dur:rand(12,25)}];   // cama colgante: hay que saltar
       else if(ch==='bed'){ bd.occ = c; c.reserved = bd; c.tasks = [{type:'move', x:bd.x, y:bd.y}, {type:'occupy', spot:bd}, {type:'idle', dur:.8, pose:'loaf'}, {type:'sleep', dur:rand(12,25)}]; }
       else if(ch==='tree') c.tasks = [...climbTasks(c, tr), {type:'sleep', dur:rand(12,25)}];
@@ -178,7 +200,17 @@ function plan(c){
     case 'climb': { const s = freeSpot(['tree','shelf']); c.tasks = [...climbTasks(c, s), {type:'idle', dur:rand(3,7), pose:pick(['sit','loaf'])}]; break; }
     case 'box': { const s = freeSpot(['box']); c.tasks = [...climbTasks(c, s), {type:'idle', dur:rand(4,9), pose:pick(['sit','loaf'])}]; break; }
   }
+  if(CAMINAN.has(eleccion) || caminaDormir) caminarConTicket(c);
   if(!c.tasks.length) c.tasks = [{type:'idle', dur:2, pose:'sit'}];
+}
+/* Ticket de caminar (ver TICKETS.caminar en tickets.js): actividades en que el gato camina hasta otro lado.
+   El ticket se toma al partir y se devuelve apenas llega (no mientras se queda ahí). */
+const CAMINAN = new Set(['wander', 'eat', 'drink', 'sniff', 'climb', 'box']);
+function caminarConTicket(c){
+  let ultimo = -1;
+  c.tasks.forEach((t, i) => { if(t.type === 'move') ultimo = i; });
+  if(ultimo < 0 || !tomarTicket(c, 'caminar')) return;
+  c.tasks.splice(ultimo + 1, 0, {type:'soltarTicket'});
 }
 
 /* Enfrentamiento: los dos gatos quedan frente a frente, erizados,
@@ -419,6 +451,7 @@ function runTask(c, t, dt){
       return c.taskT > t.dur;
     }
     case 'occupy': return true;
+    case 'soltarTicket': soltarTicket(c); return true;   // llegó a donde iba: devuelve el ticket de caminar
   }
   return true;
 }
@@ -443,13 +476,13 @@ function updateCat(c, dt){
     if(t.type==='pet' || t.type==='sniffAt') pararRonroneo(c);
     c.task = null;
   }
-  // si dos gatos quietos quedaron encimados en el piso, se separan despacito
-  if(!c.spot && !c.hidden && c.z < 1 && c.task && QUIETOS.has(c.task.type)){
+  // radio personal: si otro gato se metió en su radio, se separan (salvo que estén interactuando)
+  if(!c.spot && !c.hidden && c.z < 1 && !enInteraccion(c)){
     for(const o of cats){
-      if(o === c || o.spot || o.hidden || o.z >= 1 || !o.task || !QUIETOS.has(o.task.type)) continue;
-      const dx = c.x - o.x, dy = (c.y - o.y)*2, d = Math.hypot(dx, dy), min = 160*G;
+      if(o === c || o.spot || o.hidden || o.z >= 1 || enInteraccion(o)) continue;
+      const dx = c.x - o.x, dy = (c.y - o.y)*2, d = Math.hypot(dx, dy), min = RADIO_GATO*G;
       if(d < min){
-        const f = (min - d)/min*30*G*dt, l = d || 1;
+        const f = (min - d)/min*FUERZA_RADIO*G*dt, l = d || 1;
         c.x = clampX(c.x + (d ? dx/l : (R() < .5 ? -1 : 1))*f); c.y = clampY(c.y + (dy/l)*f*.4);
       }
     }

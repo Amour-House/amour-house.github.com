@@ -60,6 +60,7 @@ const BOCAS = {
   'Boca05': { cerrada:'Boca05-cerrada.png', abierta:'Boca05-abierta.png', centro:[13, 15] },
   'Boca06': { cerrada:'Boca06-cerrada.png', abierta:'Boca06-abierta.png', centro:[21, 15] },
   'Boca07': { cerrada:'Boca07-cerrada.png', abierta:'Boca07-abierta.png', centro:[17, 14] },
+  'Boca08': { cerrada:'Boca08-cerrada.png', abierta:'Boca08-abierta.png', centro:[14, 15] },
 };
 const CARPETA_BOCAS = 'gatos/Bocas/';
 
@@ -176,6 +177,20 @@ const PIEZAS_GATOS = {
     boca: { estilo:'Boca07' },
     patas:{ arriba:[36, 20], pie:[36, 133] },
     cola: { base:[93, 162], rigida:true }
+  },
+
+  // Popin: misma plantilla y escala que los demás (cabeza ancha, como Bebe).
+  'Popin': { carpeta:'gatos/Popin/', tamano:0.78, patasDetras:true,
+    torso:  { centro:[133, 80], hombro:[149, 125], cadera:[121, 121],
+              hombroLejos:[222, 112], caderaLejos:[37, 107], cuello:[177, 46], cola:[36, 48] },
+    cabeza: { cuello:[66, 146], centro:[116, 91], orejaAtras:[62, 77], orejaAdelante:[170, 86],
+              ojoCerca:[124, 88], ojoLejos:[124, 88], boca:[129, 129] },
+    orejaAtras:    { base:[47, 133], angulo:0 },
+    orejaAdelante: { base:[52, 138], angulo:0 },
+    ojo:  { centro:[77, 39], unico:true, cerrado:'ojo-cerrado.png' },
+    boca: { estilo:'Boca08' },
+    patas:{ arriba:[36, 20], pie:[36, 133] },
+    cola: { base:[111, 169], rigida:true }
   },
 
   // 'Calcetin':  { carpeta:'gatos/calcetin/' },

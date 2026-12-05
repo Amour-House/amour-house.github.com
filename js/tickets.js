@@ -20,6 +20,7 @@ const TICKETS = {
   jugar:   { cupos:2, descanso:5 },               // persecuciones y peleas de juego: una pareja a la vez
   zoomies: { cupos:1, descanso:12 },              // carreras locas: uno a la vez y no muy seguido
   maullar: { cupos:1, descanso:1.5 },             // que no maúllen en coro
+  caminar: { cupos:3 },                           // pasear por el catio: máximo 3 gatos caminando a la vez
 };
 const ESPERA_MAX = 9;   // segundos que un gato espera en la fila antes de aburrirse
 

@@ -62,6 +62,12 @@ const CAT_DEFS = [
     p:{energy:1.1,hunger:1.3,social:1.3,sleepy:1.1,vocal:1,playful:1.2},
     salud:['Vacunada','!Sin microchip','!Sin esterilizar'], personalidad:'Dulce', region:'Concepción', edad:'5 años',
     foto:'Portraits/PanquequePortrait-web.jpg' },
+  { name:'Popin', desc:'La encontraron de cachorrita escondida en una caja afuera de una feria. Curiosa e inquieta, persigue todo lo que se mueve y después duerme al sol.',
+    base:'#ffffff', pattern:'bicolor', c2:'#2b2b2b', eyes:['#f2a93b','#f2a93b'], ear:'pointy',
+    size:1, head:1.15, leg:1,
+    p:{energy:1.4,hunger:1.1,social:1.2,sleepy:1,vocal:1.1,playful:1.5},
+    salud:['Vacunada','Con microchip','Esterilizada'], personalidad:'Curiosa', region:'Santiago', edad:'1 año',
+    foto:'Portraits/PopinPortrait.jpg' },
 ];
 
 /* Forma de la cabeza y orejas (se calcula una vez por gato) */

@@ -8,7 +8,7 @@
 
   const NOMBRES = {
     rascador:'Rascador', repisaIzq:'Repisa alta', repisaDer:'Repisa baja', amarra:'Cama colgante',
-    caja:'Caja', comida1:'Comida 1', comida2:'Comida 2', agua1:'Agua 1', agua2:'Agua 2',
+    caja:'Caja', poster:'Póster', sacos:'Sacos de comida', aguaVaso:'Vaso de agua', comida1:'Comida 1', comida2:'Comida 2', agua1:'Agua 1', agua2:'Agua 2',
   };
   let elegido = null, arrastre = null, verGatos = false;
 

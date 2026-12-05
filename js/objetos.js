@@ -72,6 +72,10 @@ const MUEBLES_PC = [
   { grupo:'repisaDer', archivo:'Imagenes/Reposadera2.png', caja:REPISA_DER, suelo:552 },
   { grupo:'amarra', archivo:'Imagenes/AmarraLOWER.png', caja:[490, 0, 175, 415], suelo:565, escala:AMARRA.escala, pivote:AMARRA.pivote, detras:true },
   { grupo:'amarra', archivo:'Imagenes/AmarraUPPER.png', caja:[490, 0, 175, 415], suelo:565, escala:AMARRA.escala, pivote:AMARRA.pivote, delante:true, cuerda:[576, 0] },
+  // objetos con brillo al pasar el mouse (ya vienen dibujados sobre el Fondo.png actual)
+  { grupo:'poster',   archivo:'Imagenes/Poster.png',   caja:[420, 68, 115, 153],  suelo:214, detras:true, brilla:true },
+  { grupo:'sacos',    archivo:'Imagenes/Sacos.png',    caja:[1624, 346, 296, 201], suelo:540, brilla:true },
+  { grupo:'aguaVaso', archivo:'Imagenes/AguaVaso.png', caja:[283, 727, 120, 226], suelo:946, brilla:true },
 ];
 const _imgMueble = {};
 for(const m of MUEBLES_PC){
@@ -91,8 +95,63 @@ function dibujarMueble(m, desde){
     ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = Math.max(1.5, 3*T.s);
     ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, T.oy + m.cuerda[1]*T.s + 1); ctx.stroke();
   }
+  if(m.brilla){ dibujarConBrillo(m, T, x, y0, w, hh, X, Y, e); return; }
   ctx.drawImage(m.img, x, y0, w, hh, T.ox + X*T.s, T.oy + Y*T.s, w*e*T.s, hh*e*T.s);
 }
+
+/* ── Brillo al pasar el mouse (póster, sacos y vaso de agua) ──
+   Al pasar el mouse encima, sale un brillo por detrás y el objeto se levanta un poquito.
+   En el celular (sin mouse) pasa lo mismo un ratito al tocarlo. */
+const BRILLO_OBJETO = {
+  color:'rgba(255, 226, 140, 0.95)',   // color del brillo
+  tamano:34,                           // qué tan grande es el brillo (px del fondo)
+  subir:10,                            // cuánto se levanta (px del fondo)
+  velocidad:9,                         // qué tan rápido aparece y se va
+};
+const brilloObjeto = {};   // grupo -> { meta: 0 o 1, v: valor actual, t: último tiempo }
+let objetoBajoMouse = null, toqueHasta = 0;
+function nivelBrillo(grupo){
+  const b = brilloObjeto[grupo] = brilloObjeto[grupo] || { v:0, t:performance.now() };
+  const ahora = performance.now(), dt = Math.min(.1, (ahora - b.t)/1000); b.t = ahora;
+  const meta = (objetoBajoMouse === grupo && (toqueHasta === 0 || ahora < toqueHasta)) ? 1 : 0;
+  b.v += (meta - b.v)*Math.min(1, dt*BRILLO_OBJETO.velocidad);
+  if(Math.abs(meta - b.v) < .002) b.v = meta;
+  return b.v;
+}
+function dibujarConBrillo(m, T, x, y0, w, hh, X, Y, e){
+  const v = nivelBrillo(m.grupo), suave = v*v*(3 - 2*v);
+  const dx = T.ox + X*T.s, dy = T.oy + Y*T.s - BRILLO_OBJETO.subir*T.s*suave, dw = w*e*T.s, dh = hh*e*T.s;
+  if(suave > .01){
+    ctx.save();
+    ctx.shadowColor = BRILLO_OBJETO.color; ctx.shadowBlur = BRILLO_OBJETO.tamano*T.s*suave*DPR;
+    ctx.globalAlpha = suave;
+    for(let i = 0; i < 2; i++) ctx.drawImage(m.img, x, y0, w, hh, dx, dy, dw, dh);   // dos veces: brillo más fuerte
+    ctx.restore();
+  }
+  ctx.drawImage(m.img, x, y0, w, hh, dx, dy, dw, dh);
+}
+// qué objeto con brillo está bajo el punto (x, y) de la pantalla
+function objetoConBrillo(x, y){
+  for(let i = MUEBLES_PC.length - 1; i >= 0; i--){
+    const m = MUEBLES_PC[i]; if(!m.brilla) continue;
+    const T = transformarMueble(m.grupo); if(!T) continue;
+    const [cx, cy, w, h] = m.caja, X = T.ox + cx*T.s, Y = T.oy + cy*T.s;
+    if(x >= X && x <= X + w*T.s && y >= Y && y <= Y + h*T.s) return m.grupo;
+  }
+  return null;
+}
+(function(){
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)*W/r.width, (e.clientY - r.top)*H/r.height]; };
+  cv.addEventListener('pointermove', e => {
+    if(e.pointerType !== 'mouse') return;
+    objetoBajoMouse = objetoConBrillo(...pos(e)); toqueHasta = 0;
+  });
+  cv.addEventListener('pointerleave', () => { objetoBajoMouse = null; });
+  cv.addEventListener('pointerdown', e => {   // en el celular: brilla un ratito al tocarlo
+    if(e.pointerType === 'mouse') return;
+    const g = objetoConBrillo(...pos(e)); if(g){ objetoBajoMouse = g; toqueHasta = performance.now() + 1200; }
+  });
+})();
 // agrega los muebles a la lista de cosas a dibujar, ordenados por profundidad
 function agregarMuebles(items){
   if(!fondoImg()) return;

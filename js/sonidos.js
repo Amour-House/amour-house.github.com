@@ -17,6 +17,8 @@ const SONIDOS_GATOS = {
   'Lechuga':     { carpeta:'Sounds/Lechuga/',    miaus:['miau1.wav','miau2.wav','miau3.wav'], ronroneo:'runrun.wav', enojo:'angry.wav', easter:'EasterEgg.wav' },
   'Dorito':      { carpeta:'Sounds/Dorito/',     miaus:['miau1.wav','miau2.wav','miau3.wav'], ronroneo:'runrun.wav', enojo:'Angry.wav', easter:'EasterEgg.wav' },
   'Billie Jean': { carpeta:'Sounds/BillieJean/', miaus:['Miau1.wav','miau2.wav','miau3.wav'], ronroneo:'runrun.wav', enojo:'angry.wav', easter:'EasterEgg.wav' },
+  'Zyra':        { carpeta:'Sounds/Zyra/',       miaus:['Miau1.wav','Miau2.wav','Miau3.wav'], ronroneo:'RunRun.wav', enojo:'Angry.wav', easter:'EasterEgg.wav' },
+  'Bebe':        { carpeta:'Sounds/Bebe/',       miaus:['Miau1.wav','Miau2.wav','Miau3.wav','Miau4.wav'], ronroneo:'RunRun.wav', enojo:'Angry.wav', easter:'Easter Egg.wav' },
 };
 
 /* ── Volumen: botón que abre un panel con dos barritas (música y gatos) ── */

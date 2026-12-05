@@ -81,6 +81,20 @@
   .panel .hogar{margin-top:10px}
   .panel .hogar p:last-child{font-size:15px;line-height:1.35;margin-top:2px}
   .panel .hogar[hidden]{display:none}
+  /* Ficha del gato con los colores invertidos: fondo café oscuro y texto durazno (como el logo) */
+  .panel{background:var(--ink);color:#fbe9c8;border-color:var(--paper);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+  .panel .panel-foto{border:0}
+  .panel{border:0}   /* sin bordes en la ficha del gato */
+  .panel .tags span{color:var(--ink);background:#fbe9c8}   /* etiquetas crema */
+  .panel .tags span.pendiente{background:#f6c1bd}
+  .panel .close{color:var(--ink);background:var(--accent)}   /* X verde, como los botones */
+  /* X dibujada con dos rayitas: así queda justo al centro del círculo (la letra × de la fuente queda corrida) */
+  .panel .close{display:block;padding:0;font-size:0;color:transparent}
+  .panel .close::before,.panel .close::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:3px;border-radius:2px;background:var(--ink)}
+  .panel .close::before{transform:translate(-50%,-50%) rotate(45deg)}
+  .panel .close::after{transform:translate(-50%,-50%) rotate(-45deg)}
+  .panel .accion .flecha{transform:rotate(-90deg)}   /* flecha de "Ver edad" apuntando a la derecha */
+  .panel .accion{box-shadow:3px 3px 0 rgba(0,0,0,.35)}
   .state{margin-top:10px;font-size:14px}
   .bar{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13px;font-weight:600}
   .bar span{width:62px}

@@ -19,7 +19,8 @@ function ajusteEscenario(id){ const a = (AJUSTES_ESCENARIO[modoEscenario()] || {
 function unidadEscenario(){ const fi = fondoImg(); return fi ? (W >= ANCHO_MIN_PC ? fi.k : fi.u) : G; }
 function corrimiento(id){ const a = ajusteEscenario(id), u = unidadEscenario(); return a ? [(a.x || 0)*u, (a.y || 0)*u, a.escala || 1] : [0, 0, 1]; }
 // punto desde el que se agranda cada mueble (en el lienzo de 1920x1080): abajo al centro; la cama, desde donde cuelga
-const PIVOTE_MUEBLE = { rascador:[160, 665], repisaIzq:[1067, 300], repisaDer:[1662, 400], amarra:[576, 0] };
+const PIVOTE_MUEBLE = { rascador:[160, 665], repisaIzq:[1067, 300], repisaDer:[1662, 400], amarra:[576, 0],
+                        poster:[477, 214], sacos:[1771, 540], aguaVaso:[342, 946] };
 function ajustarMueble(grupo, T){
   if(!T) return T;
   const [dx, dy, e] = corrimiento(grupo), P = PIVOTE_MUEBLE[grupo] || [0, 0];
@@ -126,6 +127,9 @@ const BAJAR_PC = { repisaIzq:70, repisaDer:70, amarra:80 };
    suelo:  altura del suelo bajo el mueble, en FondoMobile.png */
 const MUEBLES_FONDO_CEL = {
   rascador:  { ancla:[155, 632],  en:[183, 1272], escala:1.17, suelo:1272, bajar:-50 },   // bajar negativo = más arriba
+  poster:    { ancla:[477, 214],  en:[352, 640],  escala:1.1,  suelo:640 },    // en el pilar de la izquierda
+  sacos:     { ancla:[1771, 540], en:[860, 1140], escala:1,    suelo:1140 },   // en el pasto, junto a la caja
+  aguaVaso:  { ancla:[342, 946],  en:[130, 1690], escala:1.1,  suelo:1690 },   // en el piso de madera
   repisaIzq: { ancla:[969, 258],  en:[226, 735],  escala:1.11, suelo:1170 },   // repisa alta (izquierda)
   repisaDer: { ancla:[1562, 357], en:[829, 819],  escala:1.11, suelo:1170, bajar:-45 },   // repisa baja (derecha); bajar: cuánto más abajo
   // la amarra no está en la referencia: usa MUEBLES_CEL
@@ -143,8 +147,11 @@ function fondoCel(){ const fi = fondoImg(); return fi && fi.img === FONDO_CEL ? 
 
 // cómo se pasa de píxeles del lienzo a la pantalla para cada mueble
 function transformarMueble(grupo){ return ajustarMueble(grupo, transformarMuebleBase(grupo)); }
+// estos objetos ya se dibujaron sobre el Fondo.png actual: en PC van tal cual, sin SUBIR_PC
+const SOBRE_FONDO_ACTUAL = ['poster', 'sacos', 'aguaVaso'];
 function transformarMuebleBase(grupo){
-  const fp = fondoPC(); if(fp) return { ox:fp.x, oy:fp.y + ((BAJAR_PC[grupo] || 0) - SUBIR_PC)*fp.k, s:fp.k };
+  const fp = fondoPC();
+  if(fp) return { ox:fp.x, oy:fp.y + ((BAJAR_PC[grupo] || 0) - (SOBRE_FONDO_ACTUAL.includes(grupo) ? 0 : SUBIR_PC))*fp.k, s:fp.k };
   const fc = fondoCel(), R = MUEBLES_FONDO_CEL[grupo];
   if(fc && R){
     const s = R.escala*fc.u;
@@ -191,10 +198,13 @@ function colocarMuebles(){
 }
 function ajustarPlatos(){ for(const b of bowls){ const [dx, dy, e] = corrimiento(b.id); b.x += dx; b.y += dy; b.esc = e; } }
 
-/* ── Luces de la guirnalda (solo PC) ──
+/* ── Luces de la guirnalda (PC y celular) ──
    Posición de cada ampolleta en Fondo.png (1920x1080). Cada una brilla y titila a su ritmo. */
 const LUCES = [[21,82],[64,70],[105,48],[138,18],[165,34],[201,58],[252,71],[307,70],[350,58],[394,40],[429,20],[461,38],[497,62],[535,74],[578,80],[628,75],[673,60],[714,33],[756,26],[798,47],[841,56],[896,52],[939,29],[978,28],[1021,52],[1076,56],[1119,47],[1160,26],[1203,33],[1243,60],[1289,75],[1339,80],[1382,74],[1420,62],[1456,38],[1488,20],[1523,40],[1566,58],[1609,70],[1665,70],[1716,58],[1752,34],[1779,18],[1811,48],[1853,70],[1896,82]];
 const BRILLO = { tamano:34, fuerza:.75, velocidad:1.6 };   // tamaño del halo (px del lienzo), intensidad y rapidez del titileo
+// lo mismo en celular: posición de cada ampolleta en FondoMobile.jpg (1080 de ancho)
+const LUCES_CEL = [[7,79],[45,71],[86,41],[125,27],[158,53],[202,68],[243,67],[288,49],[350,47],[387,70],[436,80],[490,63],[520,31],[546,28],[580,63],[634,80],[683,70],[720,47],[782,49],[826,67],[867,68],[911,53],[945,27],[982,41],[1025,71],[1063,79]];
+const BRILLO_CEL = { tamano:32 };   // tamaño del halo en celular (px de FondoMobile)
 const _halo = document.createElement('canvas');
 (function(){
   _halo.width = _halo.height = 128; const g = _halo.getContext('2d');
@@ -204,11 +214,12 @@ const _halo = document.createElement('canvas');
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 })();
 function dibujarLuces(){
-  const fp = fondoPC(); if(!fp) return;
-  const r = BRILLO.tamano*fp.k;
+  const fc = fondoCel(), fp = fondoPC() || fc; if(!fp) return;
+  const luces = fc ? LUCES_CEL : LUCES;
+  const r = (fc ? BRILLO_CEL.tamano : BRILLO.tamano)*fp.k;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  for(let i = 0; i < LUCES.length; i++){
-    const [x, y] = LUCES[i];
+  for(let i = 0; i < luces.length; i++){
+    const [x, y] = luces[i];
     // titileo suave + de vez en cuando un destello
     const t = time*BRILLO.velocidad + i*2.39;
     let a = .55 + .3*Math.sin(t) + .15*Math.sin(t*2.7 + i);
