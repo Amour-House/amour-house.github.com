@@ -337,7 +337,7 @@ function drawBall(){
 }
 
 /* Premio: el pescadito dibujado (Imagenes/pescado.png) */
-const PESCADO = { archivo:'Imagenes/pescado.png', recorte:[310, 522, 1160, 702], ancho:46 };   // ancho en pantalla (px, antes de la perspectiva)
+const PESCADO = { archivo:'Imagenes/pescado.png', recorte:[22, 117, 784, 348], ancho:46 };   // ancho en pantalla (px, antes de la perspectiva)
 const imgPescado = new Image(); imgPescado.src = PESCADO.archivo;
 function drawTreat(t){
   const k = G*depth(t.y), x = t.x, y = t.y - t.z, g = ctx;
