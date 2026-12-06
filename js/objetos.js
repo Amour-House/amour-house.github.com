@@ -336,9 +336,18 @@ function drawBall(){
   g.strokeStyle = '#e86a8f'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(ball.x+r*.6, ball.y-r*.3); g.quadraticCurveTo(ball.x+r*1.8, ball.y, ball.x+r*2.4, ball.y-1); g.stroke();
 }
 
+/* Premio: el pescadito dibujado (Imagenes/pescado.png) */
+const PESCADO = { archivo:'Imagenes/pescado.png', recorte:[310, 522, 1160, 702], ancho:46 };   // ancho en pantalla (px, antes de la perspectiva)
+const imgPescado = new Image(); imgPescado.src = PESCADO.archivo;
 function drawTreat(t){
   const k = G*depth(t.y), x = t.x, y = t.y - t.z, g = ctx;
-  g.fillStyle = 'rgba(60,35,20,.2)'; g.beginPath(); g.ellipse(t.x, t.y+1, 9*k, 3*k, 0, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(60,35,20,.2)'; g.beginPath(); g.ellipse(t.x, t.y+1, PESCADO.ancho*.32*k, 3.5*k, 0, 0, TAU); g.fill();   // sombra según el tamaño
+  if(imgPescado.complete && imgPescado.naturalWidth){
+    const [rx, ry, rw, rh] = PESCADO.recorte, w = PESCADO.ancho*k, h = w*rh/rw;
+    g.drawImage(imgPescado, rx, ry, rw, rh, x - w/2, y - h, w, h);
+    return;
+  }
+  // si la imagen no cargó: el pescadito dibujado con código
   const p = new Path2D(); p.ellipse(x, y-5*k, 8*k, 4.6*k, 0, 0, TAU);
   p.moveTo(x-6*k, y-5*k); p.lineTo(x-13*k, y-10*k); p.lineTo(x-13*k, y); p.closePath();
   outlineFill(g, p, '#d98b45', 2);

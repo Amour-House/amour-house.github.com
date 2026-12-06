@@ -23,6 +23,10 @@ const TICKETS = {
   caminar: { cupos:3 },                           // pasear por el catio: máximo 3 gatos caminando a la vez
 };
 const ESPERA_MAX = 9;   // segundos que un gato espera en la fila antes de aburrirse
+/* Tope general de movimiento: caminar, zoomies y jugar comparten estos cupos.
+   Nunca hay más de "maximo" gatos moviéndose por su cuenta a la vez.
+   (El láser, la pelota y los premios quedan fuera: siempre responden cuando juegas con ellos.) */
+const MOVERSE = { actividades:['caminar', 'zoomies', 'jugar'], maximo:3 };
 
 const _tickets = {};   // actividad -> [{c, obj}]
 const _libre = {};     // actividad -> momento desde el que vuelve a estar disponible
@@ -34,7 +38,12 @@ function hayTicket(act, obj, cuantos){
   const T = TICKETS[act]; if(!T) return true;
   if(time < _libre[act]) return false;
   const usados = _tickets[act].filter(t => !T.porObjeto || t.obj === obj).length;
-  return usados + (cuantos || 1) <= T.cupos;
+  if(usados + (cuantos || 1) > T.cupos) return false;
+  if(MOVERSE.actividades.includes(act)){   // además, el tope general de gatos moviéndose
+    const moviendose = MOVERSE.actividades.reduce((n, a) => n + _tickets[a].length, 0);
+    if(moviendose + (cuantos || 1) > MOVERSE.maximo) return false;
+  }
+  return true;
 }
 /* El gato intenta tomar un ticket. Devuelve true si lo consiguió. */
 function tomarTicket(c, act, obj){

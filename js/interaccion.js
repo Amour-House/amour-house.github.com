@@ -53,7 +53,7 @@ function openCard(c){
   else sonidoMiau(c, true);
   document.getElementById('cName').textContent = c.def.name;
   document.getElementById('cDesc').textContent = c.def.desc;
-  const D = c.def, tags = [...(D.salud || []), D.personalidad, ...(D.tags || [])].filter(Boolean);
+  const D = c.def, tags = [...(D.salud || []), ...(D.tags || [])].filter(Boolean);   // la personalidad ya no va como etiqueta
   document.getElementById('cTags').innerHTML = tags.map(t => t[0] === '!' ? `<span class="pendiente">${t.slice(1)}</span>` : `<span>${t}</span>`).join('');
   const hg = document.getElementById('cHogar'); hg.hidden = !D.hogar; document.getElementById('cHogarTxt').textContent = D.hogar || '';
   document.getElementById('cRegion').textContent = D.region || 'Santiago';
