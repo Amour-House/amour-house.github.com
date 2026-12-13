@@ -10,8 +10,8 @@ document.querySelectorAll('[data-tool]').forEach(btn => btn.addEventListener('cl
   if(tool !== 'laser') laser.on = false;
   cv.style.cursor = tool === 'laser' ? 'none' : (tool === 'pet' || tool === 'info') ? 'default' : 'crosshair';
 }));
-// Enlace del botón "Adoptar" (por ejemplo un formulario o WhatsApp). Si está vacío, solo muestra un mensaje.
-const ENLACE_ADOPTAR = '';
+// Adónde lleva el botón "Adoptar": a la página principal (la portada)
+const ENLACE_ADOPTAR = 'index.html';
 
 function closeCard(){ selected = null; card.hidden = true; }
 document.getElementById('cardClose').addEventListener('click', closeCard);
@@ -22,11 +22,11 @@ document.getElementById('cardAccion').addEventListener('click', () => {
     // paso 1 → paso 2: se esconde la info y aparece la edad
     document.getElementById('paso1').hidden = true;
     document.getElementById('paso2').hidden = false;
-    btn.textContent = 'Adoptar 💛'; btn.classList.add('adoptar');
+    btn.textContent = 'Adoptar'; btn.classList.add('adoptar');
   } else if(ENLACE_ADOPTAR){
-    window.open(ENLACE_ADOPTAR, '_blank');
+    location.href = ENLACE_ADOPTAR;
   } else {
-    btn.textContent = '¡Gracias por tu interés! 💛';
+    btn.textContent = '¡Gracias por tu interés!';
   }
 });
 window.addEventListener('keydown', e => { if(e.key === 'Escape' && !card.hidden) closeCard(); });

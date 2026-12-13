@@ -139,7 +139,7 @@ const MUEBLES_FONDO_CEL = {
 const CAJA_FONDO_CEL = { en:[773, 1545], escala:.985 };   // centro de abajo del frente de la caja
 // platos en celular: tipo, dónde va el centro de abajo y ancho, en FondoMobile.png
 const PLATOS_FONDO_CEL = [
-  { tipo:'food',  en:[623, 1817], ancho:119 },   // encima de los platos dibujados en FondoMobile.jpg
+  { tipo:'food',  en:[623, 1817], ancho:147 },   // encima de los platos dibujados en FondoMobile.jpg (los dos de comida, mismo ancho)
   { tipo:'food',  en:[863, 2000], ancho:147 },
   { tipo:'water', en:[182, 1811], ancho:143 },
   { tipo:'water', en:[255, 1985], ancho:168 },
