@@ -38,5 +38,11 @@ registrarGato({
   },
 
   // Sonidos (null = sin sonidos)
-  sonidos: null,
+  sonidos: {
+    carpeta: 'Sounds/Merlot/',
+    miaus: ['Miau1.wav', 'Miau2.wav', 'Miau3.wav'],
+    ronroneo: '../Lechuga/runrun.wav',   // Merlot todavía no tiene ronroneo propio: usa el de Lechuga. Si le grabas uno, pon aquí 'RunRun.wav'
+    enojo: 'Angry.wav',
+    // easter: 'EasterEgg.wav',          // todavía no tiene: cuando lo pongas en la carpeta, quítale las // a esta línea
+  },
 });
