@@ -1,14 +1,14 @@
 'use strict';
 /* ---------- EDITOR DE ESCENARIO (parte que va dentro del juego) ----------
    Solo se activa cuando el juego se abre dentro de editor-escenario.html
-   (index.html?editar). En la página normal no hace nada.
+   (catio.html?editar). En la página normal no hace nada.
    Permite arrastrar los muebles y platos; el panel de afuera guarda los cambios. */
 (function(){
   if(!/[?&]editar\b/.test(location.search)) return;
 
   const NOMBRES = {
     rascador:'Rascador', repisaIzq:'Repisa alta', repisaDer:'Repisa baja', amarra:'Cama colgante',
-    caja:'Caja', poster:'Póster', sacos:'Sacos de comida', aguaVaso:'Vaso de agua', comida1:'Comida 1', comida2:'Comida 2', agua1:'Agua 1', agua2:'Agua 2',
+    caja:'Caja', poster:'Póster', saco1:'Saco Bravery', saco2:'Saco Biofresh', churu:'Churu', aguaVaso:'Vaso de agua', comida1:'Comida 1', comida2:'Comida 2', agua1:'Agua 1', agua2:'Agua 2',
   };
   let elegido = null, arrastre = null, verGatos = false;
 

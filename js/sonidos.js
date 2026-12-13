@@ -13,13 +13,9 @@ const PROB_EASTER_EGG = 1/100;
 const PAUSA_ENTRE_SONIDOS = .5;   // segundos mínimos entre sonidos de gatos (para que no se encimen)
 
 // Los nombres de archivo van tal cual están en la carpeta (en GitHub importan las mayúsculas)
-const SONIDOS_GATOS = {
-  'Lechuga':     { carpeta:'Sounds/Lechuga/',    miaus:['miau1.wav','miau2.wav','miau3.wav'], ronroneo:'runrun.wav', enojo:'angry.wav', easter:'EasterEgg.wav' },
-  'Dorito':      { carpeta:'Sounds/Dorito/',     miaus:['miau1.wav','miau2.wav','miau3.wav'], ronroneo:'runrun.wav', enojo:'Angry.wav', easter:'EasterEgg.wav' },
-  'Billie Jean': { carpeta:'Sounds/BillieJean/', miaus:['Miau1.wav','miau2.wav','miau3.wav'], ronroneo:'runrun.wav', enojo:'angry.wav', easter:'EasterEgg.wav' },
-  'Zyra':        { carpeta:'Sounds/Zyra/',       miaus:['Miau1.wav','Miau2.wav','Miau3.wav','Miau4.wav'], ronroneo:'RunRun.wav', enojo:'Angry.wav', easter:'Easter Egg.wav' },
-};
-
+// Los sonidos de cada gato vienen de su archivo en js/CATS (ver js/cargar-gatos.js)
+const SONIDOS_GATOS = {};
+for(const g of GATOS_REGISTRADOS) if(g.sonidos) SONIDOS_GATOS[g.nombre] = g.sonidos;
 /* ── Volumen: botón que abre un panel con dos barritas (música y gatos) ── */
 const musica = new Audio(MUSICA.archivo);
 musica.loop = true;
@@ -59,7 +55,7 @@ function desbloquearAudio(){
 }
 window.addEventListener('pointerdown', desbloquearAudio, true);
 window.addEventListener('keydown', desbloquearAudio, true);
-document.addEventListener('DOMContentLoaded', () => {
+(document.readyState === 'loading' ? f => document.addEventListener('DOMContentLoaded', f) : f => f())(() => {   // ya cargada la página (o apenas cargue)
   const caja = document.getElementById('volumen'), b = document.getElementById('btnMusica');
   const rm = document.getElementById('volMusica'), rg = document.getElementById('volGatos');
   if(b) b.addEventListener('click', e => { e.stopPropagation(); abrirPanelVolumen(); });

@@ -1,0 +1,115 @@
+/* ---------- PORTADA (index.html) ----------
+   Hecha desde el diseño de Figma "Inicio Registrado" (1279 px de ancho).
+   Las medidas son las del diseño; en pantallas más angostas toda la página se achica junta (js/portada.js). */
+:root{
+  --cafe:#531c04;
+  --cafe-claro:#fbc8a7;
+  --verde:#86ba26;
+  --ancho:1279px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cafe);
+  font-family:'Host Grotesk', system-ui, sans-serif;
+  color:var(--cafe-claro);
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+
+/* toda la página va en un lienzo de 1279 px (como en Figma) */
+.lienzo{position:relative;width:var(--ancho);height:4169px;margin:0 auto;overflow:hidden}
+/* patrón de patitas sobre el café (el mismo de la pantalla de carga) */
+.lienzo::before{content:'';position:absolute;inset:0;background:url('../Imagenes/Carga/Group 3.png') top center/1279px auto repeat-y;pointer-events:none}
+.capa{position:absolute}
+
+/* ── Encabezado ── */
+.encabezado{position:absolute;left:0;top:0;width:100%;height:105px;background:var(--cafe);z-index:5}
+.encabezado .logo{position:absolute;left:44px;top:9px;width:68px;height:65px}
+.encabezado nav a, .encabezado .perfil{position:absolute;top:36px;font-weight:500;font-size:16px;color:var(--verde);white-space:nowrap}
+.encabezado nav a:hover{text-decoration:underline}
+.encabezado .perfil{color:var(--cafe-claro);display:flex;align-items:center;gap:13px;top:27px;left:1147px}
+.encabezado .perfil img{width:39px;height:39px}
+
+/* ── Hero ── */
+.hero h1{position:absolute;left:412px;top:174px;width:523px;font-weight:800;font-size:48px;line-height:normal;color:var(--verde)}
+.hero p{position:absolute;left:421px;top:334px;width:488px;font-weight:500;font-size:16px;line-height:normal;color:var(--cafe-claro)}
+.hero p b{font-weight:800;color:var(--verde)}
+.boton-verde{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--verde);color:var(--cafe);font-weight:800;border-radius:17px;white-space:nowrap;transition:transform .15s, filter .15s}
+.boton-verde:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.hero .boton-verde{left:531px;top:456px;width:217px;height:59px;font-size:24px}
+
+/* ── Tarjetas blancas / de color ── */
+.panel{position:absolute;left:50%;transform:translateX(-50%);width:1197px;border-radius:20px}
+.titulo{position:absolute;font-weight:800;font-size:40px;line-height:normal;white-space:nowrap}
+.bajada{position:absolute;font-weight:500;font-size:16px;line-height:normal;white-space:nowrap}
+
+/* ── Adopciones ── */
+#adopciones{top:744px;height:1380px;background:#fff}
+#adopciones .titulo{left:79px;top:42px;color:var(--cafe)}
+.grilla{position:absolute;left:79px;top:140px;display:grid;grid-template-columns:repeat(4, 227px);column-gap:43px;row-gap:75px}
+.gato{position:relative;width:227px;height:291px;display:block}
+.gato .foto{width:227px;height:227px;border-radius:20px 20px 0 0;overflow:hidden;background:#e3e3e3}
+.gato .foto img{width:100%;height:100%;object-fit:cover}
+.gato .foto.falta{background:var(--cafe-claro);display:flex;align-items:center;justify-content:center;color:var(--cafe);font-weight:700;font-size:14px;text-align:center;padding:20px}
+.gato .info{position:relative;height:64px;background:var(--cafe);border-radius:0 0 20px 20px;box-shadow:0 10px 30px 0 #17000080}
+.gato .fila{position:absolute;left:13px;right:12px;top:8px;display:flex;align-items:center;gap:8px}
+.gato .nombre{font-weight:700;font-size:20px;color:var(--cafe-claro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gato .edad{margin-left:auto;font-weight:700;font-size:20px;color:var(--verde);white-space:nowrap}
+.gato .region{position:absolute;left:13px;top:32px;font-weight:500;font-size:16px;color:var(--verde)}
+.gato .genero{flex:none;width:22px;height:23px;color:var(--verde)}
+#adopciones .ver-mas{left:50%;transform:translateX(calc(-50% - 5px));top:1249px;width:123px;height:45px;font-size:16px}
+#adopciones .ver-mas:hover{transform:translateX(calc(-50% - 5px)) translateY(-2px)}
+
+/* ── Mitos ── */
+#mitos{top:2198px;height:408px;background:var(--cafe-claro)}
+#mitos .titulo{left:60px;top:25px;color:var(--cafe)}
+#mitos .bajada{left:60px;top:78px;color:var(--cafe)}
+.mito{position:absolute;top:144px;width:329px;height:149px;background:#fff;border-radius:20px}
+.mito p{position:absolute;left:18px;top:22px;width:152px;font-weight:500;font-size:16px;line-height:normal;color:var(--cafe)}
+.mito .leer{position:absolute;left:18px;top:99px;width:106px;height:34px;border-radius:15px;font-size:13px;gap:6px}
+.mito .foto-mito{position:absolute;pointer-events:none}
+.flecha-carrusel{position:absolute;width:28px;height:28px;color:var(--cafe);display:flex;align-items:center;justify-content:center}
+.flecha-carrusel svg{width:22px;height:22px}
+.puntos{position:absolute;left:578px;display:flex;gap:7px}
+.puntos i{width:6px;height:6px;border-radius:50%;background:var(--cafe);opacity:.35}
+.puntos i:first-child{opacity:1}
+#mitos .ver-mas{left:532px;top:337px;width:123px;height:45px;font-size:16px;background:var(--cafe);color:var(--cafe-claro)}
+
+/* ── Nosotros ── */
+#nosotros{top:2600px;left:0;width:100%;height:520px}
+#nosotros .mancha{position:absolute;left:132px;top:114px;width:449px;height:371px}
+#nosotros .felicia{position:absolute;left:178px;top:30px;width:357px;height:413px;object-fit:cover}
+#nosotros .titulo{left:708px;top:87px;color:var(--cafe-claro)}
+#nosotros .texto{position:absolute;left:708px;top:163px;width:439px;font-weight:500;font-size:20px;line-height:normal;color:var(--cafe-claro)}
+
+/* ── Final feliz ── */
+#final-feliz{top:3162px;height:509px;background:var(--verde)}
+#final-feliz .titulo{left:60px;top:36px;color:var(--cafe)}
+#final-feliz .bajada{left:60px;top:95px;color:var(--cafe)}
+.historia{position:absolute;top:141px;width:224px;height:268px;background:var(--cafe);border-radius:20px}
+.historia .foto{position:absolute;left:7px;top:7px;width:210px;height:147px;border-radius:15px 15px 0 0;overflow:hidden;background:#7a3a1c}
+.historia .foto img{width:100%;height:100%;object-fit:cover}
+.historia p{position:absolute;left:10px;top:162px;width:207px;font-weight:500;font-size:12px;line-height:1.2;color:var(--cafe-claro)}
+.historia p b{font-weight:800}
+.historia .adoptado{position:absolute;left:10px;top:209px;font-weight:700;font-size:12px;color:var(--verde)}
+.historia .insta{position:absolute;left:7px;top:229px;width:129px;height:32px;border-radius:13px;background:var(--verde);display:flex;align-items:center;gap:6px;padding:0 10px;font-weight:700;font-size:12px;color:var(--cafe)}
+.historia .insta svg{width:21px;height:21px;flex:none}
+.historia .insta .flechita{width:14px;height:14px;margin-left:auto}
+
+/* ── Pie ── */
+.pie .logo-amour{position:absolute;left:50%;transform:translateX(-50%);top:3789px;width:204px;height:64px}
+.pie h4{position:absolute;top:3924px;font-weight:800;font-size:16px;color:var(--verde);text-align:center;transform:translateX(-50%)}
+.pie .enlaces{position:absolute;top:3952px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;font-weight:500;font-size:16px;color:var(--verde);line-height:normal}
+.pie .enlaces a:hover{text-decoration:underline}
+.pie hr{position:absolute;left:186px;top:4043px;width:897px;border:0;border-top:1px solid var(--cafe-claro);opacity:.6}
+.pie .legal{position:absolute;top:4091px;transform:translateX(-50%);font-weight:500;font-size:14px;color:var(--cafe-claro);white-space:nowrap}
+
+/* ── Botón verde fijo: lleva al catio ── */
+.ir-catio{position:fixed;right:28px;bottom:28px;z-index:50;display:flex;align-items:center;gap:10px;padding:14px 24px;border-radius:17px;background:var(--verde);color:var(--cafe);font-weight:800;font-size:20px;box-shadow:0 8px 24px rgba(23,0,0,.45);transition:transform .15s, filter .15s}
+.ir-catio:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.ir-catio img{width:34px;height:34px}
+@media (max-width:760px){ .ir-catio{right:16px;bottom:16px;font-size:16px;padding:11px 18px} .ir-catio img{width:26px;height:26px} }
+.historia .foto.falta{background:#7a3a1c;display:flex;align-items:center;justify-content:center;color:var(--cafe-claro);font-weight:700;font-size:13px}

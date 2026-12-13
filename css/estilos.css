@@ -13,6 +13,9 @@
   .brand{position:fixed;top:16px;left:18px;background:var(--ink);border:3px solid var(--paper);border-radius:16px;padding:12px 18px;box-shadow:4px 4px 0 rgba(0,0,0,.3);transform:rotate(-1.5deg);pointer-events:none}
   /* El PNG del logo tiene mucho espacio vacío: este recorte muestra solo las letras */
   .brand .logo{position:relative;width:170px;aspect-ratio:3177/551;overflow:hidden}
+  /* el logo es un botón a la portada: brillo y se levanta al pasar el mouse, como los sponsors */
+  a.brand{display:block;pointer-events:auto;cursor:pointer;text-decoration:none;transition:transform .18s ease-out, box-shadow .18s ease-out}
+  a.brand:hover, a.brand:focus-visible{transform:rotate(-1.5deg) translateY(-6px);box-shadow:4px 4px 0 rgba(0,0,0,.3), 0 0 22px 10px rgba(255,214,110,.95);outline:none}
   .brand .logo img{position:absolute;width:113.13%;left:-7.65%;top:-178.95%;display:block}
 
 
@@ -86,7 +89,13 @@
   .panel .panel-foto{border:0}
   .panel{border:0}   /* sin bordes en la ficha del gato */
   /* ventana de los productos: mismo estilo que la ficha, por ahora vacía */
-  .panel.panel-producto{display:block;min-height:min(420px,70vh)}
+  .panel.panel-producto{display:block;width:min(560px,92vw);padding:56px 18px 18px}
+  .producto-foto{border-radius:16px;overflow:hidden;background:#fff}
+  .producto-foto img{display:block;width:100%;height:auto;max-height:calc(100vh - 290px);object-fit:contain}
+  .panel.panel-producto h2{text-align:center;font-size:30px;margin:16px 0 4px}
+  .panel.panel-producto .accion{text-decoration:none}
+  .panel.panel-producto .accion[hidden]{display:none}
+  @media (min-width:761px){ .panel.panel-producto.ancho{width:min(900px,92vw)} }
   .panel .tags span{color:var(--ink);background:#fbe9c8}   /* etiquetas crema */
   .panel .tags span.pendiente{background:#f6c1bd}
   .panel .close{color:var(--ink);background:var(--accent)}   /* X verde, como los botones */
@@ -113,3 +122,24 @@
     .toolbar button{padding:9px 11px}
     .brand .logo{width:120px}
     }
+
+/* ── Pantalla de carga (js/carga.js) ── */
+#carga{position:fixed;inset:0;z-index:9999;background:#000;transition:opacity .7s ease}
+#carga > *{opacity:0;transition:opacity .6s ease}
+#carga.visible > *{opacity:1}
+#carga.fuera{opacity:0;pointer-events:none}
+#carga .carga-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#carga .carga-centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,92vw);display:flex;flex-direction:column;align-items:center;gap:26px}
+#carga canvas{width:100%;height:230px;display:block}
+#carga .carga-barra{width:min(440px,70vw);height:16px;border:3px solid var(--paper);border-radius:999px;padding:2px;overflow:hidden}
+#carga #cargaRelleno{height:100%;width:0;border-radius:999px;background:var(--accent)}
+#carga .carga-patron{position:absolute;inset:0;background:url('../Imagenes/Carga/patron-patitas.png') center 0 repeat;will-change:background-position}
+#carga .carga-texto{margin-top:-8px;font-weight:700;font-size:30px;letter-spacing:.5px;color:var(--accent)}
+#carga .carga-logo{position:absolute;right:28px;bottom:24px;width:170px;aspect-ratio:3177/551;overflow:hidden}
+#carga .carga-logo img{position:absolute;width:113.13%;left:-7.65%;top:-178.95%;display:block}
+@media (max-width:760px){
+  #carga canvas{height:150px}
+  #carga .carga-logo{width:120px;right:18px;bottom:18px}
+}
+/* mientras carga, no se ve nada del catio (solo la pantalla de carga) */
+body.cargando > :not(#carga):not(script){visibility:hidden}

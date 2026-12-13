@@ -5,7 +5,8 @@ window.ESCENARIO_GUARDADO = {
   "pc":  { "aguaVaso": { "x": 466, "y": -201, "escala": 0.67 },
            "poster": { "x": 0, "y": 11, "escala": 1 },
            "rascador": { "x": 94, "y": 10, "escala": 1 },
-           "sacos": { "x": 8, "y": 130, "escala": 1 } },
+           "saco1": { "x": 8, "y": 130, "escala": 1 },
+           "saco2": { "x": 8, "y": 130, "escala": 1 } },
   "cel": { "agua2": { "x": 93, "y": -429, "escala": 1 },
            "aguaVaso": { "x": 19, "y": -101, "escala": 1 },
            "amarra": { "x": 94, "y": -235, "escala": 1 },
@@ -16,5 +17,6 @@ window.ESCENARIO_GUARDADO = {
            "rascador": { "x": 41, "y": -79, "escala": 1 },
            "repisaDer": { "x": 0, "y": -41, "escala": 1 },
            "repisaIzq": { "x": 22, "y": -71, "escala": 1 },
-           "sacos": { "x": 30, "y": -26, "escala": 1 } }
+           "saco1": { "x": 30, "y": -26, "escala": 1 },
+           "saco2": { "x": 30, "y": -26, "escala": 1 } }
 };

@@ -74,7 +74,9 @@ const MUEBLES_PC = [
   { grupo:'amarra', archivo:'Imagenes/AmarraUPPER.png', caja:[490, 0, 175, 415], suelo:565, escala:AMARRA.escala, pivote:AMARRA.pivote, delante:true, cuerda:[576, 0] },
   // objetos con brillo al pasar el mouse (ya vienen dibujados sobre el Fondo.png actual)
   { grupo:'poster',   archivo:'Imagenes/Poster.png',   caja:[420, 68, 115, 153],  suelo:214, detras:true, brilla:true },
-  { grupo:'sacos',    archivo:'Imagenes/Sacos.png',    caja:[1624, 346, 296, 201], suelo:540, brilla:true },
+  { grupo:'saco2',    archivo:'Imagenes/Saco2.png',    caja:[1626, 348, 155, 183], suelo:526, brilla:true },   // saco Biofresh (atrás)
+  { grupo:'saco1',    archivo:'Imagenes/Saco1.png',    caja:[1757, 362, 160, 184], suelo:541, brilla:true },   // saco Bravery (adelante)
+  { grupo:'churu',    archivo:'Imagenes/Churu.png',    caja:[22, 676, 96, 162],    suelo:833, brilla:true },
   { grupo:'aguaVaso', archivo:'Imagenes/AguaVaso.png', caja:[283, 727, 120, 226], suelo:946, brilla:true },
 ];
 const _imgMueble = {};
@@ -99,7 +101,7 @@ function dibujarMueble(m, desde){
   ctx.drawImage(m.img, x, y0, w, hh, T.ox + X*T.s, T.oy + Y*T.s, w*e*T.s, hh*e*T.s);
 }
 
-/* ── Brillo al pasar el mouse (póster, sacos y vaso de agua) ──
+/* ── Brillo al pasar el mouse (póster, sacos, vaso de agua y churu) ──
    Al pasar el mouse encima, sale un brillo por detrás y el objeto se levanta un poquito.
    En el celular (sin mouse) pasa lo mismo un ratito al tocarlo. */
 const BRILLO_OBJETO = {
@@ -131,11 +133,30 @@ function dibujarConBrillo(m, T, x, y0, w, hh, X, Y, e){
   ctx.drawImage(m.img, x, y0, w, hh, dx, dy, dw, dh);
 }
 /* ── Ventana de cada producto (al hacerle clic) ──
-   Por ahora está vacía; data-producto dice cuál se abrió (poster, sacos o aguaVaso),
+   Por ahora está vacía; data-producto dice cuál se abrió (poster, saco1, saco2, aguaVaso o churu),
    para después ponerle contenido distinto a cada uno. */
 const ventanaProducto = document.getElementById('producto');
 let productoAbiertoEn = 0;
-function abrirProducto(grupo){ if(!ventanaProducto) return; ventanaProducto.dataset.producto = grupo; ventanaProducto.hidden = false; productoAbiertoEn = performance.now(); }
+// Imagen de cada sponsor (carpeta Imagenes/SPONSOR). ancho:true = imagen horizontal, la ventana se agranda.
+// nombre = título que sale en la ventana · link = botón "Visitar sitio" (abre en otra pestaña)
+const SPONSORS = {
+  poster:   { img:'Imagenes/SPONSOR/Gatofest.jpg', nombre:'Gatofest', ancho:true, link:'https://gatofest.cl/' },
+  saco1:    { img:'Imagenes/SPONSOR/bravery.png',  nombre:'Bravery: alimento seco para gatos', link:'https://bravery.cl/categoria-producto/gato/alimento-seco/' },
+  saco2:    { img:'Imagenes/SPONSOR/biofresh.png', nombre:'Biofresh Gatos Senior', link:'https://biofreshchile.cl/producto/gatos-senior/' },
+  aguaVaso: { img:'Imagenes/SPONSOR/Podgats.jpg',  nombre:'Podgats', link:'https://podgats.com/collections/todos-los-productos' },
+  churu:    { img:'Imagenes/SPONSOR/Churu.webp',   nombre:'Churu de Inaba', link:'https://inabafoods.com/product-category/cat/' },
+};
+function abrirProducto(grupo){
+  if(!ventanaProducto) return;
+  ventanaProducto.dataset.producto = grupo;
+  const s = SPONSORS[grupo], foto = document.getElementById('productoFoto');
+  if(foto){ foto.hidden = !s; if(s){ foto.src = s.img; foto.alt = s.nombre; } }
+  const titulo = document.getElementById('productoTitulo'), link = document.getElementById('productoLink');
+  if(titulo) titulo.textContent = s ? s.nombre : '';
+  if(link){ link.hidden = !(s && s.link); if(s && s.link) link.href = s.link; }
+  ventanaProducto.querySelector('.panel-producto').classList.toggle('ancho', !!(s && s.ancho));
+  ventanaProducto.hidden = false; productoAbiertoEn = performance.now();
+}
 function cerrarProducto(){ if(ventanaProducto) ventanaProducto.hidden = true; }
 if(ventanaProducto){
   document.getElementById('productoClose').addEventListener('click', cerrarProducto);

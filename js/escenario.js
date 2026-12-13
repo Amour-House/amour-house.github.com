@@ -20,7 +20,7 @@ function unidadEscenario(){ const fi = fondoImg(); return fi ? (W >= ANCHO_MIN_P
 function corrimiento(id){ const a = ajusteEscenario(id), u = unidadEscenario(); return a ? [(a.x || 0)*u, (a.y || 0)*u, a.escala || 1] : [0, 0, 1]; }
 // punto desde el que se agranda cada mueble (en el lienzo de 1920x1080): abajo al centro; la cama, desde donde cuelga
 const PIVOTE_MUEBLE = { rascador:[160, 665], repisaIzq:[1067, 300], repisaDer:[1662, 400], amarra:[576, 0],
-                        poster:[477, 214], sacos:[1771, 540], aguaVaso:[342, 946] };
+                        poster:[477, 214], saco1:[1837, 541], saco2:[1703, 526], aguaVaso:[342, 946], churu:[70, 833] };
 function ajustarMueble(grupo, T){
   if(!T) return T;
   const [dx, dy, e] = corrimiento(grupo), P = PIVOTE_MUEBLE[grupo] || [0, 0];
@@ -128,7 +128,9 @@ const BAJAR_PC = { repisaIzq:70, repisaDer:70, amarra:80 };
 const MUEBLES_FONDO_CEL = {
   rascador:  { ancla:[155, 632],  en:[183, 1272], escala:1.17, suelo:1272, bajar:-50 },   // bajar negativo = más arriba
   poster:    { ancla:[477, 214],  en:[352, 640],  escala:1.1,  suelo:640 },    // en el pilar de la izquierda
-  sacos:     { ancla:[1771, 540], en:[860, 1140], escala:1,    suelo:1140 },   // en el pasto, junto a la caja
+  saco1:     { ancla:[1771, 540], en:[860, 1140], escala:1,    suelo:1140 },   // los dos sacos, en el pasto junto a la caja
+  saco2:     { ancla:[1771, 540], en:[860, 1140], escala:1,    suelo:1126 },
+  churu:     { ancla:[70, 833],   en:[330, 1460], escala:1.1,  suelo:1460 },   // junto a las flores
   aguaVaso:  { ancla:[342, 946],  en:[130, 1690], escala:1.1,  suelo:1690 },   // en el piso de madera
   repisaIzq: { ancla:[969, 258],  en:[226, 735],  escala:1.11, suelo:1170 },   // repisa alta (izquierda)
   repisaDer: { ancla:[1562, 357], en:[829, 819],  escala:1.11, suelo:1170, bajar:-45 },   // repisa baja (derecha); bajar: cuánto más abajo
@@ -148,7 +150,7 @@ function fondoCel(){ const fi = fondoImg(); return fi && fi.img === FONDO_CEL ? 
 // cómo se pasa de píxeles del lienzo a la pantalla para cada mueble
 function transformarMueble(grupo){ return ajustarMueble(grupo, transformarMuebleBase(grupo)); }
 // estos objetos ya se dibujaron sobre el Fondo.png actual: en PC van tal cual, sin SUBIR_PC
-const SOBRE_FONDO_ACTUAL = ['poster', 'sacos', 'aguaVaso'];
+const SOBRE_FONDO_ACTUAL = ['poster', 'saco1', 'saco2', 'aguaVaso', 'churu'];
 function transformarMuebleBase(grupo){
   const fp = fondoPC();
   if(fp) return { ox:fp.x, oy:fp.y + ((BAJAR_PC[grupo] || 0) - (SOBRE_FONDO_ACTUAL.includes(grupo) ? 0 : SUBIR_PC))*fp.k, s:fp.k };
