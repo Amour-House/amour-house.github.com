@@ -2,85 +2,106 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amour House · El catio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amour · Todos merecemos un hogar</title>
+<link rel="icon" href="Imagenes/AmourIcono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="Imagenes/AmourIcono.png">
-<link rel="stylesheet" href="css/estilos.css">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portada.css">
 </head>
 <body>
-<canvas id="scene"></canvas>
+<!-- PORTADA: la primera página. El catio está en catio.html (botón verde de abajo a la derecha). -->
+<div class="lienzo" id="lienzo">
 
-<div class="brand">
-  <div class="logo"><img src="Imagenes/AmourLogo.png" alt="Amour"></div>
-</div>
+  <!-- Encabezado -->
+  <header class="encabezado">
+    <a href="#inicio" aria-label="Inicio"><img class="logo" src="Imagenes/Portada/logo-icono.png" alt="Amour"></a>
+    <nav>
+      <a href="#adopciones" style="left:799px">Adopciones</a>
+      <a href="#" data-nada style="left:917px">Fundaciones</a>
+      <a href="#mitos" style="left:1040px">Mitos</a>
+    </nav>
+    <span class="perfil">Paulo <img src="Imagenes/Portada/usuario.png" alt=""></span>
+  </header>
 
-<!-- volumen: el botón abre un panel con la música y los gatos -->
-<div class="volumen" id="volumen">
-  <button class="btn-musica" id="btnMusica" aria-label="Volumen" title="Volumen" aria-expanded="false" aria-controls="panelVolumen"><img class="ico" src="Imagenes/Iconos/sonido-encendido.png" alt=""></button>
-  <div class="panel-volumen" id="panelVolumen" hidden>
-    <p class="vol-titulo">Volumen</p>
-    <label class="vol-fila"><span>🎵 Música</span><input type="range" id="volMusica" min="0" max="100" step="1" value="40"></label>
-    <label class="vol-fila"><span>🐱 Gatos</span><input type="range" id="volGatos" min="0" max="100" step="1" value="65"></label>
-  </div>
-</div>
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <img class="capa" src="Imagenes/Portada/mancha-verde.png" alt="" style="left:-13px;top:113px;width:332px">
+    <img class="capa" src="Imagenes/Portada/linea-durazno.png" alt="" style="left:-34px;top:329px;width:324px">
+    <img class="capa" src="Imagenes/Portada/gato-blanco-negro.png" alt="" style="left:17px;top:126px;width:303px;height:380px">
+    <img class="capa" src="Imagenes/Portada/gota-durazno.png" alt="" style="left:53px;top:596px;width:31px">
+    <img class="capa" src="Imagenes/Portada/mancha-durazno.png" alt="" style="left:895px;top:373px;width:384px">
+        <img class="capa" src="Imagenes/Portada/gato-negro.png" alt="" style="left:853px;top:145px;width:392px;height:558px">
+    <img class="capa" src="Imagenes/Portada/chispas-verdes.png" alt="" style="left:1178px;top:116px;width:68px">
+    <img class="capa" src="Imagenes/Portada/gota-verde.png" alt="" style="left:853px;top:612px;width:50px">
 
-<!-- Ficha del gato: panel sobre la escena -->
-<div class="panel-fondo" id="card" hidden>
-  <div class="panel" role="dialog" aria-labelledby="cName">
-    <button class="close" id="cardClose" aria-label="Cerrar">×</button>
-    <div class="panel-foto">
-      <img id="cFoto" alt="">
-      <canvas id="portrait"></canvas>
+    <h1>Todos merecemos un HOGAR</h1>
+    <p>En <b>Amour</b> damos visibilidad a los gatos adultos y senior, para ayudarlos a encontrar una familia que los quiera.</p>
+    <a class="boton-verde" href="#adopciones">¡Quiero adoptar!</a>
+  </section>
+
+  <!-- Adopciones -->
+  <section class="panel" id="adopciones">
+    <h2 class="titulo">Adopciones</h2>
+    <div class="grilla" id="grilla"></div>
+    <a class="boton-verde ver-mas" href="#" data-nada>Ver más <svg width="14" height="14" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </section>
+
+  <!-- Mitos -->
+  <section class="panel" id="mitos">
+    <h2 class="titulo">Mitos</h2>
+    <p class="bajada">Existen muchas creencias sobre los gatos adultos y senior. Descubre qué hay de cierto detrás de ellas.</p>
+    <button class="flecha-carrusel" style="left:16px;top:203px" aria-label="Anterior" data-nada><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="flecha-carrusel" style="left:1141px;top:203px" aria-label="Siguiente" data-nada><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="mito" style="left:60px"><p>“Los gatos adultos son menos cariñosos”</p><a class="boton-verde leer" href="#" data-nada>Leer más <svg width="11" height="11" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <img class="foto-mito" onerror="this.style.display='none'" src="Imagenes/Portada/mito1.png" alt="" style="right:-6px;bottom:0;height:165px"></div>
+    <div class="mito" style="left:434px"><p>“Los gatos mayores no son juguetones”</p><a class="boton-verde leer" href="#" data-nada>Leer más <svg width="11" height="11" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <img class="foto-mito" onerror="this.style.display='none'" src="Imagenes/Portada/mito2.png" alt="" style="right:-6px;bottom:0;height:165px"></div>
+    <div class="mito" style="left:808px"><p>“Los gatos adultos no se acostumbran a un nuevo hogar”</p><a class="boton-verde leer" href="#" data-nada>Leer más <svg width="11" height="11" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <img class="foto-mito" onerror="this.style.display='none'" src="Imagenes/Portada/mito3.png" alt="" style="right:-6px;bottom:0;height:165px"></div>
+    <div class="puntos" style="top:310px"><i></i><i></i><i></i></div>
+    <a class="boton-verde ver-mas" href="#" data-nada>Ver más</a>
+  </section>
+
+  <!-- Nosotros -->
+  <section class="capa" id="nosotros">
+    <img class="mancha" src="Imagenes/Portada/mancha-verde.png" alt="">
+    <img class="felicia" onerror="this.style.display='none'" src="Imagenes/Portada/felicia.png" alt="">
+    <h2 class="titulo">Nosotros</h2>
+    <div class="texto">
+      <p>Amour nace para dar visibilidad a los gatos adultos y senior, quienes suelen enfrentar mayores dificultades para encontrar un hogar debido a los prejuicios asociados a su edad.</p>
+      <br>
+      <p>Creemos que cada gato tiene una personalidad, una historia y mucho cariño por compartir. Por eso, buscamos que las personas puedan conocerlos más allá de su edad, destacando sus cualidades y ayudando a conectar a los gatos con familias que les den una oportunidad.</p>
     </div>
-    <h2 id="cName"></h2>
-    <div id="paso1">
-      <p class="desc" id="cDesc"></p>
-      <div class="tags" id="cTags"></div>
-      <div class="state">Región: <b id="cRegion"></b></div>
-    </div>
-    <div id="paso2" hidden>
-      <p class="edad-etq">Edad</p>
-      <p class="edad" id="cEdad"></p>
-      <div class="hogar" id="cHogar" hidden><p class="edad-etq">Hogar ideal</p><p id="cHogarTxt"></p></div>
-    </div>
-    <button class="accion" id="cardAccion">Ver edad <img class="flecha" src="Imagenes/Flecha.png" alt=""></button>
-  </div>
+  </section>
+
+  <!-- Final feliz -->
+  <section class="panel" id="final-feliz">
+    <h2 class="titulo">Final Feliz</h2>
+    <p class="bajada">Conoce las historias de gatos que encontraron una familia y hoy disfrutan de una nueva vida llena de amor.</p>
+    <button class="flecha-carrusel" style="left:16px;top:261px" aria-label="Anterior" data-nada><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="flecha-carrusel" style="left:1141px;top:261px" aria-label="Siguiente" data-nada><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="historias"></div>
+    <div class="puntos" style="top:440px"><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- Pie -->
+  <footer class="pie">
+    <img class="logo-amour" src="Imagenes/Portada/logo-amour.png" alt="Amour">
+    <h4 style="left:539px">Explora</h4>
+    <div class="enlaces" style="left:539px"><a href="#adopciones">Adopciones</a><a href="#nosotros">Nosotros</a><a href="#mitos">Mitos</a></div>
+    <h4 style="left:740px">Contacto</h4>
+    <div class="enlaces" style="left:740px"><a href="#" data-nada>Refugios y rescatistas</a><a href="#" data-nada>Contáctanos</a></div>
+    <hr>
+    <p class="legal" style="left:400px">©2026 Amour. Todos los derechos reservados.</p>
+    <p class="legal" style="left:880px">Política de privacidad • Términos y condiciones</p>
+  </footer>
 </div>
 
-<!-- Ventana de los productos (póster, sacos, vaso de agua): por ahora vacía, solo con la X -->
-<div class="panel-fondo" id="producto" hidden>
-  <div class="panel panel-producto" role="dialog" aria-label="Producto">
-    <button class="close" id="productoClose" aria-label="Cerrar">×</button>
-  </div>
-</div>
+<!-- Botón verde fijo: entra al catio -->
+<a class="ir-catio" href="catio.html"><img src="Imagenes/Portada/logo-icono.png" alt="" style="filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(3000%) hue-rotate(10deg) brightness(70%)">Ir al catio</a>
 
-<div class="toolbar" id="toolbar">
-  <button data-tool="info" class="active"><img class="ico" src="Imagenes/Iconos/lupa.png" alt=""><span class="lbl">Conocer</span></button>
-  <button data-tool="pet"><img class="ico" src="Imagenes/Iconos/cursor-de-mano.png" alt=""><span class="lbl">Acariciar</span></button>
-  <button data-tool="laser"><img class="ico" src="Imagenes/Iconos/caja.png" alt=""><span class="lbl">Láser</span></button>
-  <button data-tool="treat"><img class="ico" src="Imagenes/Iconos/pescado.png" alt=""><span class="lbl">Premio</span></button>
-  <button data-tool="ball"><img class="ico" src="Imagenes/Iconos/lana.png" alt=""><span class="lbl">Pelota</span></button>
-</div>
-
-<!-- El orden importa: cada archivo usa cosas de los anteriores -->
-<script src="js/utilidades.js"></script>
-<script src="js/gatos-datos.js"></script>
-<script src="js/partes-gatos.js"></script>
-<script src="js/animaciones.js"></script>
-<script src="js/rig.js"></script>
-<script src="js/escenario-guardado.js"></script>
-<script src="js/escenario.js"></script>
-<script src="js/objetos.js"></script>
-<script src="js/dibujo-gatos.js"></script>
-<script src="js/dibujo-partes.js"></script>
-<script src="js/sonidos.js"></script>
-<script src="js/tickets.js"></script>
-<script src="js/cerebro-gatos.js"></script>
-<script src="js/interaccion.js"></script>
-<script src="js/main.js"></script>
-<script src="js/editor-escenario.js"></script>   <!-- solo se activa dentro de editor-escenario.html -->
+<script src="js/portada.js"></script>
 </body>
 </html>

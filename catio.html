@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amour House · El catio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="Imagenes/AmourIcono.png">
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+  /* negro desde el primer instante, antes de que cargue nada */
+  html, body{ background:#000; }
+  #carga{ position:fixed; inset:0; z-index:9999; background:#000; }
+  #carga > *{ opacity:0; }
+</style>
+</head>
+<body>
+<!-- Pantalla de carga (js/carga.js): 3 gatos caminando, la barra y el logo -->
+<div id="carga" role="status" aria-label="Cargando el catio">
+  <img class="carga-fondo" src="Imagenes/Carga/Fondo cafe.png" alt="">     <!-- lo más atrás: el café -->
+  <div class="carga-patron" id="cargaPatron"></div>                         <!-- encima: el patrón de patitas, que sube sin parar -->
+  <div class="carga-centro">
+    <canvas id="cargaGatos"></canvas>
+    <div class="carga-barra"><div id="cargaRelleno"></div></div>
+    <p class="carga-texto">Cargando...</p>
+  </div>
+  <div class="carga-logo"><img src="Imagenes/AmourLogo.png" alt="Amour"></div>
+</div>
+
+<canvas id="scene"></canvas>
+
+<!-- logo: al pasar el mouse brilla y se levanta (como los sponsors); al presionarlo vuelve a la portada -->
+<a class="brand" href="index.html" aria-label="Volver al inicio">
+  <div class="logo"><img src="Imagenes/AmourLogo.png" alt="Amour"></div>
+</a>
+
+<!-- volumen: el botón abre un panel con la música y los gatos -->
+<div class="volumen" id="volumen">
+  <button class="btn-musica" id="btnMusica" aria-label="Volumen" title="Volumen" aria-expanded="false" aria-controls="panelVolumen"><img class="ico" src="Imagenes/Iconos/sonido-encendido.png" alt=""></button>
+  <div class="panel-volumen" id="panelVolumen" hidden>
+    <p class="vol-titulo">Volumen</p>
+    <label class="vol-fila"><span>Música</span><input type="range" id="volMusica" min="0" max="100" step="1" value="40"></label>
+    <label class="vol-fila"><span>Gatos</span><input type="range" id="volGatos" min="0" max="100" step="1" value="65"></label>
+  </div>
+</div>
+
+<!-- Ficha del gato: panel sobre la escena -->
+<div class="panel-fondo" id="card" hidden>
+  <div class="panel" role="dialog" aria-labelledby="cName">
+    <button class="close" id="cardClose" aria-label="Cerrar">×</button>
+    <div class="panel-foto">
+      <img id="cFoto" alt="">
+      <canvas id="portrait"></canvas>
+    </div>
+    <h2 id="cName"></h2>
+    <div id="paso1">
+      <p class="desc" id="cDesc"></p>
+      <div class="tags" id="cTags"></div>
+      <div class="state">Región: <b id="cRegion"></b></div>
+    </div>
+    <div id="paso2" hidden>
+      <p class="edad-etq">Edad</p>
+      <p class="edad" id="cEdad"></p>
+      <div class="hogar" id="cHogar" hidden><p class="edad-etq">Hogar ideal</p><p id="cHogarTxt"></p></div>
+    </div>
+    <button class="accion" id="cardAccion">Ver edad <img class="flecha" src="Imagenes/Flecha.png" alt=""></button>
+  </div>
+</div>
+
+<!-- Ventana de los sponsors (póster, sacos, vaso de agua, churu): muestra la imagen del sponsor (js/objetos.js → SPONSORS) -->
+<div class="panel-fondo" id="producto" hidden>
+  <div class="panel panel-producto" role="dialog" aria-label="Sponsor">
+    <button class="close" id="productoClose" aria-label="Cerrar">×</button>
+    <div class="producto-foto"><img id="productoFoto" alt=""></div>
+    <h2 id="productoTitulo"></h2>
+    <a class="accion" id="productoLink" href="#" target="_blank" rel="noopener">Visitar sitio <img class="flecha" src="Imagenes/Flecha.png" alt=""></a>
+  </div>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <button data-tool="info" class="active"><img class="ico" src="Imagenes/Iconos/lupa.png" alt=""><span class="lbl">Conocer</span></button>
+  <button data-tool="pet"><img class="ico" src="Imagenes/Iconos/cursor-de-mano.png" alt=""><span class="lbl">Acariciar</span></button>
+  <button data-tool="laser"><img class="ico" src="Imagenes/Iconos/caja.png" alt=""><span class="lbl">Láser</span></button>
+  <button data-tool="treat"><img class="ico" src="Imagenes/Iconos/pescado.png" alt=""><span class="lbl">Premio</span></button>
+  <button data-tool="ball"><img class="ico" src="Imagenes/Iconos/lana.png" alt=""><span class="lbl">Pelota</span></button>
+</div>
+
+<!-- El orden importa: cada archivo usa cosas de los anteriores -->
+<!-- Todo el código del catio lo carga js/carga.js en orden: primero la pantalla de carga y después el resto -->
+<script src="js/carga.js"></script>
+</body>
+</html>

@@ -64,12 +64,20 @@
   #ayuda ul{padding-left:20px}
   #toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:11}
   #toast.on{opacity:1}
+
+  /* botones para ir de un editor a otro */
+  .editores{display:flex;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;flex:none}
+  .editores a{font:600 13.5px 'Fredoka',system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:5px 11px;background:var(--paper2);white-space:nowrap}
+  .editores a+a{border-left:2.5px solid var(--ink)}
+  .editores a:hover{background:#fff}
+  .editores a.actual{background:var(--gold);cursor:default}
 </style>
 </head>
 <body>
 
 <header>
   <h1>Editor de animaciones <span>♥</span></h1>
+  <nav class="editores" aria-label="Editores"><a href="editor.html" class="actual" aria-current="page">🎬 Animaciones</a><a href="editor-escenario.html">🏠 Escenario</a><a href="editor-gatos.html">🐱 Gatos</a></nav>
   <label>Gato <select id="selGato"></select></label>
   <label>Animación <select id="selAnim"></select></label>
   <span class="grow"></span>
@@ -185,6 +193,8 @@
 </div>
 <div id="toast"></div>
 
+<script src="js/CATS/lista-gatos.js"></script>   <!-- los gatos vienen de js/CATS -->
+<script src="js/cargar-gatos.js"></script>
 <script src="js/partes-gatos.js"></script>
 <script src="js/animaciones.js"></script>
 <script src="js/rig.js"></script>
@@ -417,7 +427,7 @@ $('btnDescartar').onclick = () => {
   A = clonar(typeof ANIMACIONES !== 'undefined' ? ANIMACIONES : {}); prepararDatos();
   undoPila = []; redoPila = []; sucio = false; desdeBorrador = false; t = 0; actualizarPanel(); aviso('Borrador descartado');
 };
-$('btnCatio').onclick = () => window.open('index.html', '_blank');
+$('btnCatio').onclick = () => window.open('catio.html', '_blank');
 $('btnAyuda').onclick = () => $('ayuda').hidden = false;
 $('btnCerrarAyuda').onclick = () => $('ayuda').hidden = true;
 $('ayuda').onclick = e => { if(e.target.id === 'ayuda') $('ayuda').hidden = true; };

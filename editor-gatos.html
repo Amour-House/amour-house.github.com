@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amour House · Editor de gatos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="Imagenes/AmourIcono.png">
+<style>
+  :root{ --ink:#2b211e; --paper:#fbf1de; --paper2:#fff8ea; --gold:#ffd56b; --red:#e8616b; --green:#8cc63f; --bg:#e9d3ae; --pend:#f6c1bd; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+  button,.boton{font-family:inherit;font-size:14px;color:var(--ink);background:var(--paper2);border:2.5px solid var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+  button:hover:not(:disabled),.boton:hover{background:#fff}
+  button:active:not(:disabled){transform:translateY(1px)}
+  button.prim{background:var(--gold)} button.verde{background:var(--green)}
+  button.sel{background:var(--gold)}
+  button:disabled{opacity:.45;cursor:default}
+  input[type=text],textarea{font-family:inherit;font-size:14px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:9px;padding:6px 9px;width:100%}
+  textarea{resize:vertical;min-height:70px;line-height:1.35}
+  label.campo{display:block;font-size:13px;font-weight:600;margin:9px 0 3px}
+  label.campo small{font-weight:400;opacity:.7}
+
+  header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--paper);border-bottom:3px solid var(--ink);flex-wrap:wrap}
+  header h1{font-size:18px;margin-right:6px} header h1 span{color:var(--red)}
+  #estadoCarpeta{font-size:13px;font-weight:600;padding:3px 8px;border-radius:8px;border:2px solid var(--ink);background:#ffe0e0}
+  #estadoCarpeta.ok{background:#dff5d8}
+  .grow{flex:1}
+
+  main{flex:1;display:flex;min-height:0}
+  #form{width:440px;flex:none;overflow:auto;background:var(--paper);border-right:3px solid var(--ink);padding:12px 14px 40px}
+  section{background:var(--paper2);border:2.5px solid var(--ink);border-radius:14px;padding:11px 12px;margin-bottom:12px}
+  section h2{font-size:16px;display:flex;align-items:center;gap:8px}
+  section h2 .num{background:var(--ink);color:var(--paper);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  .nota{font-size:12.5px;opacity:.8;line-height:1.35;margin-top:5px}
+  .fila{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+
+  #capas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .capa{border:2px dashed rgba(43,33,30,.45);border-radius:10px;padding:4px;text-align:center;font-size:11.5px;font-weight:600;background:#fff;position:relative;min-height:96px;cursor:pointer}
+  .capa.llena{border-style:solid;border-color:var(--ink)}
+  .capa.falta{border-color:var(--red);background:#fff2f2}
+  .capa.sobre{background:#fff5cf}
+  .capa img{width:100%;height:58px;object-fit:contain;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:6px;display:block;margin-bottom:3px}
+  .capa .vacio{height:58px;display:flex;align-items:center;justify-content:center;font-size:22px;opacity:.35}
+  .capa .arch{font-weight:400;font-size:10px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #soltar{margin-top:8px;border:2.5px dashed var(--ink);border-radius:12px;padding:12px;text-align:center;font-size:13.5px;font-weight:600;background:#fff}
+  #soltar.sobre{background:#fff5cf}
+  #avance{font-size:13px;font-weight:600;margin-top:6px;min-height:18px;color:#8a5a00}
+  #error{font-size:13px;font-weight:600;color:#b3261e;margin-top:6px}
+  #piezas{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  #piezas img{height:42px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/8px 8px;border:1.5px solid rgba(43,33,30,.3);border-radius:5px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .chip{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 4px 2px 10px;background:#fbe9c8;border:2px solid var(--ink);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+  .chip.pend{background:var(--pend)}
+  .chip b{font-size:13px;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+  .chip b:hover{background:rgba(0,0,0,.12)}
+  .rapidos{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .rapidos button{font-size:12px;padding:2px 8px;border-width:2px;border-radius:999px}
+  #fotoVer{display:none;width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:6px;border:2px solid var(--ink)}
+
+  .parte{display:grid;grid-template-columns:48px 1fr 150px;gap:8px;align-items:center;font-size:13.5px;font-weight:600;margin-top:6px}
+  .parte .mini{width:48px;height:40px;object-fit:contain;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/8px 8px;border:1.5px solid rgba(43,33,30,.3);border-radius:6px}
+  .parte .mini.vacia{background:#f3e8d3}
+  select.sel-parte{font-family:inherit;font-size:13px;border:2px solid var(--ink);border-radius:8px;padding:3px 5px;background:#fff;width:100%}
+  .barra{display:grid;grid-template-columns:120px 1fr 40px;gap:8px;align-items:center;font-size:13.5px;font-weight:600;margin-top:6px}
+  .barra input{width:100%;accent-color:var(--red)}
+  .sonido{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;font-size:13.5px;font-weight:600;margin-top:7px}
+  .sonido .nombres{font-size:11.5px;font-weight:400;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sonido button{padding:3px 8px;font-size:13px}
+
+  #vista{flex:1;display:flex;flex-direction:column;min-width:0}
+  #vistaBarra{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--paper);border-bottom:3px solid var(--ink);font-size:13.5px;font-weight:600}
+  #vistaBarra button{font-size:13px;padding:4px 9px;border-width:2px}
+  #vistaBarra select{font-family:inherit;font-size:13.5px;border:2px solid var(--ink);border-radius:8px;padding:3px 6px;background:#fff;margin-left:4px}
+  #vistaBarra .chk{display:flex;align-items:center;gap:5px;cursor:pointer}
+  #vistaBarra .chk input{width:16px;height:16px;accent-color:var(--red)}
+  #vistaBarra input[type=range]{accent-color:var(--red);vertical-align:middle;width:110px}
+  #lienzoCont{flex:1;position:relative;min-height:0;background:#fff8ea}
+  #lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #etiqueta{position:absolute;left:12px;top:12px;background:var(--paper);border:2.5px solid var(--ink);border-radius:12px;padding:7px 12px;font-size:13.5px;font-weight:600;max-width:70%;line-height:1.35}
+  #etiqueta small{display:block;font-weight:400;opacity:.75}
+
+  #aviso{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;text-align:center;z-index:9}
+  #aviso.ver{opacity:1}
+  dialog{border:3px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);padding:18px 20px;max-width:560px;width:92vw;font-family:inherit}
+  dialog::backdrop{background:rgba(43,33,30,.45)}
+  dialog h3{font-size:18px;margin-bottom:8px}
+  dialog ul{font-size:13px;margin:8px 0 4px 18px;max-height:240px;overflow:auto;line-height:1.45}
+  dialog p{font-size:14px;line-height:1.4}
+
+  @media (max-width:900px){
+    body{overflow:auto;height:auto} main{flex-direction:column} #form{width:auto;border-right:0;border-bottom:3px solid var(--ink)}
+    #lienzoCont{height:60vh;flex:none}
+  }
+
+  /* botones para ir de un editor a otro */
+  .editores{display:flex;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;flex:none}
+  .editores a{font:600 13.5px 'Fredoka',system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:5px 11px;background:var(--paper2);white-space:nowrap}
+  .editores a+a{border-left:2.5px solid var(--ink)}
+  .editores a:hover{background:#fff}
+  .editores a.actual{background:var(--gold);cursor:default}
+</style>
+</head>
+<body>
+<header>
+  <h1>Editor de gatos <span>♥</span></h1>
+  <nav class="editores" aria-label="Editores"><a href="editor.html">🎬 Animaciones</a><a href="editor-escenario.html">🏠 Escenario</a><a href="editor-gatos.html" class="actual" aria-current="page">🐱 Gatos</a></nav>
+  <button id="conectar">📁 Conectar carpeta AmourHouse</button>
+  <span id="estadoCarpeta">Sin carpeta</span>
+  <span class="grow"></span>
+  <button id="nuevo">＋ Gato nuevo</button>
+  <button class="prim" id="guardar" disabled>💾 Guardar gato</button>
+</header>
+
+<main>
+  <div id="form">
+    <section>
+      <h2><span class="num">1</span> Capas del dibujo <small style="font-weight:400;font-size:13px">(si es un dibujo nuevo)</small></h2>
+      <p class="nota">Las capas exportadas de Procreate (PNG de 2500 × 2500, el gato mirando a la derecha). Si se llaman con números seguidos, se acomodan solas. Si alguna quedó mal, arrastra la imagen al recuadro correcto o haz clic en el recuadro para elegirla.</p>
+      <div id="soltar">Arrastra aquí las 12 capas<br><span style="font-weight:400">o</span> <label class="boton" style="margin-top:4px">Elegir capas<input type="file" id="archCapas" accept="image/png" multiple hidden></label></div>
+      <div id="capas"></div>
+      <div class="fila"><button class="verde" id="armar" disabled>✂️ Armar gato</button><span class="nota" id="armarNota">Primero conecta la carpeta (para los ojos cerrados).</span></div>
+      <div id="avance"></div><div id="error"></div>
+      <div id="piezas"></div>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span> Partes</h2>
+      <p class="nota">De dónde sale cada parte: del dibujo nuevo (las capas de arriba) o de cualquier gato del catio. Puedes mezclar, por ejemplo el cuerpo de uno con la cola de otro.</p>
+      <div class="fila"><label style="font-size:13.5px;font-weight:600">Todo de: <select id="todoDe" class="sel-parte"></select></label></div>
+      <div id="partes"></div>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span> Ficha</h2>
+      <label class="campo">Nombre</label><input type="text" id="nombre" maxlength="30" placeholder="Ej: Michi">
+      <label class="campo">Descripción <small id="descCuenta">(0 / 170 aprox.)</small></label>
+      <textarea id="desc" placeholder="De dónde viene y cómo es. Corto, para que quepa en la ficha."></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div><label class="campo">Edad</label><input type="text" id="edad" placeholder="Ej: 2 años"></div>
+        <div><label class="campo">Región</label><input type="text" id="region" value="Santiago"></div>
+      </div>
+      <label class="campo">Salud <small>(Enter para agregar · clic en una etiqueta = pendiente, en rosado)</small></label>
+      <input type="text" id="saludNueva" placeholder="Escribe y aprieta Enter">
+      <div class="rapidos" id="rapidos"></div>
+      <div class="chips" id="salud"></div>
+      <label class="campo">Personalidad <small>(un rasgo)</small></label><input type="text" id="personalidad" placeholder="Ej: Juguetón">
+      <label class="campo">Hogar ideal <small>(opcional)</small></label><input type="text" id="hogar" placeholder="Ej: Depto con malla, sin perros">
+      <label class="campo">Foto</label>
+      <label class="boton">🖼️ Elegir foto<input type="file" id="archFoto" accept="image/*" hidden></label>
+      <img id="fotoVer" alt="">
+    </section>
+
+    <section>
+      <h2><span class="num">4</span> Cómo se comporta</h2>
+      <p class="nota">1 = normal. Más alto = más de eso.</p>
+      <div id="barras"></div>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span> Sonidos <small style="font-weight:400;font-size:13px">(opcional)</small></h2>
+      <p class="nota">WAV o MP3. Si no pones ninguno, el gato no hace ruido.</p>
+      <div id="sonidos"></div>
+    </section>
+  </div>
+
+  <div id="vista">
+    <div id="vistaBarra">
+      <label>Animación <select id="selAnim"></select></label>
+      <button id="play" class="sel">⏸ Pausa</button>
+      <label class="chk"><input type="checkbox" id="comparar"> Comparar con lol</label>
+      <label class="chk"><input type="checkbox" id="puntos"> Ver uniones</label>
+      <span class="grow"></span>
+      <label>Zoom <input type="range" id="zoom" min="1" max="10" step="0.1" value="4"></label>
+    </div>
+    <div id="lienzoCont">
+      <canvas id="lienzo"></canvas>
+      <div id="etiqueta"></div>
+    </div>
+  </div>
+</main>
+
+<dialog id="dlg"></dialog>
+<div id="aviso"></div>
+
+<script src="js/CATS/lista-gatos.js"></script>
+<script src="js/cargar-gatos.js"></script>
+<script src="js/partes-gatos.js"></script>
+<script src="js/animaciones.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/gato-referencia.js"></script>
+<script src="js/editor-gatos-armar.js"></script>
+<script src="js/editor-gatos.js"></script>
+</body>
+</html>
