@@ -44,7 +44,35 @@
     <label class="vol-fila"><span>Música</span><input type="range" id="volMusica" min="0" max="100" step="1" value="40"></label>
     <label class="vol-fila"><span>Gatos</span><input type="range" id="volGatos" min="0" max="100" step="1" value="65"></label>
   </div>
+  <!-- accesibilidad: modo daltónico y tamaño de la letra (js/accesibilidad.js) -->
+  <button class="btn-musica" id="btnAcces" aria-label="Accesibilidad" title="Accesibilidad" aria-expanded="false" aria-controls="panelAcces">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path d="M4.5 8.2c2.5.8 5 1.2 7.5 1.2s5-.4 7.5-1.2M12 9.6v5.2M12 14.8l-3.2 6.4M12 14.8l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="panel-volumen panel-acces" id="panelAcces" hidden>
+    <p class="vol-titulo">Accesibilidad</p>
+    <label class="acc-fila"><span>Daltonismo</span>
+      <select id="accDalton">
+        <option value="">Desactivado</option>
+        <option value="protanopia">Protanopia (rojo)</option>
+        <option value="deuteranopia">Deuteranopia (verde)</option>
+        <option value="tritanopia">Tritanopia (azul)</option>
+      </select>
+    </label>
+    <div class="acc-fila"><span>Tamaño de letra</span>
+      <div class="acc-letra">
+        <button id="accMenos" aria-label="Letra más chica">A−</button>
+        <b id="accValor">100%</b>
+        <button id="accMas" aria-label="Letra más grande">A+</button>
+      </div>
+    </div>
+  </div>
 </div>
+<!-- filtros de color para el modo daltónico (corrigen los colores para que se distingan mejor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="f-protanopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.479 0.477 0.044 0 0  0.597 -0.689 1.091 0 0  0 0 0 1 0"/></filter>
+  <filter id="f-deuteranopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.163 0.725 0.112 0 0  0.455 -0.645 1.191 0 0  0 0 0 1 0"/></filter>
+  <filter id="f-tritanopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.741 -0.407 0.666 0 0  0.075 0.585 0.340 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+</svg>
 
 <!-- Ficha del gato: panel sobre la escena -->
 <div class="panel-fondo" id="card" hidden>
@@ -63,7 +91,6 @@
     <div id="paso2" hidden>
       <p class="edad-etq">Edad</p>
       <p class="edad" id="cEdad"></p>
-      <div class="hogar" id="cHogar" hidden><p class="edad-etq">Hogar ideal</p><p id="cHogarTxt"></p></div>
     </div>
     <button class="accion" id="cardAccion">Ver edad <img class="flecha" src="Imagenes/Flecha.png" alt=""></button>
   </div>

@@ -22,7 +22,7 @@ document.getElementById('cardAccion').addEventListener('click', () => {
     // paso 1 → paso 2: se esconde la info y aparece la edad
     document.getElementById('paso1').hidden = true;
     document.getElementById('paso2').hidden = false;
-    btn.textContent = 'Adoptar'; btn.classList.add('adoptar');
+    btn.textContent = 'Ir al formulario de adopción'; btn.classList.add('adoptar');
   } else if(ENLACE_ADOPTAR){
     location.href = ENLACE_ADOPTAR;
   } else {
@@ -55,7 +55,6 @@ function openCard(c){
   document.getElementById('cDesc').textContent = c.def.desc;
   const D = c.def, tags = [...(D.salud || []), ...(D.tags || [])].filter(Boolean);   // la personalidad ya no va como etiqueta
   document.getElementById('cTags').innerHTML = tags.map(t => t[0] === '!' ? `<span class="pendiente">${t.slice(1)}</span>` : `<span>${t}</span>`).join('');
-  const hg = document.getElementById('cHogar'); hg.hidden = !D.hogar; document.getElementById('cHogarTxt').textContent = D.hogar || '';
   document.getElementById('cRegion').textContent = D.region || 'Santiago';
   document.getElementById('cEdad').textContent = c.def.edad || 'Por confirmar';
   // foto real si la tiene; si no, el dibujo animado

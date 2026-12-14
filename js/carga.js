@@ -21,7 +21,7 @@
   const PASO1 = ['js/utilidades.js', 'js/CATS/lista-gatos.js', 'js/cargar-gatos.js'];
   const PASO1B = ['js/partes-gatos.js', 'js/animaciones.js', 'js/rig.js'];
   const RESTO = ['js/gatos-datos.js', 'js/escenario-guardado.js', 'js/escenario.js', 'js/objetos.js', 'js/dibujo-gatos.js',
-                 'js/dibujo-partes.js', 'js/sonidos.js', 'js/tickets.js', 'js/cerebro-gatos.js', 'js/interaccion.js', 'js/main.js',
+                 'js/dibujo-partes.js', 'js/sonidos.js', 'js/tickets.js', 'js/cerebro-gatos.js', 'js/interaccion.js', 'js/main.js', 'js/accesibilidad.js',
                  'js/editor-escenario.js', 'js/probar-gato.js'];
   const enEditor = /[?&](editar|probarGato)\b/.test(location.search);   // dentro de los editores no hace falta esperar
 
