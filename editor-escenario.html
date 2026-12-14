@@ -77,6 +77,7 @@
   <div class="modos">
     <button id="modoPC" class="sel">🖥️ PC</button>
     <button id="modoCel">📱 Celular</button>
+    <button id="modoAndroid" title="Android de 1080 × 1920 (se ve como 412 × 732 en el navegador). Usa las mismas posiciones que Celular.">📱 Android</button>
   </div>
   <label class="chk"><input type="checkbox" id="verGatos"> Ver gatos</label>
   <span class="grow"></span>
@@ -118,13 +119,16 @@
 <script>
 'use strict';
 const CLAVE = 'amourhouse_escenario_borrador';
-const TAMANO = { pc:[1366, 768], cel:[390, 844] };   // tamaño de pantalla que se simula
+// tamaño de pantalla que se simula (en píxeles del navegador).
+// android: un celular de 1080 × 1920 se ve como 412 × 732 en el navegador (cada píxel del navegador son ~2.6 píxeles de la pantalla).
+// Celular y Android comparten las mismas posiciones guardadas: Android es solo otra forma de mirar el celular.
+const TAMANO = { pc:[1366, 768], cel:[390, 844], android:[412, 732] };
 const juego = document.getElementById('juego'), marco = document.getElementById('marco'), vista = document.getElementById('vista');
 const $ = id => document.getElementById(id);
 const copia = o => JSON.parse(JSON.stringify(o || {}));
 let guardado = copia(window.ESCENARIO_GUARDADO);           // lo que está en js/escenario-guardado.js
 guardado.pc = guardado.pc || {}; guardado.cel = guardado.cel || {};
-let ajustes = copia(guardado), modo = 'pc', nombres = {}, elegido = null, listo = false;
+let ajustes = copia(guardado), modo = 'pc', vistaSel = 'pc', nombres = {}, elegido = null, listo = false;
 try { const b = localStorage.getItem(CLAVE); if(b) ajustes = JSON.parse(b); } catch(e){}
 ajustes.pc = ajustes.pc || {}; ajustes.cel = ajustes.cel || {};
 
@@ -133,7 +137,7 @@ function aviso(t){ const a = $('aviso'); a.textContent = t; a.classList.add('ver
 
 // ── tamaño de la vista ──
 function acomodar(){
-  const [iw, ih] = TAMANO[modo], r = vista.getBoundingClientRect();
+  const [iw, ih] = TAMANO[vistaSel], r = vista.getBoundingClientRect();
   const k = Math.min((r.width - 24)/iw, (r.height - 24)/ih, 1.5);
   juego.width = iw; juego.height = ih;
   juego.style.width = iw + 'px'; juego.style.height = ih + 'px';
@@ -144,13 +148,15 @@ function acomodar(){
 window.addEventListener('resize', acomodar);
 if(window.ResizeObserver) new ResizeObserver(acomodar).observe(vista);
 juego.addEventListener('load', () => { if(!listo) enviar({ tipo:'hola' }); });
-function cambiarModo(m){
-  modo = m; $('modoPC').classList.toggle('sel', m === 'pc'); $('modoCel').classList.toggle('sel', m === 'cel');
+function cambiarModo(v){
+  vistaSel = v; modo = v === 'pc' ? 'pc' : 'cel';
+  $('modoPC').classList.toggle('sel', v === 'pc'); $('modoCel').classList.toggle('sel', v === 'cel'); $('modoAndroid').classList.toggle('sel', v === 'android');
   acomodar();
   setTimeout(() => enviar({ tipo:'elegir', id:elegido }), 120);
 }
 $('modoPC').onclick = () => cambiarModo('pc');
 $('modoCel').onclick = () => cambiarModo('cel');
+$('modoAndroid').onclick = () => cambiarModo('android');
 $('verGatos').onchange = e => enviar({ tipo:'gatos', ver:e.target.checked });
 
 // ── estado ──

@@ -250,11 +250,13 @@ function fondoImg(){
   const img = usarCel ? FONDO_CEL : FONDO_PC;
   if(!(img.complete && img.naturalWidth)) return null;
   const iw = img.naturalWidth, ih = img.naturalHeight;
-  const k = Math.max(W / iw, H / ih);
+  // en celular con FondoMobile el fondo ocupa justo el ancho (no se corta por los lados);
+  // si sobra pantalla abajo, drawBackground la rellena con el suelo reflejado
+  const k = usarCel ? W / iw : Math.max(W / iw, H / ih);
   let x = (W - iw*k)/2;
   if(cel && !usarCel) x = clamp(W/2 - CENTRO_FONDO_CEL*k, W - iw*k, 0);
   // en PC el fondo va pegado arriba (si sobra, se recorta abajo) para que siempre se vean las luces
-  const y = cel ? (H - ih*k)/2 : 0;
+  const y = usarCel ? (ih*k > H ? (H - ih*k)/2 : 0) : cel ? (H - ih*k)/2 : 0;
   const u = usarCel ? k*iw/ANCHO_BASE_CEL : k;   // u: píxeles de pantalla por cada píxel de las medidas de celular
   return { img, k, u, x, y, muro: y + (usarCel ? LINEA_MURO_CEL*u : LINEA_MURO*k) };
 }
@@ -266,7 +268,16 @@ function drawBackground(){
   const b = bctx; b.setTransform(DPR,0,0,DPR,0,0);
   const fp = fondoImg();
   if(fp){
-    b.drawImage(fp.img, fp.x, fp.y, fp.img.naturalWidth*fp.k, fp.img.naturalHeight*fp.k);
+    const aw = fp.img.naturalWidth*fp.k, ah = fp.img.naturalHeight*fp.k;
+    b.drawImage(fp.img, fp.x, fp.y, aw, ah);
+    // celular más alto que el fondo: el espacio de abajo se rellena con el suelo reflejado, para que no quede un hueco
+    const falta = H - (fp.y + ah);
+    if(falta > 0){
+      const ih = fp.img.naturalHeight, trozo = Math.min(ih*.5, falta/fp.k + 2);
+      b.save(); b.translate(0, fp.y + ah); b.scale(1, -1);
+      b.drawImage(fp.img, 0, ih - trozo, fp.img.naturalWidth, trozo, fp.x, -trozo*fp.k, aw, trozo*fp.k);
+      b.restore();
+    }
     return;
   }
   b.lineCap = 'round'; b.lineJoin = 'round';

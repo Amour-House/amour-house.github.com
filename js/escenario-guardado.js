@@ -17,11 +17,11 @@ window.ESCENARIO_GUARDADO = {
            "churu": { "x": 612, "y": 365, "escala": 1 },
            "comida1": { "x": -75, "y": -30, "escala": 0.82 },
            "comida2": { "x": -85, "y": -279, "escala": 0.75 },
-           "poster": { "x": 575, "y": -45, "escala": 1 },
+           "poster": { "x": 37, "y": -29, "escala": 1 },
            "rascador": { "x": 41, "y": -79, "escala": 1 },
            "repisaDer": { "x": 0, "y": -41, "escala": 1 },
            "repisaIzq": { "x": 22, "y": -71, "escala": 1 },
-           "saco1": { "x": 127, "y": 93, "escala": 1 },
-           "saco2": { "x": 198, "y": 11, "escala": 1 },
+           "saco1": { "x": 106, "y": 173, "escala": 1 },
+           "saco2": { "x": 258, "y": 18, "escala": 1 },
            "sacos": { "x": 30, "y": -26, "escala": 1 } }
 };
