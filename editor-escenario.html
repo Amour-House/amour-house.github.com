@@ -104,6 +104,15 @@
       <p class="nota">En el computador: flechas del teclado para mover de a poquito (con Shift, más rápido) y rueda del mouse para cambiar el tamaño.</p>
     </section>
     <section>
+      <h3>Cajas de colisión</h3>
+      <label class="chk"><input type="checkbox" id="editarCajas"> Editar cajas</label>
+      <div class="fila" style="margin-top:6px">
+        <button id="cajaNueva">➕ Agregar caja</button>
+        <button id="cajaBorrar" disabled>🗑️ Borrar caja</button>
+      </div>
+      <p class="nota" id="cajasTxt">Las cajas rojas marcan zonas del suelo por donde los gatos no caminan (los rodean). Activa "Editar cajas" para moverlas: arrástralas, y agrándalas desde el cuadradito de la esquina. PC y celular tienen sus propias cajas.</p>
+    </section>
+    <section>
       <h3>Cambios</h3>
       <div class="fila">
         <button id="descartar">Descartar cambios</button>
@@ -128,9 +137,11 @@ const $ = id => document.getElementById(id);
 const copia = o => JSON.parse(JSON.stringify(o || {}));
 let guardado = copia(window.ESCENARIO_GUARDADO);           // lo que está en js/escenario-guardado.js
 guardado.pc = guardado.pc || {}; guardado.cel = guardado.cel || {};
+const conCajas = a => { a.colisiones = a.colisiones || {}; a.colisiones.pc = a.colisiones.pc || []; a.colisiones.cel = a.colisiones.cel || []; return a; };
+conCajas(guardado);
 let ajustes = copia(guardado), modo = 'pc', vistaSel = 'pc', nombres = {}, elegido = null, listo = false;
 try { const b = localStorage.getItem(CLAVE); if(b) ajustes = JSON.parse(b); } catch(e){}
-ajustes.pc = ajustes.pc || {}; ajustes.cel = ajustes.cel || {};
+ajustes.pc = ajustes.pc || {}; ajustes.cel = ajustes.cel || {}; conCajas(ajustes);
 
 const enviar = m => juego.contentWindow && juego.contentWindow.postMessage(Object.assign({ aEditorEscenario:true }, m), '*');
 function aviso(t){ const a = $('aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('ver'), 2600); }
@@ -161,7 +172,11 @@ $('verGatos').onchange = e => enviar({ tipo:'gatos', ver:e.target.checked });
 
 // ── estado ──
 function hayCambios(){ return JSON.stringify(ordenar(ajustes)) !== JSON.stringify(ordenar(guardado)); }
-function ordenar(a){ const r = {}; for(const m of ['pc','cel']){ r[m] = {}; for(const id of Object.keys(a[m] || {}).sort()) r[m][id] = a[m][id]; } return r; }
+function ordenar(a){
+  const r = {}; for(const m of ['pc','cel']){ r[m] = {}; for(const id of Object.keys(a[m] || {}).sort()) r[m][id] = a[m][id]; }
+  const c = a.colisiones || {}; r.colisiones = { pc:c.pc || [], cel:c.cel || [] };
+  return r;
+}
 function actualizarEstado(){
   const s = hayCambios(), e = $('estado');
   e.textContent = s ? 'Sin guardar' : 'Guardado'; e.classList.toggle('sucio', s);
@@ -194,10 +209,12 @@ window.addEventListener('message', e => {
     enviar({ tipo:'ajustes', ajustes }); enviar({ tipo:'gatos', ver:$('verGatos').checked });
     pintarLista(); actualizarEstado();
   } else if(m.tipo === 'ajustes'){
-    ajustes = copia(m.ajustes); ajustes.pc = ajustes.pc || {}; ajustes.cel = ajustes.cel || {};
+    ajustes = copia(m.ajustes); ajustes.pc = ajustes.pc || {}; ajustes.cel = ajustes.cel || {}; conCajas(ajustes);
     actualizarEstado(); pintarLista();
   } else if(m.tipo === 'elegido'){
     elegido = m.id; pintarLista(); pintarElegido(m.ajuste);
+  } else if(m.tipo === 'cajaElegida'){
+    $('cajaBorrar').disabled = m.i < 0;
   }
 });
 
@@ -210,6 +227,10 @@ document.querySelectorAll('[data-m]').forEach(b => {
 });
 $('tam').oninput = e => { $('tamTxt').textContent = e.target.value + '%'; enviar({ tipo:'escala', valor:+e.target.value/100 }); };
 $('reiniciar').onclick = () => enviar({ tipo:'reiniciar' });
+// cajas de colisión
+$('editarCajas').onchange = e => { enviar({ tipo:'editarCajas', si:e.target.checked }); $('cajaBorrar').disabled = true; };
+$('cajaNueva').onclick = () => { if(!$('editarCajas').checked){ $('editarCajas').checked = true; enviar({ tipo:'editarCajas', si:true }); } enviar({ tipo:'cajaNueva' }); };
+$('cajaBorrar').onclick = () => enviar({ tipo:'cajaBorrar' });
 $('descartar').onclick = () => {
   if(!hayCambios()) return aviso('No hay cambios sin guardar');
   if(!confirm('¿Descartar los cambios y volver a lo último guardado?')) return;
@@ -217,7 +238,7 @@ $('descartar').onclick = () => {
 };
 $('original').onclick = () => {
   if(!confirm('¿Volver TODOS los objetos (PC y celular) a donde estaban al principio?')) return;
-  ajustes = { pc:{}, cel:{} }; enviar({ tipo:'ajustes', ajustes }); actualizarEstado(); pintarLista();
+  ajustes = conCajas({ pc:{}, cel:{}, colisiones:copia(ajustes.colisiones) }); enviar({ tipo:'ajustes', ajustes }); actualizarEstado(); pintarLista();   // las cajas de colisión se mantienen
 };
 
 // ── guardar ──
@@ -229,7 +250,9 @@ function textoArchivo(){
          '// x, y: cuánto se corrió cada objeto (en píxeles del fondo); escala: tamaño (1 = normal).\n' +
          'window.ESCENARIO_GUARDADO = {\n' +
          '  "pc":  ' + (Object.keys(a.pc).length ? linea(a.pc) : '{}') + ',\n' +
-         '  "cel": ' + (Object.keys(a.cel).length ? linea(a.cel) : '{}') + '\n};\n';
+         '  "cel": ' + (Object.keys(a.cel).length ? linea(a.cel) : '{}') + ',\n' +
+         '  // cajas de colisión: zonas por donde los gatos no caminan → [x, y, ancho, alto] en píxeles del fondo\n' +
+         '  "colisiones": { "pc": ' + JSON.stringify(a.colisiones.pc) + ',\n                  "cel": ' + JSON.stringify(a.colisiones.cel) + ' }\n};\n';
 }
 function marcarGuardado(){ guardado = copia(ajustes); actualizarEstado(); }
 $('guardar').onclick = async () => {

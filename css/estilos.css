@@ -185,3 +185,5 @@ html.dalt-tritanopia body > :not(svg):not(script){filter:url(#f-tritanopia)}
 .btn-musica[aria-expanded="true"]{background:var(--accent)}
 #btnAcces .ico{color:#fbe9c8}
 #btnAcces[aria-expanded="true"] .ico{color:var(--ink)}
+/* barritas de volumen sin borde */
+.volumen input[type=range]{border:0}

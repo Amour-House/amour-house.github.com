@@ -17,6 +17,38 @@ const modoEscenario = () => W >= ANCHO_MIN_PC ? 'pc' : 'cel';
 function ajusteEscenario(id){ const a = (AJUSTES_ESCENARIO[modoEscenario()] || {})[id]; return a || null; }
 // píxeles de pantalla por cada píxel del fondo (Fondo.png en PC, medidas de 1080 de ancho en celular)
 function unidadEscenario(){ const fi = fondoImg(); return fi ? (W >= ANCHO_MIN_PC ? fi.k : fi.u) : G; }
+/* ── Cajas de colisión (se dibujan en el editor de escenario): zonas del suelo por donde los gatos NO caminan ──
+   Se guardan en escenario-guardado.js → "colisiones": { "pc":[[x, y, ancho, alto], ...], "cel":[...] },
+   en píxeles del fondo (igual que los corrimientos), así siguen pegadas al dibujo en cualquier pantalla. */
+function cajasColision(){
+  const lista = ((AJUSTES_ESCENARIO.colisiones || {})[modoEscenario()]) || [];
+  if(!lista.length) return [];
+  const fi = fondoImg(); if(!fi) return [];
+  const u = unidadEscenario();
+  return lista.map(([x, y, w, h]) => ({ x:fi.x + x*u, y:fi.y + y*u, w:w*u, h:h*u }));
+}
+// la caja que tiene adentro ese punto (m = margen extra), o null
+function cajaEn(x, y, m = 0){
+  for(const r of cajasColision()) if(x > r.x - m && x < r.x + r.w + m && y > r.y - m && y < r.y + r.h + m) return r;
+  return null;
+}
+// si el punto cae dentro de una caja, lo saca por el borde más cercano (sin salirse del suelo)
+function fueraDeCajas(x, y){
+  for(let i = 0; i < 4; i++){
+    const r = cajaEn(x, y); if(!r) break;
+    const op = [[r.x - 3 - x, 0], [r.x + r.w + 3 - x, 0], [0, r.y - 3 - y], [0, r.y + r.h + 3 - y]]
+      .filter(([dx, dy]) => x + dx >= 34 && x + dx <= W - 34 && y + dy >= walkTop && y + dy <= floorBot)
+      .sort((a, b) => Math.abs(a[0] + a[1]) - Math.abs(b[0] + b[1]));
+    if(!op.length) break;
+    x += op[0][0]; y += op[0][1];
+  }
+  return { x, y };
+}
+// un punto al azar del suelo que no esté dentro de ninguna caja
+function puntoSuelo(){
+  for(let i = 0; i < 15; i++){ const p = { x:rand(40, W-40), y:rand(walkTop, floorBot) }; if(!cajaEn(p.x, p.y, 8)) return p; }
+  return fueraDeCajas(rand(40, W-40), rand(walkTop, floorBot));
+}
 function corrimiento(id){ const a = ajusteEscenario(id), u = unidadEscenario(); return a ? [(a.x || 0)*u, (a.y || 0)*u, a.escala || 1] : [0, 0, 1]; }
 // punto desde el que se agranda cada mueble (en el lienzo de 1920x1080): abajo al centro; la cama, desde donde cuelga
 const PIVOTE_MUEBLE = { rascador:[160, 665], repisaIzq:[1067, 300], repisaDer:[1662, 400], amarra:[576, 0],

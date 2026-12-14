@@ -11,6 +11,8 @@
     caja:'Caja', poster:'Póster', saco1:'Saco Bravery', saco2:'Saco Biofresh', churu:'Churu', aguaVaso:'Vaso de agua', comida1:'Comida 1', comida2:'Comida 2', agua1:'Agua 1', agua2:'Agua 2',
   };
   let elegido = null, arrastre = null, verGatos = false;
+  // cajas de colisión: editCajas = modo de editar cajas (ahí solo se tocan las cajas, no los objetos)
+  let editCajas = false, cajaSel = -1;
 
   // sin sonido, sin botones del juego y sin gatos (se pueden mostrar desde el panel)
   try { volMusica = 0; volGatos = 0; musica.pause(); } catch(e){}
@@ -65,7 +67,7 @@
     return AJUSTES_ESCENARIO[m][id] = AJUSTES_ESCENARIO[m][id] || { x:0, y:0, escala:1 };
   }
   function limpiar(){   // quita los objetos que quedaron sin cambios
-    for(const m in AJUSTES_ESCENARIO) for(const id in AJUSTES_ESCENARIO[m]){
+    for(const m in AJUSTES_ESCENARIO) if(m !== 'colisiones') for(const id in AJUSTES_ESCENARIO[m]){
       const a = AJUSTES_ESCENARIO[m][id];
       a.x = Math.round(a.x || 0); a.y = Math.round(a.y || 0); a.escala = Math.round((a.escala || 1)*100)/100;
       if(!a.x && !a.y && a.escala === 1) delete AJUSTES_ESCENARIO[m][id];
@@ -75,11 +77,48 @@
   function cambiado(){ layout(); avisar({ tipo:'ajustes', ajustes:AJUSTES_ESCENARIO }); }
   function elegir(id){ elegido = id; avisar({ tipo:'elegido', id, modo:modoEscenario(), ajuste:id ? ajuste(id) : null }); }
 
+  // ── cajas de colisión: guardadas en píxeles del fondo; aquí se pasan a pantalla y de vuelta ──
+  function listaCajas(){
+    const m = modoEscenario();
+    AJUSTES_ESCENARIO.colisiones = AJUSTES_ESCENARIO.colisiones || {};
+    return AJUSTES_ESCENARIO.colisiones[m] = AJUSTES_ESCENARIO.colisiones[m] || [];
+  }
+  const HANDLE = 16;   // cuadradito de la esquina para cambiar el tamaño
+  function cajaEnPantalla(i){ return cajasColision()[i] || null; }
+  function cajaBajo(x, y){
+    const rs = cajasColision();
+    for(let i = rs.length - 1; i >= 0; i--){ const r = rs[i]; if(x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return i; }
+    return -1;
+  }
+  function enHandle(i, x, y){ const r = cajaEnPantalla(i); return r && x >= r.x + r.w - HANDLE && x <= r.x + r.w + 6 && y >= r.y + r.h - HANDLE && y <= r.y + r.h + 6; }
+  function elegirCaja(i){ cajaSel = i; avisar({ tipo:'cajaElegida', i, total:listaCajas().length }); }
+  function cajaNueva(){
+    const fi = fondoImg(); if(!fi) return;
+    const u = unidadEscenario(), w = 160, h = 90;
+    const x = Math.round((W/2 - fi.x)/u - w/2), y = Math.round(((walkTop + floorBot)/2 - fi.y)/u - h/2);
+    listaCajas().push([x, y, w, h]); cambiado(); elegirCaja(listaCajas().length - 1);
+  }
+  function cajaBorrar(){
+    if(cajaSel < 0) return;
+    listaCajas().splice(cajaSel, 1); cambiado(); elegirCaja(-1);
+  }
+
   // ── arrastrar ──
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)*W/r.width, (e.clientY - r.top)*H/r.height]; };
   window.addEventListener('pointerdown', e => {
     if(e.target !== cv) return;
     e.stopPropagation(); e.preventDefault();
+    if(editCajas){
+      const [x, y] = pos(e);
+      let i = cajaSel >= 0 && enHandle(cajaSel, x, y) ? cajaSel : cajaBajo(x, y);
+      elegirCaja(i);
+      if(i >= 0){
+        const c = listaCajas()[i];
+        arrastre = { caja:i, tamano:enHandle(i, x, y), x, y, c0:c.slice(), u:unidadEscenario(), p:e.pointerId };
+        cv.setPointerCapture(e.pointerId);
+      }
+      return;
+    }
     const [x, y] = pos(e), id = objetoEn(x, y);
     elegir(id);
     if(id){ const a = ajuste(id); arrastre = { id, x, y, ax:a.x, ay:a.y, u:unidadEscenario(), p:e.pointerId }; cv.setPointerCapture(e.pointerId); }
@@ -88,6 +127,16 @@
     if(e.target !== cv && !arrastre) return;
     e.stopPropagation();
     const [x, y] = pos(e);
+    if(editCajas){
+      if(!arrastre || arrastre.caja === undefined){ cv.style.cursor = cajaSel >= 0 && enHandle(cajaSel, x, y) ? 'nwse-resize' : cajaBajo(x, y) >= 0 ? 'grab' : 'default'; return; }
+      const c = listaCajas()[arrastre.caja]; if(!c) return;
+      const dx = (x - arrastre.x)/arrastre.u, dy = (y - arrastre.y)/arrastre.u, [x0, y0, w0, h0] = arrastre.c0;
+      if(arrastre.tamano){ c[2] = Math.max(20, Math.round(w0 + dx)); c[3] = Math.max(20, Math.round(h0 + dy)); }
+      else { c[0] = Math.round(x0 + dx); c[1] = Math.round(y0 + dy); }
+      cv.style.cursor = arrastre.tamano ? 'nwse-resize' : 'grabbing';
+      cambiado();
+      return;
+    }
     if(!arrastre){ cv.style.cursor = objetoEn(x, y) ? 'grab' : 'default'; return; }
     cv.style.cursor = 'grabbing';
     const a = ajuste(arrastre.id);
@@ -95,18 +144,32 @@
     a.y = Math.round(arrastre.ay + (y - arrastre.y)/arrastre.u);
     cambiado();
   }, true);
-  const soltar = e => { if(!arrastre) return; e.stopPropagation(); arrastre = null; limpiar(); cambiado(); elegir(elegido); };
+  const soltar = e => {
+    if(!arrastre) return;
+    e.stopPropagation();
+    if(arrastre.caja !== undefined){ arrastre = null; cambiado(); elegirCaja(cajaSel); return; }
+    arrastre = null; limpiar(); cambiado(); elegir(elegido);
+  };
   window.addEventListener('pointerup', soltar, true);
   window.addEventListener('pointercancel', soltar, true);
   // rueda del mouse sobre el objeto elegido: más grande o más chico
   window.addEventListener('wheel', e => {
-    if(!elegido) return;
+    if(!elegido || editCajas) return;
     e.preventDefault();
     const a = ajuste(elegido);
     a.escala = clamp((a.escala || 1)*(e.deltaY < 0 ? 1.03 : 1/1.03), .3, 3);
     limpiar(); cambiado(); elegir(elegido);
   }, { passive:false });
   window.addEventListener('keydown', e => {
+    if(editCajas){
+      if(cajaSel < 0) return;
+      if(e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); cajaBorrar(); return; }
+      const paso = e.shiftKey ? 10 : 1, c = listaCajas()[cajaSel];
+      const d = { ArrowLeft:[-paso, 0], ArrowRight:[paso, 0], ArrowUp:[0, -paso], ArrowDown:[0, paso] }[e.key];
+      if(!d || !c) return;
+      e.preventDefault(); c[0] += d[0]; c[1] += d[1]; cambiado();
+      return;
+    }
     if(!elegido) return;
     const paso = e.shiftKey ? 10 : 1, a = ajuste(elegido);
     const d = { ArrowLeft:[-paso, 0], ArrowRight:[paso, 0], ArrowUp:[0, -paso], ArrowDown:[0, paso] }[e.key];
@@ -119,7 +182,10 @@
     const m = e.data; if(!m || !m.aEditorEscenario) return;
     if(m.tipo === 'hola') avisar({ tipo:'listo', modo:modoEscenario(), nombres:NOMBRES, ajustes:AJUSTES_ESCENARIO });
     else if(m.tipo === 'ajustes'){ AJUSTES_ESCENARIO = JSON.parse(JSON.stringify(m.ajustes || {})); layout(); if(elegido) elegir(elegido); }
-    else if(m.tipo === 'elegir') elegir(m.id);
+    else if(m.tipo === 'elegir'){ if(editCajas) return; elegir(m.id); }
+    else if(m.tipo === 'editarCajas'){ editCajas = !!m.si; arrastre = null; elegirCaja(-1); if(editCajas) elegir(null); }
+    else if(m.tipo === 'cajaNueva') cajaNueva();
+    else if(m.tipo === 'cajaBorrar') cajaBorrar();
     else if(m.tipo === 'gatos') mostrarGatos(!!m.ver);
     else if(m.tipo === 'mover' && elegido){ const a = ajuste(elegido); a.x += m.dx || 0; a.y += m.dy || 0; limpiar(); cambiado(); elegir(elegido); }
     else if(m.tipo === 'escala' && elegido){ ajuste(elegido).escala = m.valor; limpiar(); cambiado(); elegir(elegido); }
@@ -144,6 +210,20 @@
         g.fillStyle = '#fff'; g.fillText(t, r.x + 6, ty - 3);
       }
     }
+    // cajas de colisión: rojas; más marcadas mientras se editan
+    cajasColision().forEach((r, i) => {
+      const sel = editCajas && i === cajaSel;
+      g.setLineDash(sel ? [] : [7, 5]); g.lineWidth = sel ? 3 : 2;
+      g.fillStyle = editCajas ? 'rgba(232,97,107,.32)' : 'rgba(232,97,107,.16)';
+      g.strokeStyle = editCajas ? '#e8616b' : 'rgba(232,97,107,.6)';
+      g.fillRect(r.x, r.y, r.w, r.h); g.strokeRect(r.x, r.y, r.w, r.h);
+      if(sel){
+        g.setLineDash([]); g.fillStyle = '#fff'; g.strokeStyle = '#e8616b'; g.lineWidth = 2;
+        g.fillRect(r.x + r.w - HANDLE + 2, r.y + r.h - HANDLE + 2, HANDLE - 4, HANDLE - 4);
+        g.strokeRect(r.x + r.w - HANDLE + 2, r.y + r.h - HANDLE + 2, HANDLE - 4, HANDLE - 4);
+      }
+      if(editCajas){ g.setLineDash([]); g.fillStyle = '#e8616b'; g.fillText('Sin paso ' + (i + 1), r.x + 5, r.y + 17); }
+    });
     // dónde se paran los gatos en cada mueble (puntito amarillo)
     g.setLineDash([]);
     for(const s of spots){

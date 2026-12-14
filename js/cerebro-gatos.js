@@ -23,7 +23,7 @@ function endTask(c){
 }
 function exitTask(c){
   const s = c.spot, k = escalaGato(), side = R()<.5 ? -1 : 1;
-  const tx = clampX(s.x + side*rand(45,75)*k), ty = clampY((s.ay || s.y) + rand(4,22)*G);
+  const q = fueraDeCajas(clampX(s.x + side*rand(45,75)*k), clampY((s.ay || s.y) + rand(4,22)*G)), tx = q.x, ty = q.y;   // no aterriza dentro de una caja de colisión
   return { type:'jump', x:tx, y:ty, z:0, h:(s.kind==='box' ? 26 : 12)*k, dur:.4 + s.z/650, spot:null };
 }
 // mantener = true: el gato conserva su ticket (ej: pasa de perseguir a pelear)
@@ -97,7 +97,7 @@ function holgura(c, x, y){
 function puntoLibre(c, cerca){
   let mejor = null, mh = -1;
   for(let i = 0; i < 18; i++){
-    const pt = (cerca && i < 6) ? nearPoint(c, 260) : { x:rand(40, W-40), y:rand(walkTop, floorBot) };
+    const pt = (cerca && i < 6) ? nearPoint(c, 260) : puntoSuelo();
     const h = holgura(c, pt.x, pt.y);
     if(h > mh){ mh = h; mejor = pt; }
     if(h > ESPACIO_GATO*G*1.8) break;
@@ -112,7 +112,7 @@ function correrseSiHaceFalta(c){
   if(pt && tomarTicket(c, 'caminar')) c.tasks.unshift({type:'move', x:pt.x, y:pt.y}, {type:'soltarTicket'});
 }
 
-function nearPoint(c, r){ return { x: clampX(c.x + rand(-r, r)*G), y: clampY(c.y + rand(-r*.45, r*.45)*G) }; }
+function nearPoint(c, r){ return fueraDeCajas(clampX(c.x + rand(-r, r)*G), clampY(c.y + rand(-r*.45, r*.45)*G)); }
 
 function plan(c){
   const p = c.def.p;
@@ -246,7 +246,7 @@ function startTask(c, t){
     case 'hop': t.z0 = c.z; break;
     case 'eat': case 'drink': c.dir = t.dir; break;
     case 'occupy': c.spot = t.spot; t.spot.occ = c; c.reserved = null; c.z = t.spot.z; c.x = t.spot.x; c.y = t.spot.y; break;
-    case 'zoom': t.pts = Array.from({length:randi(3,5)}, () => ({x:rand(40,W-40), y:rand(walkTop,floorBot)})); t.i = 0; break;
+    case 'zoom': t.pts = Array.from({length:randi(3,5)}, () => puntoSuelo()); t.i = 0; break;
     case 'wrestle': c.hidden = true; c.x = t.cloud.x + (c===t.cloud.a ? -14 : 14)*G; c.y = t.cloud.y; c.z = 0; break;
     case 'sniffAt': {
       const o = t.target;
@@ -266,11 +266,40 @@ function initJump(c, t){
 }
 
 function moveToward(c, tx, ty, speed, dt){
+  const enSuelo = !c.spot && c.z < 1;
+  // si el destino está dentro de una caja de colisión, va hasta su borde
+  if(enSuelo && cajaEn(tx, ty)) ({ x:tx, y:ty } = fueraDeCajas(tx, ty));
   const dx = tx - c.x, dy = ty - c.y, dd = Math.hypot(dx, dy);
-  if(dd < 2) return true;
+  if(dd < 2){ c.atasco = 0; return true; }
   const st = Math.min(dd, speed*dt);
-  c.x += dx/dd*st; c.y += dy/dd*st;
+  let nx = c.x + dx/dd*st, ny = c.y + dy/dd*st;
+  if(enSuelo && !cajaEn(c.x, c.y)){
+    const r = cajaEn(nx, ny);
+    if(r){
+      // choca con una caja: primero intenta deslizarse por el borde
+      if(!cajaEn(nx, c.y)) ny = c.y;
+      else if(!cajaEn(c.x, ny)) nx = c.x;
+      else {
+        // de frente contra la caja: la rodea por la esquina más cómoda para llegar al destino
+        nx = c.x; ny = c.y;
+        if(c.x <= r.x || c.x >= r.x + r.w){
+          let a = ty < r.y + r.h/2 ? r.y - 4 : r.y + r.h + 4;
+          if(a < walkTop || a > floorBot) a = a < walkTop ? r.y + r.h + 4 : r.y - 4;
+          ny = clampY(c.y + Math.sign(a - c.y)*st);
+        } else {
+          let a = tx < r.x + r.w/2 ? r.x - 4 : r.x + r.w + 4;
+          if(a < 34 || a > W - 34) a = a < 34 ? r.x + r.w + 4 : r.x - 4;
+          nx = clampX(c.x + Math.sign(a - c.x)*st);
+        }
+        if(cajaEn(nx, ny)){ nx = c.x; ny = c.y; }
+      }
+    }
+  }
+  const avanzo = Math.hypot(nx - c.x, ny - c.y) > st*.1;
+  c.atasco = avanzo ? 0 : (c.atasco || 0) + dt;
+  c.x = nx; c.y = ny;
   if(Math.abs(dx) > 1) c.dir = dx > 0 ? 1 : -1;
+  if(c.atasco > 1.5){ c.atasco = 0; return true; }   // no hay por dónde pasar: se rinde ahí
   return false;
 }
 
@@ -354,7 +383,7 @@ function runTask(c, t, dt){
         let vx = c.x - f.x, vy = c.y - f.y; const l = Math.hypot(vx, vy) || 1;
         let wx = clampX(c.x + vx/l*170*G + rand(-60,60)*G), wy = clampY(c.y + vy/l*80*G + rand(-50,50)*G);
         if(Math.hypot(wx - c.x, wy - c.y) < 50*G){ wx = rand(40, W-40); wy = rand(walkTop, floorBot); }
-        t.wp = {x:wx, y:wy};
+        t.wp = fueraDeCajas(wx, wy);
       }
       c.pose = 'run';
       if(R() < dt*8) dust(c.x - c.dir*10*G, c.y);
@@ -487,6 +516,8 @@ function updateCat(c, dt){
       }
     }
   }
+  // nunca se queda parado dentro de una caja de colisión
+  if(!c.spot && !c.hidden && c.z < 1 && cajaEn(c.x, c.y)){ const q = fueraDeCajas(c.x, c.y); c.x = q.x; c.y = q.y; }
   // miau suelto: un gato sentado o mirando a veces maúlla y sigue en lo suyo
   if(c.task && c.task.type === 'idle' && !c.task.face && R() < dt*MIAU_SUELTO*p.vocal && hayTicket('maullar')){
     c.tasks.unshift({type:'meow'}, {type:'idle', pose:c.task.pose, dur:Math.max(.5, c.task.dur - c.taskT)});
