@@ -179,7 +179,7 @@ html.dalt-tritanopia body > :not(svg):not(script){filter:url(#f-tritanopia)}
 .toolbar button.active{background:var(--accent);color:var(--ink);border-color:var(--accent)}
 .toolbar .sep{background:#fbe9c8}
 /* los íconos son café: se pintan color piel (y vuelven a café en el botón verde) */
-.toolbar button .ico, .btn-musica img.ico{filter:brightness(0) invert(1) sepia(.35) saturate(1.6)}
+.toolbar button .ico, .btn-musica img.ico{filter:url(#f-piel)}   /* mismo color piel que el ícono de accesibilidad y el texto */
 .toolbar button.active .ico, .btn-musica[aria-expanded="true"] img.ico{filter:none}
 .btn-musica{background:var(--ink);border:0;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
 .btn-musica[aria-expanded="true"]{background:var(--accent)}
