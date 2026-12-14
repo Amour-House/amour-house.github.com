@@ -161,3 +161,27 @@ html.dalt-tritanopia body > :not(svg):not(script){filter:url(#f-tritanopia)}
 .acc-letra button{width:42px;height:36px;font:700 calc(16px*var(--letra,1)) 'Fredoka',sans-serif;color:var(--ink);background:var(--accent);border:2.5px solid var(--ink);border-radius:10px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
 .acc-letra button:disabled{opacity:.4;cursor:default}
 .acc-letra b{min-width:48px;text-align:center}
+
+/* ── Ventanas de Volumen y Accesibilidad con los colores de la ficha del gato:
+      fondo café oscuro, controles en verde y el texto color piel ── */
+.panel-volumen{background:var(--ink);color:#fbe9c8;border:0;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.volumen input[type=range]{border-color:#fbe9c8;background:linear-gradient(to right, var(--accent) 0, var(--accent) var(--lleno,40%), #7a3a1c var(--lleno,40%), #7a3a1c 100%)}
+.volumen input[type=range]::-webkit-slider-thumb{background:#fbe9c8;border-color:var(--ink)}
+.volumen input[type=range]::-moz-range-thumb{background:#fbe9c8;border-color:var(--ink)}
+.panel-acces select{color:#fbe9c8;background:#6b2a0c;border-color:var(--accent)}
+.panel-acces select option{color:var(--ink);background:#fbe9c8}
+.acc-letra button{box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+
+/* ── Barra de acciones y botones de Volumen / Accesibilidad con los mismos colores:
+      fondo café oscuro, íconos y texto color piel, y verde para el botón elegido ── */
+.toolbar{background:var(--ink);border:0;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.toolbar button{background:#6b2a0c;color:#fbe9c8;border-color:#6b2a0c}
+.toolbar button.active{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.toolbar .sep{background:#fbe9c8}
+/* los íconos son café: se pintan color piel (y vuelven a café en el botón verde) */
+.toolbar button .ico, .btn-musica img.ico{filter:brightness(0) invert(1) sepia(.35) saturate(1.6)}
+.toolbar button.active .ico, .btn-musica[aria-expanded="true"] img.ico{filter:none}
+.btn-musica{background:var(--ink);border:0;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.btn-musica[aria-expanded="true"]{background:var(--accent)}
+#btnAcces .ico{color:#fbe9c8}
+#btnAcces[aria-expanded="true"] .ico{color:var(--ink)}
