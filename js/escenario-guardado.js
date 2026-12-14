@@ -6,8 +6,8 @@ window.ESCENARIO_GUARDADO = {
            "caja": { "x": -8, "y": 13, "escala": 1 },
            "poster": { "x": 4, "y": 13, "escala": 1 },
            "rascador": { "x": 94, "y": 10, "escala": 1 },
-           "saco1": { "x": 6, "y": 204, "escala": 1 },
-           "saco2": { "x": 40, "y": 107, "escala": 1 },
+           "saco1": { "x": -105, "y": 39, "escala": 1 },
+           "saco2": { "x": 124, "y": 117, "escala": 1 },
            "sacos": { "x": 4, "y": 117, "escala": 1 } },
   "cel": { "agua1": { "x": 62, "y": -45, "escala": 0.8 },
            "agua2": { "x": 194, "y": -327, "escala": 0.67 },
@@ -21,7 +21,7 @@ window.ESCENARIO_GUARDADO = {
            "rascador": { "x": 41, "y": -79, "escala": 1 },
            "repisaDer": { "x": 0, "y": -41, "escala": 1 },
            "repisaIzq": { "x": 22, "y": -71, "escala": 1 },
-           "saco1": { "x": 106, "y": 173, "escala": 1 },
-           "saco2": { "x": 258, "y": 18, "escala": 1 },
+           "saco1": { "x": -12, "y": -96, "escala": 1 },
+           "saco2": { "x": 194, "y": 35, "escala": 1 },
            "sacos": { "x": 30, "y": -26, "escala": 1 } }
 };
