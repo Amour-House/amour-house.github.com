@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adopciones · Amour</title>
+<link rel="icon" href="Imagenes/AmourIcono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portada.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<!-- ADOPCIONES: todos los gatos, con filtro y páginas. Cada tarjeta lleva a su ficha (gato.html). -->
+<div class="lienzo" id="lienzo" style="height:2482px">
+  <div id="cabeza"></div>
+
+  <section class="blanco" id="listado">
+    <div class="filtro">
+      <div class="controles">
+        <label>Región <select id="fRegion"><option value="">Todas</option></select></label>
+        <label>Género <select id="fGenero"><option value="">Todos</option><option value="h">Hembra</option><option value="m">Macho</option></select></label>
+        <label>Edad
+          <select id="fEdad">
+            <option value="">Todas</option>
+            <option value="0-2">Hasta 2 años</option>
+            <option value="3-5">3 a 5 años</option>
+            <option value="6-99">6 años o más</option>
+          </select>
+        </label>
+        <button class="limpiar" id="fLimpiar">Limpiar</button>
+        <span class="cuantos" id="cuantos"></span>
+      </div>
+    </div>
+    <div class="grilla" id="grilla"></div>
+    <p class="vacio" id="vacio" hidden>No hay gatos con ese filtro. Prueba con otro.</p>
+    <nav class="paginas" id="paginas" aria-label="Páginas"></nav>
+  </section>
+
+  <div id="piePagina"></div>
+</div>
+
+<a class="ir-catio" href="catio.html"><img src="Imagenes/Portada/logo-icono.png" alt="" style="filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(3000%) hue-rotate(10deg) brightness(70%)">Ir al catio</a>
+
+<script src="js/web-comun.js"></script>
+<script src="js/adopciones.js"></script>
+</body>
+</html>

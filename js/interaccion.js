@@ -10,8 +10,8 @@ document.querySelectorAll('[data-tool]').forEach(btn => btn.addEventListener('cl
   if(tool !== 'laser') laser.on = false;
   cv.style.cursor = tool === 'laser' ? 'none' : (tool === 'pet' || tool === 'info') ? 'default' : 'crosshair';
 }));
-// Adónde lleva el botón "Adoptar": a la página principal (la portada)
-const ENLACE_ADOPTAR = 'index.html';
+// Adónde lleva el botón "Ir al formulario de adopción": al formulario de la página web, con el gato elegido
+const ENLACE_ADOPTAR = 'formulario.html';
 
 function closeCard(){ selected = null; card.hidden = true; }
 document.getElementById('cardClose').addEventListener('click', closeCard);
@@ -24,7 +24,7 @@ document.getElementById('cardAccion').addEventListener('click', () => {
     document.getElementById('paso2').hidden = false;
     btn.textContent = 'Ir al formulario de adopción'; btn.classList.add('adoptar');
   } else if(ENLACE_ADOPTAR){
-    location.href = ENLACE_ADOPTAR;
+    location.href = ENLACE_ADOPTAR + (selected ? '?gato=' + encodeURIComponent(selected.def.name) : '');
   } else {
     btn.textContent = '¡Gracias por tu interés!';
   }

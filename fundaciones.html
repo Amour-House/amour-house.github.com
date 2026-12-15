@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundaciones · Amour</title>
+<link rel="icon" href="Imagenes/AmourIcono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portada.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<!-- FUNDACIONES: fundaciones y rescatistas aliados. La lista está en js/fundaciones.js -->
+<div class="lienzo" id="lienzo" style="height:2395px">
+  <div id="cabeza"></div>
+  <!-- adornos (la mancha durazno y la línea verde del diseño) -->
+  <!-- los gatos de arriba (sacados del PDF del Figma) -->
+  <img class="fund-deco" src="Imagenes/Portada/mancha-durazno.png" alt="" style="left:-40px;top:330px;width:420px;transform:scaleX(-1)" onerror="this.remove()">
+  <img class="fund-deco" src="Imagenes/PAGINA/Fundaciones/gato-izq.png" alt="" style="left:-121px;top:113px;width:485px;height:536px;object-fit:contain">
+  <img class="fund-deco" src="Imagenes/Portada/mancha-verde.png" alt="" style="left:1060px;top:380px;width:330px" onerror="this.remove()">
+  <img class="fund-deco" src="Imagenes/PAGINA/Mitos/gato-lenguita.png" alt="" style="left:868px;top:89px;width:501px;height:554px;object-fit:contain">
+  <h1 class="fund-titulo">Fundaciones</h1>
+  <p class="fund-bajada">Conoce las fundaciones y rescatistas que forman parte de AMOUR, descubre su labor y encuentra nuevas formas de apoyar a los gatitos que buscan un hogar.</p>
+
+  <section class="blanco" id="aliadas">
+    <h2>Nuestras fundaciones aliadas</h2>
+    <div id="listaFund"></div>
+  </section>
+  <div id="piePagina"></div>
+</div>
+
+<a class="ir-catio" href="catio.html"><img src="Imagenes/Portada/logo-icono.png" alt="" style="filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(3000%) hue-rotate(10deg) brightness(70%)">Ir al catio</a>
+
+<script src="js/web-comun.js"></script>
+<script src="js/fundaciones.js"></script>
+</body>
+</html>

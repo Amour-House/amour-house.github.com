@@ -1,0 +1,129 @@
+'use strict';
+/* ── INICIO DE SESIÓN (login.html) Y REGISTRO (registro.html) ──
+   Registro: Paso 1 elegir perfil → Paso 2 crear cuenta (adoptante o fundación/rescatista) → ¡Gracias!
+   Las cuentas se guardan con Cuentas (js/web-comun.js): solo en este navegador, sin servidor. */
+
+document.getElementById('cabeza').outerHTML = encabezado('');
+const caja = document.getElementById('auth');
+const PAGINA = document.body.dataset.pagina;   // 'login' o 'registro'
+const DER = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const GOOGLE = '<svg viewBox="0 0 24 24"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"/></svg>';
+const REGIONES = ['Arica y Parinacota', 'Tarapacá', 'Antofagasta', 'Atacama', 'Coquimbo', 'Valparaíso', 'Región Metropolitana',
+  "O'Higgins", 'Maule', 'Ñuble', 'Biobío', 'La Araucanía', 'Los Ríos', 'Los Lagos', 'Aysén', 'Magallanes'];
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const val = id => (document.getElementById(id)?.value || '').trim();
+const correoOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const volver = new URLSearchParams(location.search).get('volver') || 'index.html';
+
+const campo = (id, label, tipo = 'text', ph = '', extra = '') =>
+  `<label class="campo" data-id="${id}"><span>${label}${extra}</span><input id="${id}" type="${tipo}" placeholder="${esc(ph)}"${tipo === 'password' ? ' autocomplete="new-password"' : ''}></label>`;
+const googleYa = (otro) => `
+  <div class="o">o</div>
+  <span class="google" title="Pronto vas a poder entrar con Google">${GOOGLE} Continuar con Google</span>
+  <p class="chico">${otro}</p>`;
+function marcar(ids, msg){
+  document.querySelectorAll('.campo').forEach(el => el.classList.toggle('malo', ids.includes(el.dataset.id)));
+  document.getElementById('aviso').textContent = msg || '';
+  return !ids.length;
+}
+
+/* ── INICIO DE SESIÓN ── */
+function pintarLogin(){
+  caja.innerHTML = `
+    <div class="cabeza-auth"><h1>Bienvenid@ de vuelta a</h1><img src="Imagenes/Portada/logo-amour.png" alt="Amour"></div>
+    <div class="campos-auth uno">
+      ${campo('correo', 'Email', 'email', 'nombre@ejemplo.com')}
+      ${campo('clave', 'Contraseña', 'password', 'Tu contraseña')}
+    </div>
+    <div class="acciones">
+      <p class="aviso-auth" id="aviso"></p>
+      <button class="boton-verde" id="entrar">Iniciar sesión ${DER}</button>
+      ${googleYa('¿Primera vez? <a href="registro.html">Regístrate</a>')}
+    </div>`;
+  const entrar = async () => {
+    const c = val('correo'), k = val('clave');
+    if(!marcar([!correoOk(c) && 'correo', !k && 'clave'].filter(Boolean), !c || !k ? 'Completa tu email y contraseña.' : 'Revisa el email.')) return;
+    if(!(await Cuentas.comprobar(c, k))) return marcar(['correo', 'clave'], 'El email o la contraseña no coinciden.');
+    Cuentas.entrar(c); location.href = volver;
+  };
+  document.getElementById('entrar').onclick = entrar;
+  caja.querySelectorAll('input').forEach(i => i.onkeydown = e => { if(e.key === 'Enter') entrar(); });
+}
+
+/* ── REGISTRO ── */
+let tipoPerfil = 'Rescatista';
+function pintarRegistro(paso){
+  const cab = `<div class="cabeza-auth"><h1>Regístrate</h1><img src="Imagenes/Portada/logo-amour.png" alt="Amour"></div>`;
+  const ya = '¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>';
+  if(paso === 'elegir'){
+    caja.innerHTML = `${cab}<p class="paso">Paso 1</p><p class="sub">Elige el perfil que quieras crear</p>
+      <div class="elegir"><button id="pAdoptar">Quiero adoptar</button><button id="pFundacion">Soy una fundación</button></div>
+      <div class="acciones" style="margin-top:70px"><p class="chico">${ya}</p></div>`;
+    document.getElementById('pAdoptar').onclick = () => pintarRegistro('adoptar');
+    document.getElementById('pFundacion').onclick = () => pintarRegistro('fundacion');
+    return;
+  }
+  if(paso === 'gracias-adoptar' || paso === 'gracias-fundacion'){
+    caja.innerHTML = `${cab}<div class="gracias">
+      <h2>${paso === 'gracias-adoptar' ? '¡Gracias por registrarte!' : '¡Gracias por unirte!'}</h2>
+      <p>${paso === 'gracias-adoptar' ? 'Vas a hacer muy feliz a un gato.' : 'Juntos podemos lograr que más gatos adultos y senior encuentren el hogar que merecen.'}</p>
+      <div class="acciones"><a class="boton-verde" href="index.html">Ir al inicio ${DER}</a></div></div>`;
+    return;
+  }
+  const fund = paso === 'fundacion';
+  caja.innerHTML = `${cab}<p class="paso">Paso 2</p><p class="sub">Crear cuenta${fund ? ' de fundación o rescatista' : ''}</p>
+    <div class="campos-auth">
+      ${campo('nombre', 'Nombre y apellido', 'text', 'Paulo Borncheuer')}
+      ${fund ? campo('fundacion', 'Nombre de fundación', 'text', 'AmorGatuno', '<span class="info" title="Así va a aparecer en la página de Fundaciones">i</span>') : campo('correo', 'Correo', 'email', 'nombre@ejemplo.com')}
+      ${fund ? `<div class="campo"><span>Tipo de perfil</span><div class="tipo-perfil">
+          <button type="button" data-t="Rescatista">Rescatista</button><button type="button" data-t="Fundación">Fundación</button></div></div>
+        <label class="campo" data-id="region"><span>Región / Comuna</span><select id="region"><option value="">Elige tu región</option>${REGIONES.map(r => `<option>${r}</option>`).join('')}</select></label>
+        ${campo('correo', 'Correo', 'email', 'nombre@ejemplo.com')}
+        ${campo('numero', 'Número', 'tel', '+56 9 1111 1111')}
+        <label class="campo" data-id="red"><span>Red social</span><span class="con-icono"><input id="red" placeholder="@AmorGatuno">${ICONO_INSTA}</span></label><span></span>` : ''}
+      ${campo('clave', 'Contraseña', 'password', 'Mínimo 6 caracteres')}
+      ${campo('clave2', 'Confirmar contraseña', 'password', 'Repite la contraseña')}
+    </div>
+    <label class="acepto"><input type="checkbox" id="acepto"> Acepto los términos y condiciones.</label>
+    <div class="acciones">
+      <p class="aviso-auth" id="aviso"></p>
+      <button class="boton-verde" id="registrar" disabled>Registrarte ${DER}</button>
+      ${fund ? `<p class="chico">${ya}</p>` : googleYa(ya)}
+      <a class="chico" href="#" id="volverPaso">← Volver al paso 1</a>
+    </div>`;
+  const tipos = caja.querySelectorAll('[data-t]');
+  const marcarTipo = () => tipos.forEach(b => b.classList.toggle('sel', b.dataset.t === tipoPerfil));
+  tipos.forEach(b => b.onclick = () => { tipoPerfil = b.dataset.t; marcarTipo(); }); marcarTipo();
+  const reg = document.getElementById('registrar');
+  document.getElementById('acepto').onchange = e => { reg.disabled = !e.target.checked; };
+  document.getElementById('volverPaso').onclick = e => { e.preventDefault(); pintarRegistro('elegir'); };
+  reg.onclick = async () => {
+    const malos = [];
+    if(!val('nombre')) malos.push('nombre');
+    if(fund && !val('fundacion')) malos.push('fundacion');
+    if(fund && !val('region')) malos.push('region');
+    if(!correoOk(val('correo'))) malos.push('correo');
+    if(fund && val('numero').replace(/\D/g, '').length < 8) malos.push('numero');
+    if(val('clave').length < 6) malos.push('clave');
+    if(val('clave2') !== val('clave') || !val('clave2')) malos.push('clave2');
+    const msg = malos.includes('clave') ? 'La contraseña debe tener al menos 6 caracteres.' :
+      malos.includes('clave2') && malos.length === 1 ? 'Las contraseñas no coinciden.' :
+      malos.length ? 'Completa los campos marcados en rojo.' : '';
+    if(!marcar(malos, msg)) return;
+    const datos = { tipo: fund ? 'fundacion' : 'adoptante', nombre:val('nombre'), correo:val('correo') };
+    if(fund) Object.assign(datos, { fundacion:val('fundacion'), tipoPerfil, region:val('region').replace('Región Metropolitana', 'Santiago'), numero:val('numero'), red:val('red') });
+    if(!(await Cuentas.crear(datos, val('clave')))) return marcar(['correo'], 'Ya hay una cuenta con ese correo. Inicia sesión.');
+    Cuentas.entrar(datos.correo); ponerSesion();
+    pintarRegistro(fund ? 'gracias-fundacion' : 'gracias-adoptar');
+    scrollTo({ top:0, behavior:'smooth' });
+  };
+  caja.querySelectorAll('input, select').forEach(el => el.addEventListener('input', () => el.closest('.campo')?.classList.remove('malo')));
+}
+
+if(PAGINA === 'login') pintarLogin(); else pintarRegistro('elegir');
+
+// el alto de la página sigue al alto del recuadro blanco (hay pasos más largos que otros)
+const lienzo = document.getElementById('lienzo');
+new ResizeObserver(() => { lienzo.style.height = (117 + caja.offsetHeight + 80) + 'px'; }).observe(caja);
+enlacesMuertos();
+achicarLienzo();

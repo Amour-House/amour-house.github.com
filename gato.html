@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Información del gato · Amour</title>
+<link rel="icon" href="Imagenes/AmourIcono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portada.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<!-- FICHA DEL GATO: gato.html?gato=Nombre. Los datos salen de js/CATS (los mismos del catio). -->
+<div class="lienzo" id="lienzo" style="height:1399px">
+  <div id="cabeza"></div>
+  <section class="blanco" id="ficha"></section>
+  <section class="blanco" id="rescate"></section>
+  <div id="piePagina"></div>
+</div>
+
+<a class="ir-catio" href="catio.html"><img src="Imagenes/Portada/logo-icono.png" alt="" style="filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(3000%) hue-rotate(10deg) brightness(70%)">Ir al catio</a>
+
+<script src="js/web-comun.js"></script>
+<!-- los datos de cada gato: los mismos archivos que usa el catio -->
+<script src="js/CATS/lista-gatos.js"></script>
+<script src="js/cargar-gatos.js"></script>
+<script src="js/gato.js"></script>
+</body>
+</html>

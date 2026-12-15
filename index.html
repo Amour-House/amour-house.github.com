@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/portada.css">
+<link rel="stylesheet" href="css/paginas.css">
 </head>
 <body>
 <!-- PORTADA: la primera página. El catio está en catio.html (botón verde de abajo a la derecha). -->
@@ -18,11 +19,11 @@
   <header class="encabezado">
     <a href="#inicio" aria-label="Inicio"><img class="logo" src="Imagenes/Portada/logo-icono.png" alt="Amour"></a>
     <nav>
-      <a href="#adopciones" style="left:799px">Adopciones</a>
-      <a href="#" data-nada style="left:917px">Fundaciones</a>
-      <a href="#mitos" style="left:1040px">Mitos</a>
+      <a href="adopciones.html" style="left:799px">Adopciones</a>
+      <a href="fundaciones.html" style="left:917px">Fundaciones</a>
+      <a href="mitos.html" style="left:1040px">Mitos</a>
     </nav>
-    <span class="perfil">Paulo <img src="Imagenes/Portada/usuario.png" alt=""></span>
+    <span class="perfil"></span>
   </header>
 
   <!-- Hero -->
@@ -45,7 +46,7 @@
   <section class="panel" id="adopciones">
     <h2 class="titulo">Adopciones</h2>
     <div class="grilla" id="grilla"></div>
-    <a class="boton-verde ver-mas" href="#" data-nada>Ver más <svg width="14" height="14" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="boton-verde ver-mas" href="adopciones.html">Ver más <svg width="14" height="14" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
   <!-- Mitos -->
@@ -54,20 +55,20 @@
     <p class="bajada">Existen muchas creencias sobre los gatos adultos y senior. Descubre qué hay de cierto detrás de ellas.</p>
     <button class="flecha-carrusel" style="left:16px;top:203px" aria-label="Anterior" data-nada><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="flecha-carrusel" style="left:1141px;top:203px" aria-label="Siguiente" data-nada><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="mito" style="left:60px"><p>“Los gatos adultos son menos cariñosos”</p><a class="boton-verde leer" href="#" data-nada>Leer más <svg width="11" height="11" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <img class="foto-mito" onerror="this.style.display='none'" src="Imagenes/Portada/mito1.png" alt="" style="right:-6px;bottom:0;height:165px"></div>
-    <div class="mito" style="left:434px"><p>“Los gatos mayores no son juguetones”</p><a class="boton-verde leer" href="#" data-nada>Leer más <svg width="11" height="11" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <img class="foto-mito" onerror="this.style.display='none'" src="Imagenes/Portada/mito2.png" alt="" style="right:-6px;bottom:0;height:165px"></div>
-    <div class="mito" style="left:808px"><p>“Los gatos adultos no se acostumbran a un nuevo hogar”</p><a class="boton-verde leer" href="#" data-nada>Leer más <svg width="11" height="11" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <img class="foto-mito" onerror="this.style.display='none'" src="Imagenes/Portada/mito3.png" alt="" style="right:-6px;bottom:0;height:165px"></div>
+    <div class="mito" style="left:60px"><p>“Los gatos adultos son menos cariñosos”</p><a class="boton-verde leer" href="mitos.html">Leer más <svg width="11" height="11" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <img class="foto-mito" onerror="this.style.display='none'" src="Imagenes/PAGINA/Portada/mito1.png" alt="" style="right:-6px;bottom:0;height:165px"></div>
+    <div class="mito" style="left:434px"><p>“Los gatos mayores no son juguetones”</p><a class="boton-verde leer" href="mitos.html?m=0">Leer más <svg width="11" height="11" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <img class="foto-mito" onerror="this.style.display='none'" src="Imagenes/PAGINA/Portada/mito2.png" alt="" style="right:-6px;bottom:0;height:165px"></div>
+    <div class="mito" style="left:808px"><p>“Los gatos adultos no se acostumbran a un nuevo hogar”</p><a class="boton-verde leer" href="mitos.html?m=2">Leer más <svg width="11" height="11" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <img class="foto-mito" onerror="this.style.display='none'" src="Imagenes/PAGINA/Portada/mito3.png" alt="" style="right:-14px;bottom:8px;width:170px"></div>
     <div class="puntos" style="top:310px"><i></i><i></i><i></i></div>
-    <a class="boton-verde ver-mas" href="#" data-nada>Ver más</a>
+    <a class="boton-verde ver-mas" href="mitos.html">Ver más</a>
   </section>
 
   <!-- Nosotros -->
   <section class="capa" id="nosotros">
-    <img class="mancha" src="Imagenes/Portada/mancha-verde.png" alt="">
-    <img class="felicia" onerror="this.style.display='none'" src="Imagenes/Portada/felicia.png" alt="">
+    <img class="mancha" src="Imagenes/Portada/mancha-durazno.png" alt="">
+    <img class="felicia" onerror="this.style.display='none'" src="Imagenes/PAGINA/Portada/felicia.png" alt="">
     <h2 class="titulo">Nosotros</h2>
     <div class="texto">
       <p>Amour nace para dar visibilidad a los gatos adultos y senior, quienes suelen enfrentar mayores dificultades para encontrar un hogar debido a los prejuicios asociados a su edad.</p>
@@ -89,19 +90,20 @@
   <!-- Pie -->
   <footer class="pie">
     <img class="logo-amour" src="Imagenes/Portada/logo-amour.png" alt="Amour">
-    <h4 style="left:539px">Explora</h4>
-    <div class="enlaces" style="left:539px"><a href="#adopciones">Adopciones</a><a href="#nosotros">Nosotros</a><a href="#mitos">Mitos</a></div>
-    <h4 style="left:740px">Contacto</h4>
-    <div class="enlaces" style="left:740px"><a href="#" data-nada>Refugios y rescatistas</a><a href="#" data-nada>Contáctanos</a></div>
+    <h4 style="left:265px">Explora</h4>
+    <div class="enlaces" style="left:265px"><a href="adopciones.html">Adopciones</a><a href="#nosotros">Nosotros</a><a href="mitos.html">Mitos</a></div>
+    <h4 style="left:860px">Contacto</h4>
+    <div class="enlaces" style="left:860px"><a href="fundaciones.html">Refugios y rescatistas</a><a href="#" data-nada>Contáctanos</a></div>
     <hr>
-    <p class="legal" style="left:400px">©2026 Amour. Todos los derechos reservados.</p>
-    <p class="legal" style="left:880px">Política de privacidad • Términos y condiciones</p>
+    <p class="legal" style="left:120px">©2026 Amour. Todos los derechos reservados.</p>
+    <p class="legal" style="left:930px">Política de privacidad • Términos y condiciones</p>
   </footer>
 </div>
 
 <!-- Botón verde fijo: entra al catio -->
 <a class="ir-catio" href="catio.html"><img src="Imagenes/Portada/logo-icono.png" alt="" style="filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(3000%) hue-rotate(10deg) brightness(70%)">Ir al catio</a>
 
+<script src="js/web-comun.js"></script>
 <script src="js/portada.js"></script>
 </body>
 </html>

@@ -1,0 +1,328 @@
+/* ---------- PÁGINAS INTERIORES: Adopciones (adopciones.html) y ficha del gato (gato.html) ----------
+   Se suman a css/portada.css (colores, encabezado, pie, tarjetas de gato y botones verdes).
+   Medidas sacadas del diseño de Figma (1279 px de ancho). */
+
+/* sección activa en el menú de arriba */
+.encabezado nav a.activo{background:var(--verde);color:var(--cafe);font-weight:700;padding:8px 10px;margin:-8px -10px;border-radius:12px}
+.encabezado nav a.activo:hover{text-decoration:none}
+
+.blanco{position:absolute;background:#fff;border-radius:20px}
+
+/* ══ ADOPCIONES ══ */
+#listado{left:43px;top:133px;width:1194px;height:1771px}
+
+/* filtro */
+.filtro{position:absolute;left:78px;top:56px;width:1045px;height:119px;background:var(--cafe-claro);border-radius:20px;padding:16px 26px;color:var(--cafe)}
+.filtro h1{font-weight:800;font-size:24px;line-height:1}
+.filtro .controles{display:flex;align-items:flex-end;gap:18px;margin-top:14px}
+.filtro label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13px}
+.filtro select{width:200px;height:38px;border:0;border-radius:12px;padding:0 12px;font:500 15px 'Host Grotesk',sans-serif;color:var(--cafe);background:#fff;cursor:pointer}
+.filtro .limpiar{height:38px;padding:0 18px;border-radius:12px;background:var(--cafe);color:var(--cafe-claro);font-weight:700;font-size:15px}
+.filtro .cuantos{margin-left:auto;font-weight:700;font-size:15px;align-self:center;padding-top:20px}
+
+/* grilla de 4 × 4 tarjetas */
+#listado .grilla{position:absolute;left:78px;top:215px;display:grid;grid-template-columns:repeat(4, 227px);column-gap:43px;row-gap:75px}
+#listado .vacio{position:absolute;left:78px;top:240px;width:1045px;text-align:center;font-weight:700;font-size:20px;color:var(--cafe)}
+.gato:hover .foto img{transform:scale(1.04)}
+.gato .foto img{transition:transform .2s}
+
+/* páginas: Anterior 1 2 3 Siguiente */
+.paginas{position:absolute;right:57px;top:1674px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;color:var(--cafe)}
+.paginas button{font-weight:700;font-size:16px;color:var(--cafe);display:flex;align-items:center;gap:4px;padding:2px 4px;border-radius:8px}
+.paginas button:disabled{opacity:.35;cursor:default}
+.paginas button.actual{background:var(--verde)}
+.paginas svg{width:19px;height:19px}
+
+/* ══ FICHA DEL GATO ══ */
+#ficha{left:36px;top:128px;width:1202px;height:527px}
+#ficha .foto-grande{position:absolute;left:23px;top:30px;width:471px;height:455px;border-radius:20px;overflow:hidden;background:var(--cafe-claro)}
+#ficha .foto-grande img{width:100%;height:100%;object-fit:cover}
+#ficha .foto-grande.falta{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:var(--cafe);padding:40px;text-align:center}
+#ficha h1{position:absolute;left:521px;top:24px;font-weight:800;font-size:56px;line-height:1.1;color:var(--cafe)}
+#ficha .edad-grande{position:absolute;left:521px;top:95px;font-weight:700;font-size:28px;color:var(--verde)}
+#ficha .genero-grande{position:absolute;left:1085px;top:30px;width:73px;height:78px;color:var(--verde)}
+#ficha .genero-grande svg{width:100%;height:100%}
+#ficha .texto{position:absolute;top:145px;font-weight:500;font-size:16px;line-height:1.3;color:var(--cafe)}
+#ficha .texto b{font-weight:800;color:var(--verde)}
+#ficha .raya{position:absolute;left:846px;top:133px;width:2px;height:98px;background:var(--cafe-claro)}
+.dato{position:absolute;display:flex;gap:11px;color:var(--cafe)}
+.dato .ico{flex:none;width:53px;height:53px;border-radius:50%;background:var(--verde);color:var(--cafe);display:flex;align-items:center;justify-content:center}
+.dato .ico svg{width:30px;height:30px}
+.dato .ico.no{background:#f6c1bd}
+.dato b{display:block;font-weight:800;font-size:16px;color:var(--verde);margin-bottom:3px}
+.dato span{display:block;font-weight:500;font-size:13px;line-height:1.25}
+#ficha .adoptar{left:521px;top:439px;width:123px;height:45px;font-size:16px}
+#ficha .adoptar svg{width:16px;height:16px}
+
+/* franja de abajo: quién lo rescató y dónde está */
+#rescate{left:36px;top:713px;width:1202px;height:164px;background:var(--cafe-claro)}
+#rescate .etq{position:absolute;font-weight:800;font-size:16px;color:var(--cafe)}
+#rescate .avatar{position:absolute;left:42px;top:52px;width:71px;height:71px;border-radius:50%;background:var(--verde);color:var(--cafe);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px}
+#rescate .quien{position:absolute;left:126px;top:52px;font-weight:700;font-size:15px;color:var(--cafe)}
+#rescate .insta{position:absolute;left:126px;top:83px;height:32px;border-radius:13px;background:var(--verde);display:flex;align-items:center;gap:6px;padding:0 10px;font-weight:700;font-size:12px;color:var(--cafe)}
+#rescate .insta svg{width:21px;height:21px;flex:none}
+#rescate .insta .flechita{width:14px;height:14px}
+#rescate .subido{position:absolute;left:0;right:0;top:129px;text-align:center;font-weight:500;font-size:14px;color:var(--cafe)}
+#rescate .ubicacion{position:absolute;left:955px;top:60px;display:flex;gap:8px;font-weight:500;font-size:16px;line-height:1.3;color:var(--cafe);max-width:200px}
+#rescate .ubicacion svg{flex:none;width:26px;height:26px;color:var(--verde)}
+.dato > div{max-width:250px}
+
+/* ══ MITOS (mitos.html) ══ */
+.mitos-titulo{position:absolute;left:44px;top:97px;font-weight:800;font-size:48px;line-height:1.3;color:var(--verde)}
+.mitos-bajada{position:absolute;left:41px;top:168px;width:560px;font-weight:500;font-size:16px;line-height:1.35;color:var(--cafe-claro)}
+.mitos-linea{position:absolute;left:889px;top:176px;width:452px;height:175px;pointer-events:none}
+/* tarjetas de los lados (asoman detrás, oscurecidas) */
+.mito-lado{position:absolute;top:535px;width:719px;height:393px;border-radius:20px;background:#fff;overflow:hidden;cursor:pointer}
+.mito-lado::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.mito-lado h3{position:absolute;top:24px;font-weight:800;font-size:22px;color:var(--cafe);width:376px}
+.mito-lado p{position:absolute;top:100px;font-weight:500;font-size:14px;line-height:1.35;color:var(--cafe);width:376px}
+.mito-lado .mancha{position:absolute;width:520px;height:520px;border-radius:48% 52% 45% 55%/55% 45% 55% 45%;background:var(--cafe-claro)}
+/* tarjeta del medio */
+.mito-grande{position:absolute;left:173px;top:370px;width:932px;height:509px;border-radius:20px;background:#fff;overflow:hidden;transition:height .35s}
+.mito-grande .mancha{position:absolute;left:520px;top:110px;width:620px;height:700px;border-radius:58% 42% 40% 60%/50% 45% 55% 50%;background:var(--cafe-claro);transform:rotate(-14deg)}
+.mito-grande .foto-gato{position:absolute;left:325px;top:-194px;width:718px;height:793px;object-fit:contain;pointer-events:none}
+.mito-grande h2{position:absolute;left:32px;top:25px;width:360px;font-weight:800;font-size:34px;line-height:1.2;color:var(--cafe)}
+.mito-grande .verdad{position:absolute;left:32px;top:131px;width:123px;height:45px;border-radius:15px;background:var(--cafe);color:var(--cafe-claro);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.mito-grande .cuerpo{position:absolute;left:32px;top:196px;width:440px;font-weight:500;font-size:16px;line-height:1.4;color:var(--cafe)}
+.mito-grande.abierto .cuerpo{width:860px}
+.mito-grande .cuerpo p + p{margin-top:10px}
+.mito-grande .fuentes{margin-top:22px}
+.mito-grande .fuentes b{display:block;font-weight:800;font-size:22px;margin-bottom:6px}
+.mito-grande .fuentes a{display:block;color:var(--cafe);text-decoration:underline;word-break:break-all;font-size:14px;margin-top:4px}
+.mito-grande .ver{position:absolute;left:417px;width:123px;height:45px;border-radius:15px;background:var(--cafe);color:var(--cafe-claro);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px}
+.mito-grande .ver svg{width:18px;height:18px;transition:transform .2s}
+.mito-grande.abierto .ver svg{transform:rotate(180deg)}
+.flecha-mito{position:absolute;top:669px;width:80px;height:80px;color:var(--cafe-claro);display:flex;align-items:center;justify-content:center;z-index:2}
+.flecha-mito svg{width:64px;height:64px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.flecha-mito:hover{transform:scale(1.08)}
+.puntos-mito{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:9px}
+.puntos-mito button{width:10px;height:10px;border-radius:50%;background:var(--cafe-claro);opacity:.4}
+.puntos-mito button.actual{opacity:1;background:var(--verde)}
+
+/* ══ FUNDACIONES (fundaciones.html) ══ */
+.fund-titulo{position:absolute;left:0;right:0;top:207px;text-align:center;font-weight:800;font-size:48px;line-height:1.3;color:var(--verde)}
+.fund-bajada{position:absolute;left:413px;top:308px;width:518px;text-align:center;font-weight:500;font-size:18px;line-height:1.4;color:var(--cafe-claro)}
+.fund-foto{position:absolute;left:364px;top:113px;width:485px;height:536px;object-fit:contain;pointer-events:none}
+.fund-deco{position:absolute;pointer-events:none}
+#aliadas{left:43px;top:710px;width:1194px}
+#aliadas h2{position:absolute;left:55px;top:27px;font-weight:800;font-size:40px;line-height:1.3;color:var(--cafe)}
+.fundacion{position:absolute;width:481px;height:258px;border-radius:20px;background:var(--cafe-claro);color:var(--cafe)}
+.fundacion .avatar{position:absolute;left:25px;top:32px;width:97px;height:97px;border-radius:50%;background:var(--verde);overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:40px;color:var(--cafe)}
+.fundacion .avatar img{width:100%;height:100%;object-fit:cover}
+.fundacion h3{position:absolute;left:148px;top:30px;max-width:310px;font-weight:800;font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+.fundacion .tipo{position:absolute;left:148px;top:59px;font-weight:500;font-size:14px}
+.fundacion .num{position:absolute;top:88px;font-weight:800;font-size:26px;color:var(--verde);line-height:1.2}
+.fundacion .etq{position:absolute;top:121px;font-weight:500;font-size:16px}
+.fundacion .raya{position:absolute;left:154px;top:167px;width:296px;height:2px;background:var(--cafe);opacity:.25}
+.fundacion p{position:absolute;left:25px;top:181px;width:430px;font-weight:500;font-size:16px;line-height:1.3}
+.fundacion .insta{position:absolute;right:20px;top:24px;height:30px;border-radius:13px;background:var(--verde);display:flex;align-items:center;gap:5px;padding:0 10px;font-weight:700;font-size:12px;color:var(--cafe)}
+.fundacion .insta svg{width:18px;height:18px}
+/* las tarjetas de fundación son botones que llevan a su perfil */
+a.fundacion{display:block;text-decoration:none;transition:transform .15s, box-shadow .15s}
+a.fundacion:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(23,0,0,.25)}
+.fundacion p{width:300px}
+.fundacion .ver-perfil{position:absolute;right:20px;bottom:20px;height:34px;border-radius:15px;background:var(--verde);color:var(--cafe);display:flex;align-items:center;gap:6px;padding:0 14px;font-weight:800;font-size:14px}
+.fundacion .ver-perfil .flechita{width:12px;height:12px}
+
+/* ══ PERFIL PÚBLICO (perfil.html?f=Nombre) ══ */
+.perfil-avatar{position:absolute;left:74px;top:127px;width:246px;height:246px;border-radius:50%;background:var(--verde);overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:110px;color:var(--cafe)}
+.perfil-avatar img{width:100%;height:100%;object-fit:cover}
+.perfil-nombre{position:absolute;left:359px;top:133px;font-weight:800;font-size:48px;line-height:1.3;color:var(--verde);max-width:880px;overflow-wrap:anywhere}
+.perfil-tipo{position:absolute;left:359px;top:199px;font-weight:500;font-size:30px;color:var(--cafe-claro)}
+.perfil-num{position:absolute;top:250px;font-weight:800;font-size:64px;line-height:1.3;color:var(--verde)}
+.perfil-etq{position:absolute;top:335px;font-weight:500;font-size:32px;color:var(--cafe-claro)}
+.perfil-desc{position:absolute;left:66px;top:439px;width:1120px;font-weight:500;font-size:20px;line-height:1.3;color:var(--cafe-claro)}
+.perfil-raya{position:absolute;left:98px;top:646px;width:1088px;height:2px;background:var(--cafe-claro);opacity:.5}
+.perfil-boton{position:absolute;top:704px;height:71px;border-radius:20px;background:var(--verde);color:var(--cafe);display:flex;align-items:center;gap:12px;padding:0 18px;font-weight:800;font-size:28px;transition:transform .15s}
+.perfil-boton:hover{transform:translateY(-2px)}
+.perfil-boton > svg:first-child{width:46px;height:46px;flex:none}
+.perfil-boton .flechita{width:26px;height:26px;margin-left:auto}
+.perfil-panel{left:43px;width:1194px;height:507px}
+.perfil-panel h2{position:absolute;left:49px;top:36px;font-weight:800;font-size:40px;line-height:1.3;color:var(--cafe)}
+.perfil-panel .fila-gatos{position:absolute;left:62px;top:144px;display:flex;gap:43px}
+.perfil-panel .vacio{position:absolute;left:62px;top:160px;font-weight:600;font-size:20px;color:var(--cafe)}
+.perfil-panel .ver-todos{position:absolute;right:50px;top:46px;height:40px;padding:0 16px;font-size:15px;gap:6px}
+.perfil-panel .ver-todos .flechita{width:12px;height:12px}
+
+/* ══ FORMULARIO DE ADOPCIÓN (formulario.html?gato=Nombre) ══ */
+.form-titulo{position:absolute;left:41px;top:98px;font-weight:800;font-size:48px;line-height:1.3;color:var(--verde)}
+.form-bajada{position:absolute;left:41px;top:162px;width:1150px;font-weight:500;font-size:16px;color:var(--cafe-claro)}
+#formPanel{left:41px;top:203px;width:1198px;height:526px}
+.form-atras{position:absolute;left:23px;top:33px;width:36px;height:34px;border-radius:10px;background:var(--verde);color:var(--cafe);display:flex;align-items:center;justify-content:center}
+.form-atras svg{width:19px;height:19px}
+.form-atras:disabled{opacity:.3;cursor:default}
+.form-seccion{position:absolute;left:72px;top:35px;width:230px;font-weight:800;font-size:24px;line-height:1.3;color:var(--cafe)}
+.pasos{position:absolute;left:364px;top:35px;display:flex;align-items:center}
+.pasos i{width:39px;height:39px;border-radius:50%;border:2.5px solid var(--verde);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:20px;color:var(--verde);background:#fff}
+.pasos i.hecho, .pasos i.actual{background:var(--verde);color:var(--cafe)}
+.pasos b{width:40px;height:2.5px;background:var(--verde);opacity:.4}
+.pasos b.hecho{opacity:1}
+.campos{position:absolute;left:30px;top:98px;display:grid;grid-template-columns:271px 271px;column-gap:65px;row-gap:16px}
+.campo{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-weight:700;font-size:15px;line-height:1.2;color:var(--cafe);min-height:86px}
+.campo .ayuda{font-weight:500;font-size:12px;opacity:.75}
+.campo input, .campo select{width:100%;height:47px;border:0;border-radius:15px;background:var(--cafe-claro);padding:0 18px;font:500 16px 'Host Grotesk',sans-serif;color:var(--cafe);outline:none}
+.campo input::placeholder{color:var(--cafe);opacity:.45}
+.campo input:focus, .campo select:focus{box-shadow:0 0 0 3px var(--verde)}
+.campo.malo input, .campo.malo select{box-shadow:0 0 0 3px #e8616b}
+.campo .con-icono{position:relative}
+.campo .con-icono input{padding-right:46px}
+.campo .con-icono svg{position:absolute;right:14px;top:12px;width:24px;height:24px;color:var(--cafe);pointer-events:none}
+.campo.corto input{width:110px}
+.form-aviso{position:absolute;left:250px;top:458px;font-weight:700;font-size:14px;color:#c9434d}
+.form-seguir{position:absolute;left:31px;top:449px;height:45px;padding:0 20px;font-size:16px;gap:8px}
+.form-seguir svg{width:18px;height:18px}
+.form-seguir:disabled{opacity:.45;cursor:default;transform:none}
+.form-foto{position:absolute;left:694px;top:32px;width:471px;height:463px;border-radius:20px;overflow:hidden;background:var(--cafe-claro)}
+.form-foto img{width:100%;height:100%;object-fit:cover}
+.form-foto.falta{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:var(--cafe);text-align:center;padding:40px}
+.form-info{position:absolute;left:31px;top:109px;width:607px;height:313px;border-radius:20px;background:var(--cafe-claro);color:var(--cafe);padding:30px 46px}
+.form-info h3{font-weight:800;font-size:20px;text-align:center;margin-bottom:18px}
+.form-info p{font-weight:500;font-size:15px;line-height:1.4}
+.form-info label{display:flex;align-items:center;gap:9px;margin-top:20px;font-weight:700;font-size:14px;cursor:pointer}
+.form-info input{width:18px;height:18px;accent-color:var(--verde);cursor:pointer}
+.form-listo{position:absolute;left:0;right:0;top:110px;text-align:center;color:var(--cafe)}
+.form-listo h2{font-weight:800;font-size:48px;color:var(--verde)}
+.form-listo p{width:914px;margin:30px auto 0;font-weight:500;font-size:20px;line-height:1.35}
+.form-listo .boton-verde{position:static;display:inline-flex;margin-top:40px;height:45px;padding:0 22px;font-size:16px}
+.form-listo .boton-verde svg{width:18px;height:18px}
+
+/* ══ SESIÓN EN EL ENCABEZADO ══ */
+.encabezado .perfil{left:auto;right:41px;top:27px}
+.perfil-btn{display:flex;align-items:center;gap:13px;font:500 16px 'Host Grotesk',sans-serif;color:var(--cafe-claro)}
+.perfil-btn img{width:39px;height:39px}
+.menu-sesion{position:absolute;right:0;top:50px;min-width:210px;background:var(--cafe-claro);color:var(--cafe);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(23,0,0,.35);z-index:20}
+.menu-sesion[hidden]{display:none}
+.menu-sesion span{font-weight:500;font-size:13px;opacity:.8;overflow-wrap:anywhere}
+.menu-sesion button{align-self:flex-start;background:var(--cafe);color:var(--cafe-claro);border-radius:10px;padding:7px 12px;font-weight:700;font-size:14px}
+.botones-sesion{position:absolute;left:994px;top:30px;display:flex;gap:14px}
+.botones-sesion a{height:42px;display:flex;align-items:center;padding:0 15px;border-radius:14px;font-weight:700;font-size:16px;white-space:nowrap;transition:transform .15s}
+.botones-sesion a:hover{transform:translateY(-2px)}
+.botones-sesion .b-registro{background:var(--cafe-claro);color:var(--cafe)}
+.botones-sesion .b-entrar{background:var(--verde);color:var(--cafe)}
+.encabezado.sin-sesion nav{transform:translateX(-122px)}
+
+/* ══ INICIO DE SESIÓN Y REGISTRO (login.html, registro.html) ══ */
+.auth{position:absolute;left:267px;top:117px;width:745px;background:#fff;border-radius:20px;padding:34px 65px 36px;color:var(--cafe)}
+.auth .cabeza-auth{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.auth h1{font-weight:800;font-size:40px;line-height:1.3}
+.auth .cabeza-auth img{height:53px}
+.auth .paso{margin-top:14px;font-weight:800;font-size:24px}
+.auth .sub{font-weight:500;font-size:16px}
+.auth .campos-auth{display:grid;grid-template-columns:270px 270px;column-gap:66px;row-gap:18px;margin-top:26px}
+.auth .campos-auth.uno{grid-template-columns:270px;justify-content:center}
+.auth .campo{min-height:0}
+.auth .campo .info{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--verde);color:var(--cafe);font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-left:6px;cursor:help;vertical-align:middle}
+.auth .tipo-perfil{display:flex;gap:16px}
+.auth .tipo-perfil button{height:45px;padding:0 18px;border-radius:15px;background:var(--cafe-claro);color:var(--cafe);font-weight:700;font-size:16px}
+.auth .tipo-perfil button.sel{background:var(--verde)}
+.auth .acepto{display:flex;align-items:center;gap:9px;margin-top:20px;font-weight:700;font-size:14px;cursor:pointer}
+.auth .acepto input{width:17px;height:17px;accent-color:var(--verde)}
+.auth .acciones{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:26px}
+.auth .acciones .boton-verde{position:static;height:45px;padding:0 20px;font-size:16px}
+.auth .acciones .boton-verde svg{width:18px;height:18px}
+.auth .o{display:flex;align-items:center;gap:12px;width:347px;font-size:14px}
+.auth .o::before, .auth .o::after{content:'';flex:1;height:1.5px;background:var(--cafe);opacity:.35}
+.auth .google{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--cafe);opacity:.55;cursor:not-allowed}
+.auth .google svg{width:22px;height:22px}
+.auth .chico{font-weight:500;font-size:14px}
+.auth .chico a{font-weight:800;text-decoration:underline}
+.auth .aviso-auth{min-height:18px;font-weight:700;font-size:14px;color:#c9434d;text-align:center}
+.auth .elegir{display:flex;justify-content:center;gap:156px;margin-top:70px}
+.auth .elegir button{width:180px;height:73px;border-radius:20px;background:var(--cafe-claro);color:var(--cafe);font-weight:800;font-size:17px;transition:transform .15s, background .15s}
+.auth .elegir button:hover{background:var(--verde);transform:translateY(-3px)}
+.auth .gracias{text-align:center;padding:90px 0 40px}
+.auth .gracias h2{font-weight:800;font-size:48px;color:var(--verde)}
+.auth .gracias p{margin-top:14px;font-weight:500;font-size:18px}
+.auth-deco{position:absolute;pointer-events:none}
+
+/* aviso del formulario: tus datos ya estaban registrados */
+.form-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:60}
+.form-modal[hidden]{display:none}
+.form-modal div{width:min(787px,92vw);background:#fff;border-radius:20px;padding:50px 60px 34px;text-align:center;color:var(--cafe)}
+.form-modal p{font-weight:600;font-size:22px;line-height:1.35}
+.form-modal .boton-verde{position:static;display:inline-flex;margin-top:26px;height:45px;padding:0 20px;font-size:16px}
+.form-modal .boton-verde svg{width:18px;height:18px}
+
+/* ═════════ COLORES SEGÚN EL FIGMA (repaso completo) ═════════ */
+/* encabezado: la sección activa va en durazno; los botones de sesión, los dos verdes */
+.encabezado nav a.activo{background:var(--cafe-claro);color:var(--cafe);font-weight:500}
+.botones-sesion .b-registro{background:var(--verde);color:var(--cafe)}
+
+/* pie de página: columnas alineadas a la izquierda (Explora / Contacto), línea verde */
+.pie h4, .pie .enlaces{transform:none;text-align:left;align-items:flex-start}
+.pie .legal{transform:none}
+.pie hr{left:191px;border-top-color:var(--verde);opacity:.8}
+
+/* Adopciones: barra de filtros café, con etiquetas y selectores durazno */
+.filtro{background:var(--cafe);color:var(--cafe-claro);padding:20px 60px;display:flex;align-items:center}
+.filtro .controles{margin-top:0;width:100%;justify-content:space-between;align-items:center}
+.filtro label{align-items:center;font-weight:700;font-size:14px;color:var(--cafe-claro)}
+.filtro select{width:auto;min-width:120px;height:32px;border-radius:9px;background:var(--cafe-claro);color:var(--cafe);font-weight:700;font-size:14px;padding:0 10px}
+.filtro .limpiar{background:var(--cafe-claro);color:var(--cafe);height:32px;font-size:14px;border-radius:9px}
+.filtro .cuantos{margin-left:0;padding-top:0;color:var(--cafe-claro)}
+
+/* ficha del gato */
+#ficha .edad-grande{color:var(--cafe)}
+#ficha .genero-grande{color:var(--cafe)}
+#ficha .texto b{color:var(--cafe)}
+#ficha .raya{background:var(--verde)}
+.dato b{color:var(--cafe)}
+.dato .ico{color:#fff}
+#ficha .adoptar{background:var(--cafe);color:var(--cafe-claro)}
+#rescate{background:transparent;border:1px solid var(--verde)}
+#rescate .etq, #rescate .quien, #rescate .subido{color:var(--cafe-claro)}
+#rescate .ubicacion{color:var(--verde);font-weight:700}
+#rescate .avatar{color:var(--cafe)}
+
+/* mitos */
+.mito-grande .verdad{color:var(--verde)}
+.mito-grande .fuentes b, .mito-grande .fuentes a{color:var(--verde)}
+.mito-grande .fuentes a{font-style:italic}
+
+/* fundaciones: tarjetas café con nombre verde y textos durazno */
+.fundacion{background:var(--cafe);color:var(--cafe-claro)}
+.fundacion h3{color:var(--verde)}
+.fundacion .raya{background:var(--verde);opacity:1}
+
+/* perfil público: panel de gatos en adopción durazno y de adoptados verde */
+.perfil-panel[style*="879px"]{background:var(--cafe-claro)}
+.perfil-panel[style*="1464px"]{background:var(--verde)}
+
+/* formulario de adopción: recuadro con borde verde sobre el café, textos durazno y campos blancos */
+.form-titulo{color:var(--cafe-claro)}
+#formPanel{background:transparent;border:1px solid var(--verde)}
+.form-atras{border-radius:50%;background:var(--verde)}
+.form-seccion{color:var(--verde)}
+.pasos i{background:transparent;border-color:var(--cafe-claro);color:var(--cafe-claro)}
+.pasos i.hecho{background:transparent;border-color:var(--cafe-claro);color:var(--cafe-claro)}
+.pasos i.actual{background:var(--verde);border-color:var(--verde);color:var(--cafe)}
+.pasos b, .pasos b.hecho{background:var(--cafe-claro);opacity:1;width:24px;margin:0 8px}
+.campo{color:var(--cafe-claro)}
+.campo input, .campo select{background:#fff}
+.form-info{background:#fff}
+.form-listo p{color:var(--cafe-claro)}
+.form-aviso{color:#ff9e9e}
+
+/* inicio de sesión y registro: recuadro con borde verde, títulos durazno, campos blancos, botones verdes */
+.auth{background:transparent;border:1px solid var(--verde);color:var(--cafe-claro)}
+.auth .cabeza-auth{justify-content:space-between}
+.auth h1{font-weight:600}
+.auth .elegir button{background:var(--verde);color:var(--cafe)}
+.auth .elegir button:hover{background:#9bd02e}
+.auth .tipo-perfil button{background:var(--verde);color:var(--cafe);opacity:.55}
+.auth .tipo-perfil button.sel{opacity:1}
+.auth .chico a{color:var(--verde);text-decoration:none}
+.auth .o::before, .auth .o::after{background:var(--cafe-claro)}
+.auth .google{color:var(--cafe-claro)}
+.auth .aviso-auth{color:#ff9e9e}
+.auth .acepto{color:var(--cafe-claro)}
+/* en "Bienvenid@ de vuelta a AMOUR" el título y el logo van en la misma línea */
+body[data-pagina="login"] .auth{padding-left:35px;padding-right:35px}
+body[data-pagina="login"] .auth .cabeza-auth{flex-wrap:nowrap;justify-content:flex-start}
+body[data-pagina="login"] .auth .cabeza-auth img{height:46px}
+/* íconos de la ficha del gato (imágenes del Figma) */
+.dato .ico-img{flex:none;width:53px;height:53px;object-fit:contain}
+.dato .ico-img.no{filter:hue-rotate(-90deg) saturate(.7)}
+#rescate .avatar{overflow:hidden;background:#fff}
+#rescate .avatar img{width:100%;height:100%;object-fit:cover}
+#rescate a.quien:hover{text-decoration:underline}
