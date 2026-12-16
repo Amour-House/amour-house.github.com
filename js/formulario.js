@@ -17,7 +17,7 @@ const PASOS = [
     { id:'numero',  label:'Número',            tipo:'telefono', ph:'+56 9 1111 1111' },
     { id:'correo',  label:'Correo',            tipo:'correo',   ph:'nombre@ejemplo.com' },
     { id:'region',  label:'Región / Comuna',   tipo:'opciones', opciones:REGIONES },
-    { id:'red',     label:'Red social',        tipo:'texto',    ph:'@AmorGatuno', icono:'insta', opcional:true, ayuda:'Opcional: así la fundación puede conocerte un poco.' },
+    { id:'red',     label:'Red social',        tipo:'texto',    ph:'@AmorGatuno', icono:'insta', opcional:true, ayuda:'Opcional: así la fundación puede conocerte un poco.', ayudaDer:true },
     { id:'edad',    label:'Edad',              tipo:'numero',   ph:'22', min:18, max:110, corto:true, ayuda:'Debes ser mayor de edad.' },
   ]},
   { titulo:'Sobre tu hogar', campos:[
@@ -62,10 +62,13 @@ function htmlCampo(c){
   } else {
     const tipo = { correo:'email', telefono:'tel', numero:'number' }[c.tipo] || 'text';
     control = `<input id="c_${c.id}" type="${tipo}" value="${esc(v)}" placeholder="${esc(c.ph || '')}"${c.min ? ` min="${c.min}"` : ''}${c.max ? ` max="${c.max}"` : ''}>`;
-    if(c.icono === 'insta') control = `<span class="con-icono">${control}${ICONO_INSTA}</span>`;
+    if(c.icono === 'insta') control = `<span class="con-icono">${control}<img class="ico-insta" src="Imagenes/PAGINA/Web/ico-insta.png" alt=""><img class="ico-abajo" src="Imagenes/PAGINA/Web/ico-flecha-abajo.png" alt=""></span>`;
   }
-  return `<label class="campo${c.corto ? ' corto' : ''}" data-id="${c.id}">
-    <span>${esc(c.label)}${c.ayuda ? `<br><span class="ayuda">${esc(c.ayuda)}</span>` : ''}</span>${control}</label>`;
+  if(c.tipo === 'opciones') control = `<span class="con-icono">${control}<img class="ico-abajo grande" src="Imagenes/PAGINA/Web/ico-flecha-abajo.png" alt=""></span>`;
+  // el "?" muestra la ayuda al pasar el mouse o al tocarlo (en celular)
+  const ayuda = c.ayuda ? `<span class="ayuda-btn${c.ayudaDer ? ' der' : ''}" tabindex="0" role="button" aria-label="${esc(c.ayuda)}"><img src="Imagenes/PAGINA/Web/ico-ayuda.png" alt=""><span class="ayuda-globo">${esc(c.ayuda)}</span></span>` : '';
+  return `<div class="campo${c.corto ? ' corto' : ''}" data-id="${c.id}">
+    <label class="etq-campo" for="c_${c.id}">${esc(c.label)}${ayuda}</label>${control}</div>`;
 }
 
 function pasosHtml(){
@@ -88,7 +91,7 @@ function pintar(){
   }
   const P = PASOS[paso], ultimo = paso === PASOS.length - 1;
   panel.innerHTML = `
-    <button class="form-atras" id="atras" aria-label="Volver" ${paso === 0 ? 'disabled' : ''}>${IZQ}</button>
+    <button class="form-atras" id="atras" aria-label="Volver">${IZQ}</button>
     <h2 class="form-seccion">${P.titulo}</h2>
     ${pasosHtml()}
     ${P.info ? `<div class="form-info">
@@ -97,11 +100,13 @@ function pintar(){
         <label><input type="checkbox" id="terminos"${aceptoTerminos ? ' checked' : ''}> Acepto los términos y condiciones.</label>
       </div>`
       : `<div class="campos">${P.campos.map(htmlCampo).join('')}</div>`}
-    <button class="boton-verde form-seguir" id="seguir">${ultimo ? 'Enviar solicitud' : 'Continuar'} ${DER}</button>
+    <button class="boton-verde form-seguir" id="seguir">${ultimo ? 'Enviar solicitud' : 'Continuar'} <img src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></button>
     <span class="form-aviso" id="aviso"></span>
     <div class="form-foto"><img src="${gato.foto}" alt="${esc(gato.nombre)}" onerror="sinFoto(this)" data-falta="Foto de ${esc(gato.nombre)} pronto"></div>`;
 
-  document.getElementById('atras').onclick = () => { guardar(); paso--; pintar(); };
+  // en el paso 1 la flecha vuelve a la ficha del gato
+  document.getElementById('atras').onclick = () => { if(paso === 0){ location.href = 'gato.html?gato=' + encodeURIComponent(gato.nombre); return; } guardar(); paso--; pintar(); };
+  panel.querySelectorAll('.ayuda-btn').forEach(b => b.onclick = e => { e.preventDefault(); b.classList.toggle('abierta'); });
   document.getElementById('seguir').onclick = seguir;
   const t = document.getElementById('terminos');
   if(t){ const s = document.getElementById('seguir'); s.disabled = !t.checked; t.onchange = () => { aceptoTerminos = t.checked; s.disabled = !t.checked; }; }

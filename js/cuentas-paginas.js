@@ -19,7 +19,7 @@ const campo = (id, label, tipo = 'text', ph = '', extra = '') =>
   `<label class="campo" data-id="${id}"><span>${label}${extra}</span><input id="${id}" type="${tipo}" placeholder="${esc(ph)}"${tipo === 'password' ? ' autocomplete="new-password"' : ''}></label>`;
 const googleYa = (otro) => `
   <div class="o">o</div>
-  <span class="google" title="Pronto vas a poder entrar con Google">${GOOGLE} Continuar con Google</span>
+  <span class="google" title="Pronto vas a poder entrar con Google"><img src="Imagenes/PAGINA/Web/ico-google.png" alt=""> Continuar con Google</span>
   <p class="chico">${otro}</p>`;
 function marcar(ids, msg){
   document.querySelectorAll('.campo').forEach(el => el.classList.toggle('malo', ids.includes(el.dataset.id)));
@@ -32,16 +32,19 @@ function pintarLogin(){
   caja.innerHTML = `
     <div class="cabeza-auth"><h1>Bienvenid@ de vuelta a</h1><img src="Imagenes/Portada/logo-amour.png" alt="Amour"></div>
     <div class="campos-auth uno">
-      ${campo('correo', 'Email', 'email', 'nombre@ejemplo.com')}
+      ${campo('correo', 'Email', 'email', 'P.bornsg@ejemplo.com')}
       ${campo('clave', 'Contraseña', 'password', 'Tu contraseña')}
     </div>
     <div class="acciones">
       <p class="aviso-auth" id="aviso"></p>
-      <button class="boton-verde" id="entrar">Iniciar sesión ${DER}</button>
+      <button class="boton-verde" id="entrar">Iniciar sesión <img class="flecha" src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></button>
       ${googleYa('¿Primera vez? <a href="registro.html">Regístrate</a>')}
     </div>`;
   const entrar = async () => {
     const c = val('correo'), k = val('clave');
+    /* Atajo de administración: usuario "admin1" y contraseña "123" abren el editor de escenarios.
+       Ojo: esto está escrito en el código de la página, así que no es una protección de verdad. */
+    if(c.trim().toLowerCase() === 'admin1' && k === '123'){ location.href = 'editor-escenario.html'; return; }
     if(!marcar([!correoOk(c) && 'correo', !k && 'clave'].filter(Boolean), !c || !k ? 'Completa tu email y contraseña.' : 'Revisa el email.')) return;
     if(!(await Cuentas.comprobar(c, k))) return marcar(['correo', 'clave'], 'El email o la contraseña no coinciden.');
     Cuentas.entrar(c); location.href = volver;
@@ -54,6 +57,13 @@ function pintarLogin(){
 let tipoPerfil = 'Rescatista';
 function pintarRegistro(paso){
   const cab = `<div class="cabeza-auth"><h1>Regístrate</h1><img src="Imagenes/Portada/logo-amour.png" alt="Amour"></div>`;
+  // paso 1 y paso 2 (adoptar) van con las medidas exactas del Figma; cada uno tiene sus gatos de los lados
+  caja.classList.toggle('paso1', paso === 'elegir');
+  caja.classList.toggle('paso2', paso === 'adoptar');
+  caja.classList.toggle('fund', paso === 'fundacion');
+  const gracias = paso === 'gracias-adoptar' || paso === 'gracias-fundacion';
+  caja.classList.toggle('fin', gracias);
+  document.body.dataset.paso = paso === 'elegir' ? '1' : gracias ? '3' : paso === 'fundacion' ? 'f' : '2';
   const ya = '¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>';
   if(paso === 'elegir'){
     caja.innerHTML = `${cab}<p class="paso">Paso 1</p><p class="sub">Elige el perfil que quieras crear</p>
@@ -66,28 +76,30 @@ function pintarRegistro(paso){
   if(paso === 'gracias-adoptar' || paso === 'gracias-fundacion'){
     caja.innerHTML = `${cab}<div class="gracias">
       <h2>${paso === 'gracias-adoptar' ? '¡Gracias por registrarte!' : '¡Gracias por unirte!'}</h2>
-      <p>${paso === 'gracias-adoptar' ? 'Vas a hacer muy feliz a un gato.' : 'Juntos podemos lograr que más gatos adultos y senior encuentren el hogar que merecen.'}</p>
-      <div class="acciones"><a class="boton-verde" href="index.html">Ir al inicio ${DER}</a></div></div>`;
+      <p>${paso === 'gracias-adoptar' ? 'vas a hacer muy feliz a un gato' : 'Juntos podemos lograr que más gatos adultos y senior encuentren el hogar que merecen.'}</p>
+      <div class="acciones"><a class="boton-verde" href="index.html">Ir al inicio <img class="flecha" src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></a></div></div>`;
     return;
   }
   const fund = paso === 'fundacion';
-  caja.innerHTML = `${cab}<p class="paso">Paso 2</p><p class="sub">Crear cuenta${fund ? ' de fundación o rescatista' : ''}</p>
+  const AYUDA_NOMBRE = 'Aquí va el nombre del rescatista o de la persona de la fundación que va a manejar la cuenta en Amour.';
+  caja.innerHTML = `${cab}<p class="paso">Paso 2</p><p class="sub">Crear cuenta</p>
     <div class="campos-auth">
-      ${campo('nombre', 'Nombre y apellido', 'text', 'Paulo Borncheuer')}
-      ${fund ? campo('fundacion', 'Nombre de fundación', 'text', 'AmorGatuno', '<span class="info" title="Así va a aparecer en la página de Fundaciones">i</span>') : campo('correo', 'Correo', 'email', 'nombre@ejemplo.com')}
-      ${fund ? `<div class="campo"><span>Tipo de perfil</span><div class="tipo-perfil">
+      ${campo('nombre', fund ? 'Nombre y apellido' : 'Nombre y Apellido', 'text', 'Paulo Borncheuer',
+        fund ? `<span class="ayuda-btn der" tabindex="0" role="button" aria-label="${AYUDA_NOMBRE}"><img src="Imagenes/PAGINA/Web/ico-ayuda.png" alt=""><span class="ayuda-globo">${AYUDA_NOMBRE}</span></span>` : '')}
+      ${fund ? campo('fundacion', 'Nombre de fundación', 'text', 'AmorGatuno') : campo('correo', 'Correo', 'email', 'P.bornsg@ejemplo.com')}
+      ${fund ? `<div class="campo" data-id="tipo"><span>Tipo de perfil</span><div class="tipo-perfil">
           <button type="button" data-t="Rescatista">Rescatista</button><button type="button" data-t="Fundación">Fundación</button></div></div>
-        <label class="campo" data-id="region"><span>Región / Comuna</span><select id="region"><option value="">Elige tu región</option>${REGIONES.map(r => `<option>${r}</option>`).join('')}</select></label>
-        ${campo('correo', 'Correo', 'email', 'nombre@ejemplo.com')}
-        ${campo('numero', 'Número', 'tel', '+56 9 1111 1111')}
-        <label class="campo" data-id="red"><span>Red social</span><span class="con-icono"><input id="red" placeholder="@AmorGatuno">${ICONO_INSTA}</span></label><span></span>` : ''}
-      ${campo('clave', 'Contraseña', 'password', 'Mínimo 6 caracteres')}
-      ${campo('clave2', 'Confirmar contraseña', 'password', 'Repite la contraseña')}
+        <label class="campo" data-id="region"><span>Región / Comuna</span><span class="con-icono"><select id="region">${REGIONES.map(r => `<option${r === 'Región Metropolitana' ? ' selected' : ''}>${r}</option>`).join('')}</select><img class="ico-abajo grande" src="Imagenes/PAGINA/Web/ico-flecha-abajo.png" alt=""></span></label>
+        ${campo('correo', 'Correo', 'email', 'P.bornsg@ejemplo.com')}
+        ${campo('numero', 'Número', 'tel', '+56 9 111 111 11')}` : ''}
+      ${campo('clave', 'Contraseña', 'password', '•••••••••••••')}
+      ${campo('clave2', 'Confirmar Contraseña', 'password', '•••••••••••••')}
+      ${fund ? `<label class="campo" data-id="red"><span>Red social</span><span class="con-icono"><input id="red" placeholder="@AmorGatuno"><img class="ico-insta" src="Imagenes/PAGINA/Web/ico-insta.png" alt=""><img class="ico-abajo" src="Imagenes/PAGINA/Web/ico-flecha-abajo.png" alt=""></span></label>` : ''}
     </div>
     <label class="acepto"><input type="checkbox" id="acepto"> Acepto los términos y condiciones.</label>
     <div class="acciones">
       <p class="aviso-auth" id="aviso"></p>
-      <button class="boton-verde" id="registrar" disabled>Registrarte ${DER}</button>
+      <button class="boton-verde" id="registrar" disabled>Registrarte <img class="flecha" src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></button>
       ${fund ? `<p class="chico">${ya}</p>` : googleYa(ya)}
       <a class="chico" href="#" id="volverPaso">← Volver al paso 1</a>
     </div>`;
@@ -121,6 +133,11 @@ function pintarRegistro(paso){
 }
 
 if(PAGINA === 'login') pintarLogin(); else pintarRegistro('elegir');
+// el lienzo crece si el cuadro es más alto (paso 2)
+new ResizeObserver(() => {
+  const l = document.getElementById('lienzo');
+  if(l) l.style.height = Math.max(721, caja.offsetTop + caja.offsetHeight + 45) + 'px';
+}).observe(caja);
 
 // el alto de la página sigue al alto del recuadro blanco (hay pasos más largos que otros)
 const lienzo = document.getElementById('lienzo');

@@ -1,7 +1,7 @@
 'use strict';
 /* ── FUNDACIONES (fundaciones.html) ──
    Tarjetas de fundaciones y rescatistas aliados, de a 2 por fila (el panel blanco crece solo).
-   Cada tarjeta es un botón que lleva a su perfil público (perfil.html).
+   Cada tarjeta es un botón que lleva a su perfil público (perfil.html). Al pasar el mouse se levanta y hace sombra.
    La lista FUNDACIONES está en js/web-comun.js (la comparte con el perfil). */
 
 document.getElementById('cabeza').outerHTML = encabezado('fundaciones');
@@ -19,7 +19,6 @@ document.getElementById('listaFund').innerHTML = FUNDACIONES.map((f, i) => {
     <span class="num" style="left:360px">${f.adoptados}</span><span class="etq" style="left:358px">Adoptados</span>
     <span class="raya"></span>
     <p>${f.descripcion}</p>
-    <span class="ver-perfil">Ver perfil ${FLECHITA}</span>
   </a>`;
 }).join('');
 

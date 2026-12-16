@@ -27,7 +27,7 @@ img{display:block}
 
 /* ── Encabezado ── */
 .encabezado{position:absolute;left:0;top:0;width:100%;height:105px;background:var(--cafe);z-index:5}
-.encabezado .logo{position:absolute;left:44px;top:9px;width:68px;height:65px}
+.encabezado .logo{position:absolute;left:44px;top:9px;width:68px;height:65px;object-fit:contain}
 .encabezado nav a, .encabezado .perfil{position:absolute;top:36px;font-weight:500;font-size:16px;color:var(--verde);white-space:nowrap}
 .encabezado nav a:hover{text-decoration:underline}
 .encabezado .perfil{color:var(--cafe-claro);display:flex;align-items:center;gap:13px;top:27px;left:1147px}
@@ -71,19 +71,26 @@ img{display:block}
 .mito p{position:absolute;left:18px;top:22px;width:152px;font-weight:500;font-size:16px;line-height:normal;color:var(--cafe)}
 .mito .leer{position:absolute;left:18px;top:99px;width:106px;height:34px;border-radius:15px;font-size:13px;gap:6px}
 .mito .foto-mito{position:absolute;pointer-events:none}
+.mancha-mito{position:absolute;overflow:visible;pointer-events:none}
+.mancha-mito.m1{left:168px;top:13px;width:153px;height:126px;fill:var(--cafe)}
+.mancha-mito.m2{left:170px;top:13px;width:148px;height:124px;fill:var(--cafe-claro)}
+.mancha-mito.m3{left:172px;top:10px;width:139px;height:132px;fill:var(--verde)}
 .flecha-carrusel{position:absolute;width:28px;height:28px;color:var(--cafe);display:flex;align-items:center;justify-content:center}
 .flecha-carrusel svg{width:22px;height:22px}
+#mitos .flecha-carrusel svg{width:30px;height:30px}
 .puntos{position:absolute;left:578px;display:flex;gap:7px}
 .puntos i{width:6px;height:6px;border-radius:50%;background:var(--cafe);opacity:.35}
+#mitos .puntos i{background:#fff;opacity:.55}
+#mitos .puntos i:first-child{opacity:1}
 .puntos i:first-child{opacity:1}
-#mitos .ver-mas{left:532px;top:337px;width:123px;height:45px;font-size:16px;background:var(--cafe);color:var(--cafe-claro)}
+#mitos .ver-mas{left:532px;top:337px;width:123px;height:45px;font-size:16px;gap:8px;background:var(--cafe);color:var(--cafe-claro)}
 
 /* ── Nosotros ── */
 #nosotros{top:2600px;left:0;width:100%;height:520px}
-#nosotros .mancha{position:absolute;left:132px;top:114px;width:449px;height:371px}
-#nosotros .felicia{position:absolute;left:178px;top:30px;width:357px;height:413px;object-fit:cover}
+#nosotros .mancha{position:absolute;left:140px;top:119px;width:441px;height:361px;overflow:visible}
+#nosotros .felicia{position:absolute;left:188px;top:42px;width:333px;height:387px;object-fit:cover}
 #nosotros .titulo{left:708px;top:87px;color:var(--cafe-claro)}
-#nosotros .texto{position:absolute;left:708px;top:163px;width:439px;font-weight:500;font-size:20px;line-height:normal;color:var(--cafe-claro)}
+#nosotros .texto{position:absolute;left:708px;top:163px;width:478px;font-weight:500;font-size:20px;line-height:normal;color:var(--cafe-claro)}
 
 /* ── Final feliz ── */
 #final-feliz{top:3162px;height:509px;background:var(--verde)}

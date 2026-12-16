@@ -8,7 +8,12 @@
 // genero: 'h' = hembra, 'm' = macho, '' = no se muestra el ícono.
 // Si la foto no existe, sale un recuadro "Foto pronto".
 const ADOPCIONES = [
-  { nombre:'Zyra',        archivo:'Zyra',       edad:'2 años', region:'Santiago',   genero:'h', foto:'Portraits/ZyraPortrait.jpg', fundacion:'PatitasCallejeras' },
+  { nombre:'Zyra',        archivo:'Zyra',       edad:'2 años', region:'Santiago',   genero:'h', foto:'Portraits/ZyraPortrait.jpg', fundacion:'PatitasCallejeras',
+    // fotos de su ficha (se cambian con los puntitos; la 2ª es de prueba, de otro gato) y textos de su ficha como en el Figma
+    fotos:['Portraits/ZyraPortrait.jpg', 'Imagenes/PAGINA/Portada/final1.jpg'],
+    ficha:{ historia:'Fue rescatada de una colonia de más de 30 gatos sin contacto humano.', caracter:'Es tímida pero sociable y juguetona con otros gatos.',
+      esterilizado:'Sí, hace 2 meses', ideal:'Familia con experiencia con gatos tímidos', salud:'Sana, desparasitada y retrovirales negativos',
+      vacunas:['Vacuna triplefelina', 'Vacuna Leucemia'], ubicacion:['San Joaquín', 'Región Metropolitana'], subido:'23 de agosto del 2026' } },
   { nombre:'Billie Jean', archivo:'BillieJean', edad:'1 año',  region:'Santiago',   genero:'m', foto:'Portraits/BillieJeanPortrait.png' },
   { nombre:'Dorito',      archivo:'Dorito',     edad:'3 años', region:'Valparaíso', genero:'m', foto:'Portraits/DoritoPortrait.png' },
   { nombre:'Lechuga',     archivo:'Lechuga',    edad:'2 años', region:'Santiago',   genero:'h', foto:'Portraits/LechugaPortrait.png' },
@@ -45,8 +50,23 @@ const FUNDACIONES = [
   { nombre:'animalistas_sanmiguel', tipo:'Fundación', region:'Santiago', disponibles:2, adoptados:0,
     descripcion:'Organización Comunitaria Funcional. San Miguel, Santiago de Chile.',
     foto:'Imagenes/PAGINA/Fundaciones/animalistas-sanmiguel.png', instagram:'', donar:'', gatosAdoptados:[] },
+  /* Estas 4 son como en el Figma: repiten nombre y texto de las 2 de arriba, pero con otro logo.
+     Como el nombre se repite, cada una tiene su "id" para que su botón lleve a su propio perfil.
+     Cuando tengan los datos reales, cambien nombre, tipo, números y descripción (y pueden borrar el id). */
+  { id:'patitas-2', nombre:'PatitasCallejeras', tipo:'Rescatista', region:'Santiago', disponibles:3, adoptados:0,
+    descripcion:'Rescatista independiente, rescata, habilita y adopta.',
+    foto:'Imagenes/PAGINA/Fundaciones/rescatista-perrito.png', instagram:'', donar:'', gatosAdoptados:[] },
+  { id:'animalistas-2', nombre:'animalistas_sanmiguel', tipo:'Fundación', region:'Santiago', disponibles:2, adoptados:2,
+    descripcion:'Organización Comunitaria Funcional. San Miguel, Santiago de Chile.',
+    foto:'Imagenes/PAGINA/Fundaciones/rescate-felino.png', instagram:'', donar:'', gatosAdoptados:[] },
+  { id:'patitas-3', nombre:'PatitasCallejeras', tipo:'Rescatista', region:'Santiago', disponibles:2, adoptados:0,
+    descripcion:'Rescatista independiente, rescata, habilita y adopta.',
+    foto:'Imagenes/PAGINA/Fundaciones/fundacion-rosada.png', instagram:'', donar:'', gatosAdoptados:[] },
+  { id:'animalistas-3', nombre:'animalistas_sanmiguel', tipo:'Fundación', region:'Santiago', disponibles:2, adoptados:0,
+    descripcion:'Organización Comunitaria Funcional. San Miguel, Santiago de Chile.',
+    foto:'Imagenes/PAGINA/Fundaciones/alma-de-gato.png', instagram:'', donar:'', gatosAdoptados:[] },
 ];
-const enlaceFundacion = f => 'perfil.html?f=' + encodeURIComponent(f.nombre);
+const enlaceFundacion = f => 'perfil.html?f=' + encodeURIComponent(f.id || f.nombre);
 
 /* ── CUENTAS (registro e inicio de sesión) ──
    OJO: la página no tiene servidor, así que las cuentas se guardan SOLO en el navegador de cada persona
@@ -142,7 +162,7 @@ function encabezado(activo){
   const a = (id, txt, href, x) => `<a href="${href}" style="left:${x}px"${activo === id ? ' class="activo"' : ''}${href === '#' ? ' data-nada' : ''}>${txt}</a>`;
   return `
   <header class="encabezado">
-    <a href="index.html" aria-label="Inicio"><img class="logo" src="Imagenes/Portada/logo-icono.png" alt="Amour"></a>
+    <a href="index.html" aria-label="Inicio"><img class="logo" src="Imagenes/PAGINA/Web/logo-icono.png" alt="Amour"></a>
     <nav>
       ${a('adopciones', 'Adopciones', 'adopciones.html', 799)}
       ${a('fundaciones', 'Fundaciones', 'fundaciones.html', 917)}

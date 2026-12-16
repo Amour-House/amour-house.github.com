@@ -38,19 +38,21 @@
 #ficha .foto-grande{position:absolute;left:23px;top:30px;width:471px;height:455px;border-radius:20px;overflow:hidden;background:var(--cafe-claro)}
 #ficha .foto-grande img{width:100%;height:100%;object-fit:cover}
 #ficha .foto-grande.falta{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:var(--cafe);padding:40px;text-align:center}
-#ficha h1{position:absolute;left:521px;top:24px;font-weight:800;font-size:56px;line-height:1.1;color:var(--cafe)}
-#ficha .edad-grande{position:absolute;left:521px;top:95px;font-weight:700;font-size:28px;color:var(--verde)}
+#ficha h1{position:absolute;left:521px;top:27px;font-weight:700;font-size:48px;line-height:56px;color:var(--cafe)}
+#ficha .edad-grande{position:absolute;left:521px;top:92px;font-weight:600;font-size:24px;line-height:28px;color:var(--verde)}
 #ficha .genero-grande{position:absolute;left:1085px;top:30px;width:73px;height:78px;color:var(--verde)}
 #ficha .genero-grande svg{width:100%;height:100%}
-#ficha .texto{position:absolute;top:145px;font-weight:500;font-size:16px;line-height:1.3;color:var(--cafe)}
+#ficha .texto{position:absolute;top:142px;font-weight:500;font-size:16px;line-height:21px;color:var(--cafe)}
 #ficha .texto b{font-weight:800;color:var(--verde)}
 #ficha .raya{position:absolute;left:846px;top:133px;width:2px;height:98px;background:var(--cafe-claro)}
 .dato{position:absolute;display:flex;gap:11px;color:var(--cafe)}
 .dato .ico{flex:none;width:53px;height:53px;border-radius:50%;background:var(--verde);color:var(--cafe);display:flex;align-items:center;justify-content:center}
 .dato .ico svg{width:30px;height:30px}
 .dato .ico.no{background:#f6c1bd}
-.dato b{display:block;font-weight:800;font-size:16px;color:var(--verde);margin-bottom:3px}
-.dato span{display:block;font-weight:500;font-size:13px;line-height:1.25}
+.dato b{display:block;font-weight:700;font-size:16px;line-height:21px;color:var(--verde);margin-top:-3px}
+.dato span{display:block;font-weight:500;font-size:12px;line-height:16px}
+.dato ul{margin:2px 0 0;padding-left:11px}
+.dato li{line-height:16px}
 #ficha .adoptar{left:521px;top:439px;width:123px;height:45px;font-size:16px}
 #ficha .adoptar svg{width:16px;height:16px}
 
@@ -63,32 +65,39 @@
 #rescate .insta svg{width:21px;height:21px;flex:none}
 #rescate .insta .flechita{width:14px;height:14px}
 #rescate .subido{position:absolute;left:0;right:0;top:129px;text-align:center;font-weight:500;font-size:14px;color:var(--cafe)}
-#rescate .ubicacion{position:absolute;left:955px;top:60px;display:flex;gap:8px;font-weight:500;font-size:16px;line-height:1.3;color:var(--cafe);max-width:200px}
+#rescate .ubicacion{position:absolute;left:952px;top:63px;width:230px;text-align:center;font-weight:700;font-size:16px;line-height:21px;color:var(--cafe)}
 #rescate .ubicacion svg{flex:none;width:26px;height:26px;color:var(--verde)}
 .dato > div{max-width:250px}
 
 /* ══ MITOS (mitos.html) ══ */
 .mitos-titulo{position:absolute;left:44px;top:97px;font-weight:800;font-size:48px;line-height:1.3;color:var(--verde)}
 .mitos-bajada{position:absolute;left:41px;top:168px;width:560px;font-weight:500;font-size:16px;line-height:1.35;color:var(--cafe-claro)}
-.mitos-linea{position:absolute;left:889px;top:176px;width:452px;height:175px;pointer-events:none}
+.mitos-linea{position:absolute;left:0;top:0;width:1279px;height:420px;pointer-events:none;overflow:visible}
 /* tarjetas de los lados (asoman detrás, oscurecidas) */
 .mito-lado{position:absolute;top:535px;width:719px;height:393px;border-radius:20px;background:#fff;overflow:hidden;cursor:pointer}
-.mito-lado::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.55)}
-.mito-lado h3{position:absolute;top:24px;font-weight:800;font-size:22px;color:var(--cafe);width:376px}
-.mito-lado p{position:absolute;top:100px;font-weight:500;font-size:14px;line-height:1.35;color:var(--cafe);width:376px}
+.mito-lado::after{content:'';position:absolute;inset:0;background:rgba(24,1,1,.7);z-index:1}
+.mito-lado h3{position:absolute;top:21px;font-weight:800;font-size:20px;line-height:27px;color:var(--cafe);width:384px}
+.mito-lado p{position:absolute;top:117px;font-weight:500;font-size:20px;line-height:27px;color:var(--cafe);width:384px}
 .mito-lado .mancha{position:absolute;width:520px;height:520px;border-radius:48% 52% 45% 55%/55% 45% 55% 45%;background:var(--cafe-claro)}
 /* tarjeta del medio */
-.mito-grande{position:absolute;left:173px;top:370px;width:932px;height:509px;border-radius:20px;background:#fff;overflow:hidden;transition:height .35s}
-.mito-grande .mancha{position:absolute;left:520px;top:110px;width:620px;height:700px;border-radius:58% 42% 40% 60%/50% 45% 55% 50%;background:var(--cafe-claro);transform:rotate(-14deg)}
-.mito-grande .foto-gato{position:absolute;left:325px;top:-194px;width:718px;height:793px;object-fit:contain;pointer-events:none}
-.mito-grande h2{position:absolute;left:32px;top:25px;width:360px;font-weight:800;font-size:34px;line-height:1.2;color:var(--cafe)}
+.mito-grande{position:absolute;left:173px;top:370px;width:932px;height:509px;border-radius:20px;background:#fff;transition:height .35s;z-index:1}
+.mito-grande .recorte{position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none}
+.mito-grande .mancha-svg{position:absolute;left:0;top:0;width:932px;height:509px}
+.sombra-mito{position:absolute;left:733px;top:410px;width:392px;height:489px;border-radius:20px;background:rgba(251,200,167,.38)}
+.mito-grande .foto-gato{position:absolute;left:542px;top:-222px;width:333px;height:694px;object-fit:contain;pointer-events:none;z-index:1;filter:drop-shadow(10px 12px 10px rgba(83,28,4,.28))}
+.mito-grande h2,.mito-grande .verdad,.mito-grande .cuerpo,.mito-grande .ver{z-index:2}
+.mito-lado .foto-lado{position:absolute;pointer-events:none;object-fit:contain}
+.mito-grande h2{position:absolute;left:32px;top:25px;width:360px;font-weight:700;font-size:35px;line-height:47px;color:var(--cafe)}
 .mito-grande .verdad{position:absolute;left:32px;top:131px;width:123px;height:45px;border-radius:15px;background:var(--cafe);color:var(--cafe-claro);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
-.mito-grande .cuerpo{position:absolute;left:32px;top:196px;width:440px;font-weight:500;font-size:16px;line-height:1.4;color:var(--cafe)}
-.mito-grande.abierto .cuerpo{width:860px}
+.mito-grande .cuerpo{position:absolute;left:32px;top:207px;width:545px;font-weight:500;font-size:20px;line-height:27px;color:var(--cafe)}
+.mito-grande.abierto .cuerpo{width:510px}
 .mito-grande .cuerpo p + p{margin-top:10px}
-.mito-grande .fuentes{margin-top:22px}
-.mito-grande .fuentes b{display:block;font-weight:800;font-size:22px;margin-bottom:6px}
-.mito-grande .fuentes a{display:block;color:var(--cafe);text-decoration:underline;word-break:break-all;font-size:14px;margin-top:4px}
+.mito-grande.abierto .cuerpo p + p{margin-top:0}
+.mito-grande .fuentes{margin-top:29px}
+.mito-grande .fuentes ul{margin:13px 0 0;padding-left:20px}
+.mito-grande .fuentes li{color:var(--verde);font-size:15px;line-height:29px}
+.mito-grande .fuentes b{display:block;font-weight:700;font-size:20px;line-height:27px}
+.mito-grande .fuentes a{color:var(--cafe);text-decoration:underline;white-space:nowrap;font-size:15px}
 .mito-grande .ver{position:absolute;left:417px;width:123px;height:45px;border-radius:15px;background:var(--cafe);color:var(--cafe-claro);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px}
 .mito-grande .ver svg{width:18px;height:18px;transition:transform .2s}
 .mito-grande.abierto .ver svg{transform:rotate(180deg)}
@@ -100,8 +109,9 @@
 .puntos-mito button.actual{opacity:1;background:var(--verde)}
 
 /* ══ FUNDACIONES (fundaciones.html) ══ */
-.fund-titulo{position:absolute;left:0;right:0;top:207px;text-align:center;font-weight:800;font-size:48px;line-height:1.3;color:var(--verde)}
-.fund-bajada{position:absolute;left:413px;top:308px;width:518px;text-align:center;font-weight:500;font-size:18px;line-height:1.4;color:var(--cafe-claro)}
+.fund-titulo{position:absolute;left:0;right:0;top:204px;text-align:center;font-weight:700;font-size:48px;line-height:56px;color:var(--verde)}
+.fund-bajada{position:absolute;left:413px;top:305px;width:520px;font-weight:500;font-size:20px;line-height:27px;color:var(--cafe-claro)}
+.fund-manchas{position:absolute;left:0;top:0;width:1279px;height:700px;pointer-events:none}
 .fund-foto{position:absolute;left:364px;top:113px;width:485px;height:536px;object-fit:contain;pointer-events:none}
 .fund-deco{position:absolute;pointer-events:none}
 #aliadas{left:43px;top:710px;width:1194px}
@@ -109,34 +119,34 @@
 .fundacion{position:absolute;width:481px;height:258px;border-radius:20px;background:var(--cafe-claro);color:var(--cafe)}
 .fundacion .avatar{position:absolute;left:25px;top:32px;width:97px;height:97px;border-radius:50%;background:var(--verde);overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:40px;color:var(--cafe)}
 .fundacion .avatar img{width:100%;height:100%;object-fit:cover}
-.fundacion h3{position:absolute;left:148px;top:30px;max-width:310px;font-weight:800;font-size:20px;line-height:1.3;overflow-wrap:anywhere}
-.fundacion .tipo{position:absolute;left:148px;top:59px;font-weight:500;font-size:14px}
-.fundacion .num{position:absolute;top:88px;font-weight:800;font-size:26px;color:var(--verde);line-height:1.2}
-.fundacion .etq{position:absolute;top:121px;font-weight:500;font-size:16px}
-.fundacion .raya{position:absolute;left:154px;top:167px;width:296px;height:2px;background:var(--cafe);opacity:.25}
-.fundacion p{position:absolute;left:25px;top:181px;width:430px;font-weight:500;font-size:16px;line-height:1.3}
+.fundacion h3{position:absolute;left:148px;top:30px;max-width:310px;font-weight:700;font-size:20px;line-height:27px;overflow-wrap:anywhere}
+.fundacion .tipo{position:absolute;left:148px;top:57px;font-weight:500;font-size:14px;line-height:19px}
+.fundacion .num{position:absolute;top:87px;font-weight:700;font-size:24px;color:var(--verde);line-height:30px}
+.fundacion .etq{position:absolute;top:119px;font-weight:500;font-size:16px;line-height:21px}
+.fundacion .raya{position:absolute;left:154px;top:166px;width:295px;height:1px;background:var(--cafe);opacity:.25}
+.fundacion p{position:absolute;left:25px;top:179px;width:440px;font-weight:500;font-size:16px;line-height:21px}
 .fundacion .insta{position:absolute;right:20px;top:24px;height:30px;border-radius:13px;background:var(--verde);display:flex;align-items:center;gap:5px;padding:0 10px;font-weight:700;font-size:12px;color:var(--cafe)}
 .fundacion .insta svg{width:18px;height:18px}
 /* las tarjetas de fundación son botones que llevan a su perfil */
-a.fundacion{display:block;text-decoration:none;transition:transform .15s, box-shadow .15s}
-a.fundacion:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(23,0,0,.25)}
-.fundacion p{width:300px}
+/* al pasar el mouse la tarjeta se levanta un poco y aparece su sombra */
+a.fundacion{display:block;text-decoration:none;transition:transform .25s ease, box-shadow .25s ease;box-shadow:0 0 0 rgba(0,0,0,0)}
+a.fundacion:hover, a.fundacion:focus-visible{transform:translateY(-10px);box-shadow:0 18px 30px rgba(40,10,0,.45)}
 .fundacion .ver-perfil{position:absolute;right:20px;bottom:20px;height:34px;border-radius:15px;background:var(--verde);color:var(--cafe);display:flex;align-items:center;gap:6px;padding:0 14px;font-weight:800;font-size:14px}
 .fundacion .ver-perfil .flechita{width:12px;height:12px}
 
 /* ══ PERFIL PÚBLICO (perfil.html?f=Nombre) ══ */
 .perfil-avatar{position:absolute;left:74px;top:127px;width:246px;height:246px;border-radius:50%;background:var(--verde);overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:110px;color:var(--cafe)}
 .perfil-avatar img{width:100%;height:100%;object-fit:cover}
-.perfil-nombre{position:absolute;left:359px;top:133px;font-weight:800;font-size:48px;line-height:1.3;color:var(--verde);max-width:880px;overflow-wrap:anywhere}
-.perfil-tipo{position:absolute;left:359px;top:199px;font-weight:500;font-size:30px;color:var(--cafe-claro)}
-.perfil-num{position:absolute;top:250px;font-weight:800;font-size:64px;line-height:1.3;color:var(--verde)}
-.perfil-etq{position:absolute;top:335px;font-weight:500;font-size:32px;color:var(--cafe-claro)}
-.perfil-desc{position:absolute;left:66px;top:439px;width:1120px;font-weight:500;font-size:20px;line-height:1.3;color:var(--cafe-claro)}
-.perfil-raya{position:absolute;left:98px;top:646px;width:1088px;height:2px;background:var(--cafe-claro);opacity:.5}
-.perfil-boton{position:absolute;top:704px;height:71px;border-radius:20px;background:var(--verde);color:var(--cafe);display:flex;align-items:center;gap:12px;padding:0 18px;font-weight:800;font-size:28px;transition:transform .15s}
+.perfil-nombre{position:absolute;left:359px;top:130px;font-weight:700;font-size:48px;line-height:56px;color:var(--verde);max-width:880px;overflow-wrap:anywhere}
+.perfil-tipo{position:absolute;left:359px;top:197px;font-weight:500;font-size:32px;line-height:38px;color:var(--cafe-claro);white-space:pre}
+.perfil-num{position:absolute;top:246px;font-weight:700;font-size:64px;line-height:75px;color:var(--verde)}
+.perfil-etq{position:absolute;top:333px;font-weight:500;font-size:36px;line-height:42px;color:var(--cafe-claro)}
+.perfil-desc{position:absolute;left:66px;top:435px;width:1135px;font-weight:500;font-size:24px;line-height:32px;color:var(--cafe-claro)}
+.perfil-raya{position:absolute;left:98px;top:645px;width:1087px;height:1px;background:var(--verde)}
+.perfil-boton{position:absolute;top:704px;height:71px;border-radius:20px;background:var(--verde);color:var(--cafe);font-weight:600;font-size:32px;line-height:71px;padding-left:74px;transition:transform .15s}
+.perfil-boton .ico{position:absolute;left:17px;top:11px;width:47px;height:47px}
+.perfil-boton .flecha{position:absolute;right:15px;top:18px;width:35px;height:35px}
 .perfil-boton:hover{transform:translateY(-2px)}
-.perfil-boton > svg:first-child{width:46px;height:46px;flex:none}
-.perfil-boton .flechita{width:26px;height:26px;margin-left:auto}
 .perfil-panel{left:43px;width:1194px;height:507px}
 .perfil-panel h2{position:absolute;left:49px;top:36px;font-weight:800;font-size:40px;line-height:1.3;color:var(--cafe)}
 .perfil-panel .fila-gatos{position:absolute;left:62px;top:144px;display:flex;gap:43px}
@@ -269,7 +279,7 @@ a.fundacion:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(23,0,0,
 .dato b{color:var(--cafe)}
 .dato .ico{color:#fff}
 #ficha .adoptar{background:var(--cafe);color:var(--cafe-claro)}
-#rescate{background:transparent;border:1px solid var(--verde)}
+#rescate{background:var(--cafe);border:1px solid var(--verde)}
 #rescate .etq, #rescate .quien, #rescate .subido{color:var(--cafe-claro)}
 #rescate .ubicacion{color:var(--verde);font-weight:700}
 #rescate .avatar{color:var(--cafe)}
@@ -304,7 +314,7 @@ a.fundacion:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(23,0,0,
 .form-aviso{color:#ff9e9e}
 
 /* inicio de sesión y registro: recuadro con borde verde, títulos durazno, campos blancos, botones verdes */
-.auth{background:transparent;border:1px solid var(--verde);color:var(--cafe-claro)}
+.auth{background:var(--cafe);border:1px solid var(--verde);color:var(--cafe-claro)}
 .auth .cabeza-auth{justify-content:space-between}
 .auth h1{font-weight:600}
 .auth .elegir button{background:var(--verde);color:var(--cafe)}
@@ -326,3 +336,189 @@ body[data-pagina="login"] .auth .cabeza-auth img{height:46px}
 #rescate .avatar{overflow:hidden;background:#fff}
 #rescate .avatar img{width:100%;height:100%;object-fit:cover}
 #rescate a.quien:hover{text-decoration:underline}
+
+/* ── FICHA DEL GATO: puntitos para cambiar la foto y visor de foto en grande ── */
+#ficha .foto-grande{cursor:zoom-in}
+#ficha .foto-grande img{transition:opacity .2s}
+.puntos-foto{position:absolute;left:0;right:0;bottom:17px;display:flex;justify-content:center;gap:9px}
+.puntos-foto button{width:8px;height:8px;border-radius:50%;background:var(--cafe-claro);opacity:.85;cursor:pointer;transition:transform .15s}
+.puntos-foto button.actual{background:var(--verde);opacity:1}
+.puntos-foto button:hover{transform:scale(1.3)}
+.visor-foto{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:rgba(40,10,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;transition:opacity .25s, visibility .25s}
+.visor-foto.abierto{opacity:1;visibility:visible}
+.visor-foto #visorImg{max-width:min(86vw, 1100px);max-height:84vh;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);
+  transform:scale(.92);transition:transform .25s}
+.visor-foto.abierto #visorImg{transform:scale(1)}
+.visor-cerrar{position:absolute;top:20px;right:24px;width:46px;height:46px;border-radius:50%;background:var(--cafe-claro);color:var(--cafe);font-size:22px;font-weight:700;cursor:pointer}
+.visor-flecha{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--verde);color:var(--cafe);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.visor-flecha svg{width:24px;height:24px}
+.visor-flecha.izq{left:24px}
+.visor-flecha.izq svg{transform:scaleX(-1)}
+.visor-flecha.der{right:24px}
+.visor-puntos{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.visor-puntos button{width:11px;height:11px;border-radius:50%;background:var(--cafe-claro);cursor:pointer}
+.visor-puntos button.actual{background:var(--verde)}
+body.con-visor{overflow:hidden}
+
+/* ── FORMULARIO: medidas exactas del Figma (paso "Datos personales") ── */
+.form-titulo{left:36px;top:78px;font-weight:700;line-height:56px}
+.form-bajada{left:36px;top:151px;line-height:21px}
+#formPanel{left:40px;top:202px;width:1200px;height:528px;border-radius:21px}
+.form-atras{left:24px;top:34px;width:36px;height:34px;opacity:1}
+.form-atras svg{width:20px;height:20px}
+.form-seccion{left:73px;top:33px;font-weight:700;font-size:24px;line-height:28px}
+.pasos{left:365px;top:35px}
+.pasos i{width:39px;height:39px;border-width:2px;font-weight:600;font-size:20px}
+.pasos b, .pasos b.hecho{width:22px;height:1px;margin:0 7px 0 10px}
+.campos{left:31px;top:112px;grid-template-columns:271px 271px;column-gap:65px;row-gap:23px}
+.campo{min-height:0;justify-content:flex-start;gap:13px;font-weight:500;font-size:16px;line-height:21px}
+.campo .etq-campo{position:relative;display:flex;align-items:center;gap:6px}
+.campo input, .campo select{height:47px;border-radius:15px;padding:0 20px;font-size:16px;-webkit-appearance:none;appearance:none}
+.campo select{padding-right:50px;cursor:pointer}
+.campo .con-icono{position:relative;display:block}
+.campo .con-icono input{padding-right:76px}
+.campo .ico-insta{position:absolute;left:205px;top:8px;width:30px;height:30px;pointer-events:none}
+.campo .ico-abajo{position:absolute;left:240px;top:13px;width:21px;height:21px;pointer-events:none}
+.campo .ico-abajo.grande{left:auto;right:44px;top:11px;width:24px;height:24px}
+.campo.corto input{width:63px;padding:0 19px}
+.ayuda-btn{position:relative;display:inline-flex;width:21px;height:21px;cursor:help;outline:none}
+.ayuda-btn img{width:21px;height:21px}
+.ayuda-btn.der{position:absolute;right:0;top:0}
+.ayuda-globo{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(4px);width:220px;padding:10px 14px;border-radius:12px;
+  background:var(--cafe-claro);color:var(--cafe);font-weight:500;font-size:13px;line-height:17px;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.3);
+  opacity:0;visibility:hidden;transition:opacity .2s, transform .2s, visibility .2s;z-index:5;pointer-events:none}
+.ayuda-globo::after{content:'';position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--cafe-claro)}
+.ayuda-btn:hover .ayuda-globo, .ayuda-btn:focus .ayuda-globo, .ayuda-btn.abierta .ayuda-globo{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.form-seguir{left:32px;top:450px;width:139px;height:45px;padding:0;justify-content:center;gap:12px;font-weight:600;font-size:16px}
+.form-seguir img{width:19px;height:19px}
+.form-aviso{left:190px;top:463px}
+.form-foto{left:695px;top:33px;width:471px;height:463px}
+.form-titulo{top:84px}
+.form-bajada{top:155px}
+.campo input[type=number]{-moz-appearance:textfield}
+.campo input::-webkit-inner-spin-button, .campo input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.form-titulo{z-index:30}
+.campos{align-items:end}
+
+/* ── REGÍSTRATE, paso 1: medidas exactas del Figma ── */
+.auth-manchas{position:absolute;left:0;top:0;width:1279px;height:721px;pointer-events:none;overflow:visible}
+.auth.paso1{left:269px;top:117px;width:745px;height:476px;padding:0;border-width:2px}
+.auth.paso1 .cabeza-auth{display:block}
+.auth.paso1 h1{position:absolute;left:65px;top:28px;font-weight:500;font-size:40px;line-height:47px}
+.auth.paso1 .cabeza-auth img{position:absolute;left:457px;top:42px;width:217px;height:auto;content:url(../Imagenes/PAGINA/Web/logo-amour-verde.png)}
+.auth.paso1 .paso{position:absolute;left:65px;top:101px;margin:0;font-weight:600;font-size:24px;line-height:28px}
+.auth.paso1 .sub{position:absolute;left:65px;top:134px;font-size:16px;line-height:21px}
+.auth.paso1 .elegir{position:absolute;left:114px;top:244px;margin:0;gap:156px}
+.auth.paso1 .elegir button{width:180px;height:73px;border-radius:20px;font-weight:600;font-size:16px}
+.auth.paso1 .acciones{position:absolute;left:0;right:0;top:399px;margin:0 !important}
+.auth.paso1 .chico{font-size:12px;line-height:16px}
+.auth.paso1{border-width:1px}
+.auth.paso1 .chico a{font-weight:500}
+
+/* ── REGÍSTRATE, paso 2 (quiero adoptar): medidas exactas del Figma ── */
+.deco-p2{display:none}
+body[data-paso="2"] .deco-p1{display:none}
+body[data-paso="2"] .deco-p2{display:block}
+.auth.paso2{left:256px;top:108px;width:745px;height:667px;padding:0;border-width:1px}
+.auth.paso2 .cabeza-auth{display:block}
+.auth.paso2 h1{position:absolute;left:73px;top:33px;font-weight:500;font-size:40px;line-height:47px}
+.auth.paso2 .cabeza-auth img{position:absolute;left:465px;top:47px;width:217px;height:auto;content:url(../Imagenes/PAGINA/Web/logo-amour-verde.png)}
+.auth.paso2 .paso{position:absolute;left:73px;top:107px;margin:0;font-weight:600;font-size:24px;line-height:28px}
+.auth.paso2 .sub{position:absolute;left:73px;top:139px;font-size:16px;line-height:21px}
+.auth.paso2 .campos-auth{position:absolute;left:73px;top:184px;margin:0;grid-template-columns:270px 270px;column-gap:66px;row-gap:21px}
+.auth.paso2 .campo{display:flex;flex-direction:column;gap:13px;font-weight:500;font-size:16px;line-height:21px}
+.auth.paso2 .campo input{height:47px;border-radius:15px;padding:0 20px;font-size:16px}
+.auth.paso2 .acepto{position:absolute;left:73px;top:387px;margin:0;gap:12px;font-weight:500;font-size:12px;line-height:18px}
+.auth.paso2 .acepto input{-webkit-appearance:none;appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;margin:0;cursor:pointer;display:grid;place-items:center}
+.auth.paso2 .acepto input:checked::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.auth.paso2 .acciones{position:absolute;left:0;right:0;top:433px;margin:0;gap:0}
+.auth.paso2 .aviso-auth{position:absolute;top:-30px;left:0;right:0}
+.auth.paso2 #registrar{width:141px;height:45px;padding:0;justify-content:center;gap:12px;font-weight:600;font-size:16px}
+.auth.paso2 #registrar .flecha{width:19px;height:19px}
+.auth.paso2 .o{width:345px;margin-top:29px;gap:12px;font-size:12px;line-height:16px}
+.auth.paso2 .o::before, .auth.paso2 .o::after{height:1px;background:var(--verde);opacity:1}
+.auth.paso2 .google{margin-top:24px;gap:8px;font-weight:500;font-size:12px;color:var(--cafe-claro);opacity:1}
+.auth.paso2 .google img{width:24px;height:24px}
+.auth.paso2 .chico{margin-top:52px;font-size:12px;line-height:16px}
+.auth.paso2 .chico a{font-weight:500}
+.auth.paso2 #volverPaso{display:none}
+
+/* ── REGÍSTRATE, pantalla final ("¡Gracias por registrarte!"): medidas exactas del Figma ── */
+.deco-p3{display:none}
+body[data-paso="3"] .deco-p1, body[data-paso="3"] .deco-p2{display:none}
+body[data-paso="3"] .deco-p3{display:block}
+.auth.fin{left:264px;top:114px;width:745px;height:483px;padding:0;border-width:1px}
+.auth.fin .cabeza-auth{display:block}
+.auth.fin h1{position:absolute;left:65px;top:27px;font-weight:500;font-size:40px;line-height:47px}
+.auth.fin .cabeza-auth img{position:absolute;left:457px;top:41px;width:217px;height:auto;content:url(../Imagenes/PAGINA/Web/logo-amour-verde.png)}
+.auth.fin .gracias{padding:0}
+.auth.fin .gracias h2{position:absolute;left:0;right:0;top:177px;font-weight:600;font-size:48px;line-height:56px}
+.auth.fin .gracias p{position:absolute;left:60px;right:60px;top:246px;margin:0;font-size:16px;line-height:21px}
+.auth.fin .acciones{position:absolute;left:0;right:0;top:367px;margin:0}
+.auth.fin .acciones .boton-verde{width:141px;height:45px;padding:0;justify-content:center;gap:12px;font-weight:600;font-size:16px}
+.auth.fin .acciones .flecha{width:19px;height:19px}
+
+/* ── INICIAR SESIÓN: medidas exactas del Figma ── */
+.auth.login{left:269px;top:117px;width:745px;height:567px;padding:0;border-width:1px}
+.auth.login .cabeza-auth{display:block}
+.auth.login h1{position:absolute;left:35px;top:41px;font-weight:500;font-size:40px;line-height:47px;white-space:nowrap}
+.auth.login .cabeza-auth img{position:absolute;left:488px;top:48px;width:217px;height:auto;content:url(../Imagenes/PAGINA/Web/logo-amour-verde.png)}
+.auth.login .campos-auth{position:absolute;left:238px;top:125px;margin:0;grid-template-columns:270px;row-gap:19px}
+.auth.login .campo{display:flex;flex-direction:column;gap:13px;font-weight:500;font-size:16px;line-height:21px}
+.auth.login .campo input{height:47px;border-radius:15px;padding:0 18px;font-size:16px}
+.auth.login .acciones{position:absolute;left:0;right:0;top:343px;margin:0;gap:0}
+.auth.login .aviso-auth{position:absolute;top:-28px;left:0;right:0}
+.auth.login #entrar{width:149px;height:45px;padding:0;justify-content:center;gap:10px;font-weight:600;font-size:16px}
+.auth.login #entrar .flecha{width:19px;height:19px}
+.auth.login .o{width:347px;margin-top:31px;font-size:12px;line-height:16px}
+.auth.login .o::before, .auth.login .o::after{height:1px;background:var(--verde);opacity:1}
+.auth.login .google{margin-top:21px;gap:6px;font-weight:500;font-size:12px;color:var(--cafe-claro);opacity:1}
+.auth.login .google img{width:24px;height:24px}
+.auth.login .chico{margin-top:7px;font-size:12px;line-height:16px}
+.auth.login .chico a{font-weight:500}
+.auth.login .campos-auth{row-gap:28px}
+.auth.login .google{margin-top:32px}
+.auth.login .chico{margin-top:13px}
+
+/* ── REGÍSTRATE como fundación (paso 2): medidas exactas del Figma ── */
+.deco-pf{display:none}
+body[data-paso="f"] .deco-p1, body[data-paso="f"] .deco-p2, body[data-paso="f"] .deco-p3{display:none}
+body[data-paso="f"] .deco-pf{display:block}
+.auth.fund{left:269px;top:117px;width:745px;height:946px;padding:0;border-width:1px}
+.auth.fund .cabeza-auth{display:block}
+.auth.fund h1{position:absolute;left:66px;top:36px;font-weight:500;font-size:40px;line-height:47px}
+.auth.fund .cabeza-auth img{position:absolute;left:458px;top:50px;width:217px;height:auto;content:url(../Imagenes/PAGINA/Web/logo-amour-verde.png)}
+.auth.fund .paso{position:absolute;left:66px;top:110px;margin:0;font-weight:600;font-size:24px;line-height:28px}
+.auth.fund .sub{position:absolute;left:66px;top:142px;font-size:16px;line-height:21px}
+.auth.fund .campos-auth{display:block;margin:0}
+.auth.fund .campo{position:absolute;width:270px;display:flex;flex-direction:column;gap:13px;font-weight:500;font-size:16px;line-height:21px}
+.auth.fund .campo > span:first-child{position:relative;display:block}
+.auth.fund .campo input, .auth.fund .campo select{width:100%;height:47px;border:0;border-radius:15px;padding:0 20px;font:500 16px 'Host Grotesk',sans-serif;color:var(--cafe);background:#fff;-webkit-appearance:none;appearance:none;outline:none}
+.auth.fund .campo select{padding-right:50px;cursor:pointer}
+.auth.fund [data-id=nombre]{left:66px;top:184px}
+.auth.fund [data-id=fundacion]{left:407px;top:184px}
+.auth.fund [data-id=tipo]{left:66px;top:294px}
+.auth.fund [data-id=region]{left:407px;top:304px}
+.auth.fund [data-id=correo]{left:66px;top:416px}
+.auth.fund [data-id=numero]{left:407px;top:416px}
+.auth.fund [data-id=clave]{left:66px;top:528px}
+.auth.fund [data-id=clave] > span:first-child{padding-left:3px}
+.auth.fund [data-id=clave2]{left:407px;top:528px}
+.auth.fund [data-id=red]{left:66px;top:633px}
+.auth.fund .tipo-perfil{margin-top:14px;gap:39px}
+.auth.fund .tipo-perfil button{height:45px;padding:0;border-radius:15px;background:var(--verde);color:var(--cafe);font-weight:600;font-size:16px;opacity:1}
+.auth.fund .tipo-perfil button[data-t="Rescatista"]{width:113px}
+.auth.fund .tipo-perfil button[data-t="Fundación"]{width:118px}
+.auth.fund .tipo-perfil button.sel{box-shadow:inset 0 0 0 2px var(--cafe)}
+.auth.fund .acepto{position:absolute;left:66px;top:724px;margin:0;gap:12px;font-weight:500;font-size:12px;line-height:18px}
+.auth.fund .acepto input{-webkit-appearance:none;appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;margin:0;cursor:pointer;display:grid;place-items:center}
+.auth.fund .acepto input:checked::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.auth.fund .acciones{position:absolute;left:0;right:0;top:806px;margin:0;gap:0}
+.auth.fund .aviso-auth{position:absolute;top:-30px;left:0;right:0}
+.auth.fund #registrar{width:141px;height:45px;padding:0;justify-content:center;gap:12px;font-weight:600;font-size:16px}
+.auth.fund #registrar .flecha{width:19px;height:19px}
+.auth.fund .chico{margin-top:20px;font-size:12px;line-height:16px}
+.auth.fund .chico a{font-weight:500}
+.auth.fund #volverPaso{display:none}

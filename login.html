@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iniciar sesión · Amour</title>
-<link rel="icon" href="Imagenes/AmourIcono.png">
+<link rel="icon" href="Imagenes/PAGINA/Web/icono-amour.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
@@ -15,12 +15,15 @@
 <!-- INICIAR SESIóN: el contenido lo arma js/cuentas-paginas.js (las cuentas se guardan solo en este navegador) -->
 <div class="lienzo" id="lienzo" style="height:721px">
   <div id="cabeza"></div>
-  <!-- gatos de los lados (sacados del PDF del Figma) -->
-  <img class="auth-deco" src="Imagenes/Portada/mancha-durazno.png" alt="" style="left:-60px;top:420px;width:280px" onerror="this.remove()">
-  <img class="auth-deco" src="Imagenes/PAGINA/Cuentas/login-izq.png" alt="" style="left:-74px;top:123px;width:320px;height:524px;object-fit:contain">
-  <img class="auth-deco" src="Imagenes/Portada/mancha-verde.png" alt="" style="left:1040px;top:330px;width:280px" onerror="this.remove()">
-  <img class="auth-deco" src="Imagenes/PAGINA/Portada/felicia.png" alt="" style="left:1019px;top:123px;width:320px;height:370px;object-fit:contain">
-  <section class="auth" id="auth"></section>
+  <!-- gatos y manchas de los lados: imágenes y formas exactas del PDF del Figma -->
+  <svg class="auth-manchas" viewBox="0 0 1279 721" aria-hidden="true">
+    <path d="M208.0,572.0 C208.0,633.9 145.3,684.0 68.0,684.0 C-9.3,684.0 -72.0,633.9 -72.0,572.0 C-72.0,510.1 -9.3,460.0 68.0,460.0 C145.3,460.0 208.0,510.1 208.0,572.0 Z" fill="var(--cafe-claro)"/>
+    <path d="M1045.4,431.5 C1056.3,462.5 1115.0,460.0 1134.8,489.5 C1157.3,523.0 1162.8,538.0 1206.8,538.0 C1243.8,538.0 1276.8,535.3 1297.3,511.0 C1317.9,486.7 1366.8,511.5 1387.8,455.5 C1398.2,427.9 1388.5,416.3 1376.3,373.5 C1364.2,330.7 1404.1,300.2 1351.8,279.0 C1299.5,257.8 1297.5,265.1 1245.3,265.1 C1193.0,265.1 1133.2,240.0 1099.6,252.5 C1066.0,265.1 1077.8,290.7 1055.8,335.0 C1033.9,379.3 1034.5,400.4 1045.4,431.5 Z" fill="var(--verde)"/>
+    <path d="M1117.2,517.4 C1109.3,528.9 1071.5,495.9 1079.0,484.9 C1088.3,471.2 1096.5,483.8 1107.0,494.7 C1113.7,501.6 1125.0,506.0 1117.2,517.4 Z" fill="var(--verde)" stroke="var(--verde)" stroke-width="5" stroke-linejoin="round"/>
+  </svg>
+  <img class="auth-deco" src="Imagenes/PAGINA/Cuentas/login-gato.png" alt="" style="left:-72px;top:123px;width:320px;height:524px">
+  <img class="auth-deco" src="Imagenes/PAGINA/Cuentas/gracias-gato-izq.png" alt="" style="left:1021px;top:123px;width:320px;height:370px">
+  <section class="auth login" id="auth"></section>
 </div>
 
 <script src="js/web-comun.js"></script>

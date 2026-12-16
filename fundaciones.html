@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fundaciones · Amour</title>
-<link rel="icon" href="Imagenes/AmourIcono.png">
+<link rel="icon" href="Imagenes/PAGINA/Web/icono-amour.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
@@ -15,12 +15,13 @@
 <!-- FUNDACIONES: fundaciones y rescatistas aliados. La lista está en js/fundaciones.js -->
 <div class="lienzo" id="lienzo" style="height:2395px">
   <div id="cabeza"></div>
-  <!-- adornos (la mancha durazno y la línea verde del diseño) -->
-  <!-- los gatos de arriba (sacados del PDF del Figma) -->
-  <img class="fund-deco" src="Imagenes/Portada/mancha-durazno.png" alt="" style="left:-40px;top:330px;width:420px;transform:scaleX(-1)" onerror="this.remove()">
-  <img class="fund-deco" src="Imagenes/PAGINA/Fundaciones/gato-izq.png" alt="" style="left:-121px;top:113px;width:485px;height:536px;object-fit:contain">
-  <img class="fund-deco" src="Imagenes/Portada/mancha-verde.png" alt="" style="left:1060px;top:380px;width:330px" onerror="this.remove()">
-  <img class="fund-deco" src="Imagenes/PAGINA/Mitos/gato-lenguita.png" alt="" style="left:868px;top:89px;width:501px;height:554px;object-fit:contain">
+  <!-- adornos de arriba: manchas y gatos con las medidas exactas del PDF del Figma -->
+  <svg class="fund-manchas" viewBox="0 0 1279 700" aria-hidden="true">
+    <path d="M432.9,478.7 C434.9,553.6 384.7,530.8 341.0,579.5 C297.2,628.1 289.3,639.7 195.3,641.9 C101.4,644.0 82.0,620.3 60.1,601.0 C38.3,581.6 -41.3,567.3 -44.8,523.0 C-48.2,478.7 -14.4,472.1 -1.5,438.1 C11.4,404.1 -15.4,376.6 40.3,359.8 C95.9,342.9 119.8,359.8 175.5,359.8 C231.1,359.8 294.8,339.8 330.5,349.8 C366.3,359.8 364.8,367.6 388.2,402.8 C411.6,438.1 432.9,452.5 432.9,478.7 Z" fill="var(--cafe-claro)"/>
+    <path d="M1069.0,530.3 C1069.0,442.4 1146.2,395.3 1259.0,389.8 C1400.0,382.8 1483.0,424.3 1498.5,513.6 C1513.9,602.8 1462.0,653.7 1270.2,659.7 C1116.7,664.4 1069.0,618.2 1069.0,530.3 Z" fill="var(--verde)"/>
+  </svg>
+  <img class="fund-deco" src="Imagenes/PAGINA/Fundaciones/gato-blanco-negro.png" alt="" style="left:-121px;top:113px;width:485px;height:536px;transform:scaleX(-1)">
+  <img class="fund-deco" src="Imagenes/PAGINA/Fundaciones/gato-der.png" alt="" style="left:870px;top:113px;width:445px;height:493px">
   <h1 class="fund-titulo">Fundaciones</h1>
   <p class="fund-bajada">Conoce las fundaciones y rescatistas que forman parte de AMOUR, descubre su labor y encuentra nuevas formas de apoyar a los gatitos que buscan un hogar.</p>
 
@@ -31,7 +32,7 @@
   <div id="piePagina"></div>
 </div>
 
-<a class="ir-catio" href="catio.html"><img src="Imagenes/Portada/logo-icono.png" alt="" style="filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(3000%) hue-rotate(10deg) brightness(70%)">Ir al catio</a>
+<a class="ir-catio" href="catio.html"><img src="Imagenes/PAGINA/Web/logo-icono.png" alt="" style="filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(3000%) hue-rotate(10deg) brightness(70%)">Ir al catio</a>
 
 <script src="js/web-comun.js"></script>
 <script src="js/fundaciones.js"></script>

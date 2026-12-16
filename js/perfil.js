@@ -7,10 +7,9 @@
 document.getElementById('cabeza').outerHTML = encabezado('fundaciones');
 
 const pedida = new URLSearchParams(location.search).get('f') || FUNDACIONES[0].nombre;
-const f = FUNDACIONES.find(x => x.nombre.toLowerCase() === pedida.toLowerCase()) || FUNDACIONES[0];
+const f = FUNDACIONES.find(x => (x.id || x.nombre).toLowerCase() === pedida.toLowerCase()) || FUNDACIONES[0];
 document.title = f.nombre + ' · Amour';
 
-const CORAZON = '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" fill="currentColor"/></svg>';
 const inicial = f.nombre.charAt(0).toUpperCase();
 const enAdopcion = ADOPCIONES.filter(g => g.fundacion === f.nombre);
 const adoptados = f.gatosAdoptados || [];
@@ -20,13 +19,13 @@ const tarjetaAdoptado = g => tarjetaGato({ genero:'', ...g }).replace(/^\s*<a cl
 document.getElementById('perfil').innerHTML = `
   <div class="perfil-avatar">${f.foto ? `<img src="${f.foto}" alt="" onerror="this.replaceWith('${inicial}')">` : inicial}</div>
   <h1 class="perfil-nombre">${f.nombre}</h1>
-  <span class="perfil-tipo">${f.tipo} • ${f.region}</span>
+  <span class="perfil-tipo">${f.tipo} •  ${f.region}</span>
   <span class="perfil-num" style="left:381px">${f.disponibles}</span><span class="perfil-etq" style="left:374px">Disponibles</span>
   <span class="perfil-num" style="left:842px">${f.adoptados}</span><span class="perfil-etq" style="left:833px">Adoptados</span>
   <p class="perfil-desc">${f.descripcionLarga || f.descripcion}</p>
   <span class="perfil-raya"></span>
-  <a class="perfil-boton" style="left:96px;width:281px" href="${f.donar || '#'}"${f.donar ? ' target="_blank" rel="noopener"' : ' data-nada title="Pronto vas a poder donar desde aquí"'}>${CORAZON}Dona aquí${FLECHITA}</a>
-  ${f.instagram ? `<a class="perfil-boton" style="left:636px;width:550px" href="https://instagram.com/${f.instagram.replace(/^@/, '')}" target="_blank" rel="noopener">${ICONO_INSTA}${f.instagram}${FLECHITA}</a>` : ''}
+  <a class="perfil-boton" style="left:96px;width:281px" href="${f.donar || '#'}"${f.donar ? ' target="_blank" rel="noopener"' : ' data-nada title="Pronto vas a poder donar desde aquí"'}><img class="ico" src="Imagenes/PAGINA/Web/ico-donar.png" alt="">Dona aquí<img class="flecha" src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></a>
+  ${f.instagram ? `<a class="perfil-boton" style="left:636px;width:550px" href="https://instagram.com/${f.instagram.replace(/^@/, '')}" target="_blank" rel="noopener"><img class="ico" src="Imagenes/PAGINA/Web/ico-insta.png" alt="">${'@' + f.instagram.replace(/^@/, '').charAt(0).toUpperCase() + f.instagram.replace(/^@/, '').slice(1)}<img class="flecha" src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></a>` : ''}
 
   <section class="blanco perfil-panel" style="top:879px">
     <h2>Nuestros gatos en adopción</h2>

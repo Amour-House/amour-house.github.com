@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regístrate · Amour</title>
-<link rel="icon" href="Imagenes/AmourIcono.png">
+<link rel="icon" href="Imagenes/PAGINA/Web/icono-amour.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
@@ -15,11 +15,38 @@
 <!-- REGíSTRATE: el contenido lo arma js/cuentas-paginas.js (las cuentas se guardan solo en este navegador) -->
 <div class="lienzo" id="lienzo" style="height:721px">
   <div id="cabeza"></div>
-  <!-- gatos de los lados (sacados del PDF del Figma) -->
-  <img class="auth-deco" src="Imagenes/Portada/mancha-durazno.png" alt="" style="left:-80px;top:380px;width:300px" onerror="this.remove()">
-  <img class="auth-deco" src="Imagenes/PAGINA/Cuentas/registro-izq.png" alt="" style="left:-85px;top:94px;width:352px;height:523px;object-fit:contain">
-  <img class="auth-deco" src="Imagenes/Portada/mancha-verde.png" alt="" style="left:1060px;top:400px;width:300px" onerror="this.remove()">
-  <img class="auth-deco" src="Imagenes/PAGINA/Fundaciones/gato-izq.png" alt="" style="left:1000px;top:136px;width:435px;height:481px;object-fit:contain;transform:scaleX(-1)">
+  <!-- gatos y manchas de los lados: imágenes y formas exactas del PDF del Figma -->
+  <svg class="auth-manchas deco-p1" viewBox="0 0 1279 721" aria-hidden="true">
+    <path d="M239.6,512.1 C228.7,541.2 170.0,538.9 150.2,566.5 C127.8,597.9 122.2,612.0 78.3,612.0 C41.3,612.0 8.3,609.5 -12.2,586.7 C-32.7,563.9 -81.6,587.2 -102.6,534.6 C-113.0,508.8 -103.3,497.9 -91.1,457.7 C-79.0,417.6 -118.9,389.0 -66.7,369.1 C-14.4,349.3 -12.4,356.1 39.9,356.1 C92.1,356.1 151.9,332.5 185.5,344.3 C219.1,356.1 207.2,380.1 229.2,421.6 C251.1,463.2 250.5,483.0 239.6,512.1 Z" fill="var(--cafe-claro)"/>
+    <path d="M1355.0,520.0 C1355.0,581.9 1292.3,632.0 1215.0,632.0 C1137.7,632.0 1075.0,581.9 1075.0,520.0 C1075.0,458.1 1137.7,408.0 1215.0,408.0 C1292.3,408.0 1355.0,458.1 1355.0,520.0 Z" fill="var(--verde)"/>
+  </svg>
+  <img class="auth-deco deco-p1" src="Imagenes/PAGINA/Cuentas/registro-gato.png" alt="" style="left:-83px;top:94px;width:352px;height:523px">
+  <img class="auth-deco deco-p1" src="Imagenes/PAGINA/Fundaciones/gato-blanco-negro.png" alt="" style="left:1002px;top:136px;width:435px;height:481px">
+  <!-- paso 2: otros gatos y manchas (como en el Figma) -->
+  <svg class="auth-manchas deco-p2" viewBox="0 0 1279 721" aria-hidden="true">
+    <path d="M192.0,585.5 C193.4,663.7 156.9,639.9 125.0,690.7 C93.2,741.5 87.4,753.6 19.0,755.9 C-49.4,758.1 -63.5,733.4 -79.5,713.2 C-95.4,693.0 -153.3,678.0 -155.8,631.7 C-158.4,585.5 -133.7,578.6 -124.3,543.1 C-114.9,507.6 -134.5,478.9 -93.9,461.3 C-53.4,443.8 -36.0,461.3 4.5,461.3 C45.0,461.3 91.4,440.5 117.4,450.9 C143.5,461.3 142.4,469.5 159.4,506.3 C176.4,543.1 192.0,558.1 192.0,585.5 Z" fill="var(--verde)"/>
+    <path d="M1021.0,514.5 C1019.6,580.7 1056.1,560.6 1088.0,603.7 C1119.8,646.7 1125.6,656.9 1194.0,658.9 C1262.4,660.8 1276.5,639.8 1292.5,622.7 C1308.4,605.6 1366.3,592.9 1368.8,553.7 C1371.4,514.5 1346.7,508.7 1337.3,478.6 C1327.9,448.5 1347.5,424.2 1306.9,409.3 C1266.4,394.4 1249.0,409.3 1208.5,409.3 C1168.0,409.3 1121.6,391.6 1095.6,400.5 C1069.5,409.3 1070.6,416.2 1053.6,447.4 C1036.6,478.6 1021.0,491.3 1021.0,514.5 Z" fill="var(--cafe-claro)"/>
+    <!-- la manchita chica de al lado (como en el Figma) -->
+    <path d="M1079.2,637.4 C1071.3,648.9 1033.5,615.9 1041.0,604.9 C1050.3,591.2 1058.5,603.8 1069.0,614.7 C1075.7,621.6 1087.0,626.0 1079.2,637.4 Z" fill="var(--cafe-claro)" stroke="var(--cafe-claro)" stroke-width="5" stroke-linejoin="round"/>
+  </svg>
+  <img class="auth-deco deco-p2" src="Imagenes/PAGINA/Cuentas/registro-gato-2.png" alt="" style="left:-110px;top:101px;width:350px;height:593px">
+  <img class="auth-deco deco-p2" src="Imagenes/PAGINA/Fundaciones/gato-der.png" alt="" style="left:899px;top:102px;width:419px;height:476px">
+  <!-- pantalla final ("¡Gracias por registrarte!"): otros gatos y manchas (como en el Figma) -->
+  <svg class="auth-manchas deco-p3" viewBox="0 0 1279 721" aria-hidden="true">
+    <path d="M228.0,479.5 C229.4,545.7 192.9,525.6 161.0,568.7 C129.2,611.7 123.4,621.9 55.0,623.9 C-13.4,625.8 -27.5,604.8 -43.5,587.7 C-59.4,570.6 -117.3,557.9 -119.8,518.7 C-122.4,479.5 -97.7,473.7 -88.3,443.6 C-78.9,413.5 -98.5,389.2 -57.9,374.3 C-17.4,359.4 -0.0,374.3 40.5,374.3 C81.0,374.3 127.4,356.6 153.4,365.5 C179.5,374.3 178.4,381.2 195.4,412.4 C212.4,443.6 228.0,456.3 228.0,479.5 Z" fill="var(--cafe-claro)"/>
+    <path d="M1039.0,469.2 C1037.9,525.0 1066.1,508.1 1090.6,544.4 C1115.1,580.7 1119.6,589.3 1172.2,590.9 C1224.9,592.5 1235.8,574.8 1248.1,560.4 C1260.3,546.0 1304.9,535.3 1306.9,502.2 C1308.8,469.2 1289.9,464.3 1282.6,438.9 C1275.4,413.6 1290.4,393.1 1259.2,380.5 C1228.0,368.0 1214.6,380.5 1183.4,380.5 C1152.2,380.5 1116.5,365.6 1096.4,373.1 C1076.4,380.5 1077.2,386.3 1064.1,412.6 C1051.0,438.9 1039.0,449.6 1039.0,469.2 Z" fill="var(--verde)"/>
+    <path d="M1078.2,578.9 C1071.3,582.3 1057.3,579.4 1050.2,570.6 C1042.1,560.6 1039.5,543.6 1046.5,537.6 C1053.5,531.6 1058.2,548.1 1066.6,556.0 C1075.0,564.0 1090.2,573.1 1078.2,578.9 Z" fill="var(--verde)" stroke="var(--verde)" stroke-width="5" stroke-linejoin="round"/>
+  </svg>
+  <img class="auth-deco deco-p3" src="Imagenes/PAGINA/Cuentas/gracias-gato-izq.png" alt="" style="left:-68px;top:227px;width:320px;height:370px">
+  <img class="auth-deco deco-p3" src="Imagenes/PAGINA/Cuentas/gracias-gato-der.png" alt="" style="left:991px;top:52px;width:445px;height:521px">
+  <!-- registro de fundación: otros gatos y manchas (como en el Figma) -->
+  <svg class="auth-manchas deco-pf" viewBox="0 0 1279 721" aria-hidden="true">
+    <path d="M-131.0,648.0 C-132.4,726.0 -95.9,702.3 -64.0,752.9 C-32.2,803.6 -26.4,815.6 42.0,817.9 C110.4,820.1 124.5,795.4 140.5,775.3 C156.4,755.2 214.3,740.2 216.8,694.1 C219.4,648.0 194.7,641.2 185.3,605.8 C175.9,570.4 195.5,541.8 154.9,524.3 C114.4,506.8 97.0,524.3 56.5,524.3 C16.0,524.3 -30.4,503.5 -56.4,513.9 C-82.5,524.3 -81.4,532.4 -98.4,569.1 C-115.4,605.8 -131.0,620.7 -131.0,648.0 Z" fill="var(--verde)"/>
+    <path d="M1346.0,920.0 C1346.0,981.9 1283.3,1032.0 1206.0,1032.0 C1128.7,1032.0 1066.0,981.9 1066.0,920.0 C1066.0,858.1 1128.7,808.0 1206.0,808.0 C1283.3,808.0 1346.0,858.1 1346.0,920.0 Z" fill="var(--cafe-claro)"/>
+    <path d="M1095.2,1021.4 C1087.3,1032.9 1049.5,999.9 1057.0,988.9 C1066.3,975.2 1074.5,987.8 1085.0,998.7 C1091.7,1005.6 1103.0,1010.0 1095.2,1021.4 Z" fill="var(--cafe-claro)" stroke="var(--cafe-claro)" stroke-width="5" stroke-linejoin="round"/>
+  </svg>
+  <img class="auth-deco deco-pf" src="Imagenes/PAGINA/Cuentas/fundacion-gato.png" alt="" style="left:-160px;top:137px;width:460px;height:690px">
+  <img class="auth-deco deco-pf" src="Imagenes/PAGINA/Cuentas/gracias-gato-der.png" alt="" style="left:994px;top:477px;width:445px;height:521px">
   <section class="auth" id="auth"></section>
 </div>
 
