@@ -120,3 +120,17 @@ img{display:block}
 .ir-catio img{width:34px;height:34px}
 @media (max-width:760px){ .ir-catio{right:16px;bottom:16px;font-size:16px;padding:11px 18px} .ir-catio img{width:26px;height:26px} }
 .historia .foto.falta{background:#7a3a1c;display:flex;align-items:center;justify-content:center;color:var(--cafe-claro);font-weight:700;font-size:13px}
+
+/* ── CARRUSELES de Mitos y Final Feliz ── */
+.carril{position:absolute;inset:0;pointer-events:none}
+.carril > *{pointer-events:auto}
+.pista{position:absolute;inset:0;pointer-events:none;clip-path:inset(-80px 54px -30px 54px)}
+.pista > *{pointer-events:auto;left:0}
+#final-feliz .pista{clip-path:inset(-20px 52px -30px 52px)}
+.flecha-carrusel{z-index:3;transition:transform .15s}
+.flecha-carrusel:hover{transform:scale(1.15)}
+.puntos{left:50% !important;transform:translateX(-50%)}
+.puntos button{width:8px;height:8px;border-radius:50%;background:var(--cafe);opacity:.35;padding:0;transition:opacity .2s, transform .2s}
+.puntos button.activo{opacity:1;transform:scale(1.25)}
+#mitos .puntos button{background:#fff;opacity:.55}
+#mitos .puntos button.activo{opacity:1}

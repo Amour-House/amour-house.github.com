@@ -142,7 +142,7 @@ function ponerSesion(){
   if(yo){
     const nombre = (yo.nombre || 'Mi cuenta').split(' ')[0];
     caja.className = 'perfil';
-    caja.innerHTML = `<button class="perfil-btn" aria-haspopup="true">${nombre} <img src="Imagenes/Portada/usuario.png" alt=""></button>
+    caja.innerHTML = `<button class="perfil-btn" aria-haspopup="true">${nombre} <svg class="foto-usuario" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="clipUsuario"><circle cx="50" cy="50" r="50"/></clipPath></defs><circle cx="50" cy="50" r="50" fill="#86ba26"/><g clip-path="url(#clipUsuario)" fill="none" stroke="#531c04" stroke-width="5"><circle cx="50" cy="33" r="16"/><path d="M18 104 V88 C18 71 33 61 50 61 C67 61 82 71 82 88 V104"/></g></svg></button>
       <div class="menu-sesion" hidden><span>${yo.correo}</span>
         <button id="cerrarSesion">Cerrar sesión</button></div>`;
     cab.classList.remove('sin-sesion');

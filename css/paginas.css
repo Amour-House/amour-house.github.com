@@ -621,3 +621,9 @@ html.dalt-tritanopia body{background:#351804}
 .botones-sesion{left:922px}
 .encabezado.sin-sesion nav{transform:translateX(-192px)}
 .encabezado:not(.sin-sesion) nav{transform:translateX(-60px)}
+/* foto de perfil y botón de accesibilidad: mismo tamaño y misma altura (los dos en una caja de 44px que parte en top:28px) */
+.encabezado .perfil{top:28px;height:44px;display:flex;align-items:center}
+.encabezado .perfil-btn{display:flex;align-items:center;gap:13px;height:44px;padding:0;margin:0;line-height:1}
+.encabezado .perfil .foto-usuario{width:44px;height:44px;display:block;flex:none}
+.acces-web{top:28px;height:44px}
+.btn-acces{width:44px;height:44px;padding:0;margin:0;display:grid}

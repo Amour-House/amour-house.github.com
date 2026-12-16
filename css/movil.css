@@ -58,7 +58,6 @@ html.movil .lienzo > .panel{margin:24px 12px 0;padding:26px 16px 28px;border-rad
 html.movil .panel .titulo{font-size:30px}
 html.movil .panel .bajada{margin-top:6px;font-size:15px;line-height:20px}
 html.movil .panel .ver-mas{margin:24px auto 0;width:130px !important;height:45px}
-html.movil .flecha-carrusel, html.movil .puntos{display:none}
 
 /* Adopciones: dos gatos por fila */
 html.movil .grilla{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
@@ -72,8 +71,6 @@ html.movil .gato .genero{width:16px;height:17px}
 html.movil .gato .region{left:9px;top:30px;font-size:13px}
 
 /* Mitos: las 3 tarjetas una debajo de otra */
-html.movil #mitos .mito{position:relative;left:auto !important;top:auto;width:100%;max-width:329px;margin:56px auto 0}
-html.movil #mitos .mito:first-of-type{margin-top:46px}
 
 /* Nosotros: la gatita con su mancha arriba y el texto abajo */
 html.movil #nosotros{display:grid;justify-items:center;padding:40px 20px 0}
@@ -83,8 +80,6 @@ html.movil #nosotros .titulo{grid-area:2/1;justify-self:start;margin-top:26px;fo
 html.movil #nosotros .texto{position:static;grid-area:3/1;width:auto;margin-top:10px;font-size:16px;line-height:23px}
 
 /* Final feliz: las historias se deslizan de lado */
-html.movil #historias{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -16px 0;padding:0 16px 6px;-webkit-overflow-scrolling:touch}
-html.movil .historia{position:relative;left:auto !important;top:auto;flex:none;scroll-snap-align:start}
 
 /* Pie de página */
 html.movil .pie{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 20px 10px;text-align:center}
@@ -259,3 +254,19 @@ html.movil .red-social .red-flecha{left:auto;right:8px}
 html.movil .red-menu{right:0}
 html.movil .auth.paso1 .acciones{margin-top:18px !important}
 html.movil .mito-grande .cuerpo p{margin-bottom:10px}
+
+/* ── CARRUSELES de Mitos y Final Feliz en celular: una tarjeta a la vez ── */
+html.movil .carril{position:relative;margin:0 -16px;height:200px}
+html.movil #final-feliz .carril{height:290px;margin-top:20px}
+html.movil .pista{position:absolute;inset:0;overflow:hidden}
+html.movil #mitos .mito{position:absolute;left:0 !important;top:48px;margin:0}
+html.movil .historia{position:absolute;left:0 !important;top:10px}
+html.movil .flecha-carrusel{display:flex;position:absolute !important;left:2px !important;top:calc(50% + 10px) !important;transform:translateY(-50%);z-index:3;width:30px;height:44px}
+html.movil .flecha-carrusel:last-child{left:auto !important;right:2px}
+html.movil #final-feliz .flecha-carrusel{top:calc(50% - 30px) !important}
+html.movil .panel .puntos{position:static !important;display:flex;justify-content:center;margin-top:14px}
+html.movil .pista, html.movil #final-feliz .pista{clip-path:none}
+html.movil .panel .puntos{transform:none !important;left:auto !important}
+html.movil .puntos button{width:9px;height:9px}
+html.movil .flecha-carrusel{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(83,28,4,.25);color:var(--cafe)}
+html.movil .flecha-carrusel svg{width:20px !important;height:20px !important}
