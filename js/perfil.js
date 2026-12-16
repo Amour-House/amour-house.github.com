@@ -26,6 +26,7 @@ document.getElementById('perfil').innerHTML = `
   <span class="perfil-raya"></span>
   <a class="perfil-boton" style="left:96px;width:281px" href="${f.donar || '#'}"${f.donar ? ' target="_blank" rel="noopener"' : ' data-nada title="Pronto vas a poder donar desde aquí"'}><img class="ico" src="Imagenes/PAGINA/Web/ico-donar.png" alt="">Dona aquí<img class="flecha" src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></a>
   ${f.instagram ? `<a class="perfil-boton" style="left:636px;width:550px" href="https://instagram.com/${f.instagram.replace(/^@/, '')}" target="_blank" rel="noopener"><img class="ico" src="Imagenes/PAGINA/Web/ico-insta.png" alt="">${'@' + f.instagram.replace(/^@/, '').charAt(0).toUpperCase() + f.instagram.replace(/^@/, '').slice(1)}<img class="flecha" src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></a>` : ''}
+  ${!f.instagram && f.facebook ? `<a class="perfil-boton" style="left:636px;width:550px" href="https://facebook.com/${encodeURIComponent(f.facebook.replace(/^@/, ''))}" target="_blank" rel="noopener"><img class="ico" src="Imagenes/PAGINA/Web/ico-facebook.png" alt="">${f.facebook.replace(/^@/, '')}<img class="flecha" src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></a>` : ''}
 
   <section class="blanco perfil-panel" style="top:879px">
     <h2>Nuestros gatos en adopción</h2>

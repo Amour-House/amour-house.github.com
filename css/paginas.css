@@ -329,7 +329,7 @@ a.fundacion:hover, a.fundacion:focus-visible{transform:translateY(-10px);box-sha
 /* en "Bienvenid@ de vuelta a AMOUR" el título y el logo van en la misma línea */
 body[data-pagina="login"] .auth{padding-left:35px;padding-right:35px}
 body[data-pagina="login"] .auth .cabeza-auth{flex-wrap:nowrap;justify-content:flex-start}
-body[data-pagina="login"] .auth .cabeza-auth img{height:46px}
+body[data-pagina="login"] .auth .cabeza-auth img{height:auto}
 /* íconos de la ficha del gato (imágenes del Figma) */
 .dato .ico-img{flex:none;width:53px;height:53px;object-fit:contain}
 .dato .ico-img.no{filter:hue-rotate(-90deg) saturate(.7)}
@@ -511,7 +511,12 @@ body[data-paso="f"] .deco-pf{display:block}
 .auth.fund .tipo-perfil button{height:45px;padding:0;border-radius:15px;background:var(--verde);color:var(--cafe);font-weight:600;font-size:16px;opacity:1}
 .auth.fund .tipo-perfil button[data-t="Rescatista"]{width:113px}
 .auth.fund .tipo-perfil button[data-t="Fundación"]{width:118px}
-.auth.fund .tipo-perfil button.sel{box-shadow:inset 0 0 0 2px var(--cafe)}
+/* tipo de perfil: el elegido queda verde relleno con un ✓; el otro queda solo con borde verde */
+.auth.fund .tipo-perfil button{transition:background .15s, color .15s, transform .15s}
+.auth.fund .tipo-perfil button:not(.sel){background:transparent;color:var(--verde);box-shadow:inset 0 0 0 2px var(--verde)}
+.auth.fund .tipo-perfil button:not(.sel):hover{background:rgba(134,186,38,.15)}
+.auth.fund .tipo-perfil button.sel{box-shadow:0 0 0 3px rgba(134,186,38,.35);transform:scale(1.04)}
+.auth.fund .tipo-perfil button.sel::before{content:'✓ ';font-weight:800}
 .auth.fund .acepto{position:absolute;left:66px;top:724px;margin:0;gap:12px;font-weight:500;font-size:12px;line-height:18px}
 .auth.fund .acepto input{-webkit-appearance:none;appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;margin:0;cursor:pointer;display:grid;place-items:center}
 .auth.fund .acepto input:checked::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--verde)}
@@ -522,3 +527,77 @@ body[data-paso="f"] .deco-pf{display:block}
 .auth.fund .chico{margin-top:20px;font-size:12px;line-height:16px}
 .auth.fund .chico a{font-weight:500}
 .auth.fund #volverPaso{display:none}
+.ir-catio img{object-fit:contain}
+
+/* red social: flechita que cambia entre Instagram y Facebook */
+.red-social .red-flecha{position:absolute;left:236px;top:8px;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.red-social .red-flecha img{width:21px;height:21px;transition:transform .2s}
+.red-social .red-flecha[aria-expanded="true"] img{transform:rotate(180deg)}
+.red-social .red-flecha:hover{background:rgba(83,28,4,.08)}
+.red-menu{position:absolute;right:0;top:52px;z-index:10;display:flex;flex-direction:column;min-width:170px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s, transform .15s, visibility .15s}
+.red-menu.abierto{opacity:1;visibility:visible;transform:none}
+.red-menu button{display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--cafe);font:600 15px 'Host Grotesk',sans-serif;cursor:pointer;text-align:left}
+.red-menu button img{width:26px;height:26px}
+.red-menu button:hover{background:var(--cafe-claro)}
+.red-menu button.sel{background:rgba(134,186,38,.25)}
+
+/* ── PORTADA, inicio: medidas exactas del Figma ── */
+.hero-adornos{position:absolute;left:0;top:0;width:1279px;height:760px;overflow:visible;pointer-events:none}
+.hero h1{left:411px;top:171px;width:auto;font-weight:600;font-size:48px;line-height:64px}
+.hero p{left:420px;top:331px;width:auto;font-size:16px;line-height:21px}
+.hero .boton-verde{left:530px;top:456px;width:217px;height:59px;border-radius:17px;font-weight:600;font-size:24px}
+/* formulario: filas de alto fijo como en el Figma (cada campo a 104px del anterior);
+   si la pregunta ocupa 2 líneas, crece hacia arriba y el campo queda siempre en su lugar */
+.campos{grid-auto-rows:81px;align-items:stretch}
+.campo{justify-content:flex-end;height:81px}
+.form-seccion{width:250px;line-height:32px}
+.campo > *{flex-shrink:0}
+.campo .etq-campo{width:300px}
+.campo .etq-campo.cortes{white-space:nowrap}
+.form-seguir{width:auto;min-width:139px;padding:0 20px;white-space:nowrap}
+
+/* ── TRANSICIONES ENTRE PÁGINAS ──
+   Al entrar, el contenido aparece suave subiendo un poquito; al salir, se desvanece.
+   El encabezado se queda quieto para que se sienta como una sola página.
+   (Se usa "translate" y no "transform" para no pisar los transform que ya tienen algunos elementos.) */
+@keyframes pagina-entra{from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
+@keyframes pagina-sale{from{opacity:1;translate:none}to{opacity:0;translate:0 -10px}}
+.lienzo > *:not(.encabezado), .ir-catio{animation:pagina-entra .45s cubic-bezier(.2,.7,.3,1) both}
+.lienzo > *:nth-child(3){animation-delay:.05s}
+.lienzo > *:nth-child(4){animation-delay:.1s}
+.lienzo > *:nth-child(n+5){animation-delay:.15s}
+html.saliendo .lienzo > *:not(.encabezado), html.saliendo .ir-catio{animation:pagina-sale .22s ease both}
+@media (prefers-reduced-motion: reduce){
+  .lienzo > *, .ir-catio{animation:none !important;transition:none !important}
+}
+/* logo AMOUR de Iniciar sesión / Regístrate: siempre con su forma original (sin estirarse) */
+body .auth .cabeza-auth img{height:auto;object-fit:contain}
+
+/* ── ACCESIBILIDAD en la web (menú de tu nombre) ──
+   el filtro va en cada parte de la página y no en <html>: algunos navegadores de PC lo ignoran ahí */
+html.dalt-protanopia body > :not(svg):not(script){filter:url(#f-protanopia)}
+html.dalt-deuteranopia body > :not(svg):not(script){filter:url(#f-deuteranopia)}
+html.dalt-tritanopia body > :not(svg):not(script){filter:url(#f-tritanopia)}
+.menu-sesion{min-width:240px}
+.menu-acces{border-top:1px solid rgba(83,28,4,.25);border-bottom:1px solid rgba(83,28,4,.25);padding:10px 0 12px;display:flex;flex-direction:column;gap:10px}
+.menu-acces-titulo{font-weight:700;font-size:15px}
+.menu-acces .acc-fila{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px}
+.menu-sesion .menu-acces .acc-fila span{opacity:1;font-weight:600;font-size:13px}
+.menu-acces select{width:100%;font:600 14px 'Host Grotesk',sans-serif;color:var(--cafe);background:#fff;border:2px solid var(--cafe);border-radius:10px;padding:6px 8px;cursor:pointer}
+.menu-acces .acc-letra{display:flex;align-items:center;gap:10px}
+.menu-sesion .menu-acces .acc-letra button{align-self:auto;min-width:40px;padding:6px 10px;font-size:15px}
+.menu-sesion .menu-acces .acc-letra button:disabled{opacity:.35;cursor:default}
+.menu-acces .acc-letra b{min-width:44px;text-align:center;font-size:14px}
+/* el fondo café de la página (body) no pasa por el filtro: se pinta del mismo color que da el filtro, para que no se noten cortes */
+html.dalt-protanopia body{background:#533523}
+html.dalt-deuteranopia body{background:#532218}
+html.dalt-tritanopia body{background:#351804}
+
+/* Iniciar sesión / Regístrate con la sesión ya iniciada */
+.auth.fin .acciones.ya-dentro{flex-direction:row;justify-content:center;gap:18px}
+.auth .boton-cafe{height:45px;padding:0 22px;border-radius:15px;border:2px solid var(--verde);color:var(--verde);font-weight:600;font-size:16px;cursor:pointer;transition:background .15s}
+.auth .boton-cafe:hover{background:rgba(134,186,38,.15)}
+/* botón "Ir al catio" un poco más arriba */
+.ir-catio{bottom:60px}
+@media (max-width:760px){ .ir-catio{bottom:40px} }

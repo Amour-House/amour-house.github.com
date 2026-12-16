@@ -30,7 +30,7 @@ function marcar(ids, msg){
 /* ── INICIO DE SESIÓN ── */
 function pintarLogin(){
   caja.innerHTML = `
-    <div class="cabeza-auth"><h1>Bienvenid@ de vuelta a</h1><img src="Imagenes/Portada/logo-amour.png" alt="Amour"></div>
+    <div class="cabeza-auth"><h1>Bienvenid@ de vuelta a</h1><img src="Imagenes/PAGINA/Web/logo-amour-verde.png" alt="Amour"></div>
     <div class="campos-auth uno">
       ${campo('correo', 'Email', 'email', 'P.bornsg@ejemplo.com')}
       ${campo('clave', 'Contraseña', 'password', 'Tu contraseña')}
@@ -47,7 +47,7 @@ function pintarLogin(){
     if(c.trim().toLowerCase() === 'admin1' && k === '123'){ location.href = 'editor-escenario.html'; return; }
     if(!marcar([!correoOk(c) && 'correo', !k && 'clave'].filter(Boolean), !c || !k ? 'Completa tu email y contraseña.' : 'Revisa el email.')) return;
     if(!(await Cuentas.comprobar(c, k))) return marcar(['correo', 'clave'], 'El email o la contraseña no coinciden.');
-    Cuentas.entrar(c); location.href = volver;
+    Cuentas.entrar(c); irA(volver);
   };
   document.getElementById('entrar').onclick = entrar;
   caja.querySelectorAll('input').forEach(i => i.onkeydown = e => { if(e.key === 'Enter') entrar(); });
@@ -56,7 +56,7 @@ function pintarLogin(){
 /* ── REGISTRO ── */
 let tipoPerfil = 'Rescatista';
 function pintarRegistro(paso){
-  const cab = `<div class="cabeza-auth"><h1>Regístrate</h1><img src="Imagenes/Portada/logo-amour.png" alt="Amour"></div>`;
+  const cab = `<div class="cabeza-auth"><h1>Regístrate</h1><img src="Imagenes/PAGINA/Web/logo-amour-verde.png" alt="Amour"></div>`;
   // paso 1 y paso 2 (adoptar) van con las medidas exactas del Figma; cada uno tiene sus gatos de los lados
   caja.classList.toggle('paso1', paso === 'elegir');
   caja.classList.toggle('paso2', paso === 'adoptar');
@@ -94,7 +94,13 @@ function pintarRegistro(paso){
         ${campo('numero', 'Número', 'tel', '+56 9 111 111 11')}` : ''}
       ${campo('clave', 'Contraseña', 'password', '•••••••••••••')}
       ${campo('clave2', 'Confirmar Contraseña', 'password', '•••••••••••••')}
-      ${fund ? `<label class="campo" data-id="red"><span>Red social</span><span class="con-icono"><input id="red" placeholder="@AmorGatuno"><img class="ico-insta" src="Imagenes/PAGINA/Web/ico-insta.png" alt=""><img class="ico-abajo" src="Imagenes/PAGINA/Web/ico-flecha-abajo.png" alt=""></span></label>` : ''}
+      ${fund ? `<div class="campo" data-id="red"><label for="red">Red social</label><span class="con-icono red-social">
+          <input id="red" placeholder="@AmorGatuno"><img class="ico-insta" id="redIco" src="Imagenes/PAGINA/Web/ico-insta.png" alt="Instagram">
+          <button type="button" class="red-flecha" id="redFlecha" aria-label="Cambiar red social" aria-expanded="false"><img src="Imagenes/PAGINA/Web/ico-flecha-abajo.png" alt=""></button>
+          <div class="red-menu" id="redMenu">
+            <button type="button" data-red="instagram" class="sel"><img src="Imagenes/PAGINA/Web/ico-insta.png" alt="">Instagram</button>
+            <button type="button" data-red="facebook"><img src="Imagenes/PAGINA/Web/ico-facebook.png" alt="">Facebook</button>
+          </div></span></div>` : ''}
     </div>
     <label class="acepto"><input type="checkbox" id="acepto"> Acepto los términos y condiciones.</label>
     <div class="acciones">
@@ -103,6 +109,25 @@ function pintarRegistro(paso){
       ${fund ? `<p class="chico">${ya}</p>` : googleYa(ya)}
       <a class="chico" href="#" id="volverPaso">← Volver al paso 1</a>
     </div>`;
+  // red social: la flechita abre un menú para elegir entre Instagram y Facebook
+  let redTipo = 'instagram';
+  if(fund){
+    const flecha = document.getElementById('redFlecha'), menu = document.getElementById('redMenu');
+    const abrirMenu = si => { menu.classList.toggle('abierto', si); flecha.setAttribute('aria-expanded', si); };
+    flecha.onclick = e => { e.stopPropagation(); abrirMenu(!menu.classList.contains('abierto')); };
+    menu.querySelectorAll('[data-red]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      redTipo = b.dataset.red;
+      menu.querySelectorAll('[data-red]').forEach(x => x.classList.toggle('sel', x === b));
+      const ico = document.getElementById('redIco');
+      ico.src = `Imagenes/PAGINA/Web/ico-${redTipo === 'facebook' ? 'facebook' : 'insta'}.png`;
+      ico.alt = redTipo === 'facebook' ? 'Facebook' : 'Instagram';
+      document.getElementById('red').placeholder = redTipo === 'facebook' ? 'AmorGatuno' : '@AmorGatuno';
+      abrirMenu(false);
+      document.getElementById('red').focus();
+    });
+    document.addEventListener('click', () => abrirMenu(false));
+  }
   const tipos = caja.querySelectorAll('[data-t]');
   const marcarTipo = () => tipos.forEach(b => b.classList.toggle('sel', b.dataset.t === tipoPerfil));
   tipos.forEach(b => b.onclick = () => { tipoPerfil = b.dataset.t; marcarTipo(); }); marcarTipo();
@@ -123,7 +148,7 @@ function pintarRegistro(paso){
       malos.length ? 'Completa los campos marcados en rojo.' : '';
     if(!marcar(malos, msg)) return;
     const datos = { tipo: fund ? 'fundacion' : 'adoptante', nombre:val('nombre'), correo:val('correo') };
-    if(fund) Object.assign(datos, { fundacion:val('fundacion'), tipoPerfil, region:val('region').replace('Región Metropolitana', 'Santiago'), numero:val('numero'), red:val('red') });
+    if(fund) Object.assign(datos, { fundacion:val('fundacion'), tipoPerfil, region:val('region').replace('Región Metropolitana', 'Santiago'), numero:val('numero'), red:val('red'), redTipo });
     if(!(await Cuentas.crear(datos, val('clave')))) return marcar(['correo'], 'Ya hay una cuenta con ese correo. Inicia sesión.');
     Cuentas.entrar(datos.correo); ponerSesion();
     pintarRegistro(fund ? 'gracias-fundacion' : 'gracias-adoptar');
@@ -132,7 +157,26 @@ function pintarRegistro(paso){
   caja.querySelectorAll('input, select').forEach(el => el.addEventListener('input', () => el.closest('.campo')?.classList.remove('malo')));
 }
 
-if(PAGINA === 'login') pintarLogin(); else pintarRegistro('elegir');
+/* ── YA TIENES SESIÓN ──
+   Si entras a Iniciar sesión o Regístrate con la sesión ya iniciada, en vez del formulario
+   aparece un saludo con tu cuenta, para ir al inicio o cerrar sesión. */
+function pintarYaDentro(yo){
+  caja.classList.remove('login', 'paso1', 'paso2', 'fund');
+  caja.classList.add('fin');
+  document.body.dataset.paso = '3';
+  const nombre = (yo.nombre || '').split(' ')[0] || 'de nuevo';
+  caja.innerHTML = `<div class="cabeza-auth"><h1>Mi cuenta</h1><img src="Imagenes/PAGINA/Web/logo-amour-verde.png" alt="Amour"></div>
+    <div class="gracias">
+      <h2>¡Hola, ${nombre}!</h2>
+      <p>Ya iniciaste sesión con ${yo.correo}.</p>
+      <div class="acciones ya-dentro"><a class="boton-verde" href="index.html">Ir al inicio <img class="flecha" src="Imagenes/PAGINA/Web/ico-flecha.png" alt=""></a>
+        <button class="boton-cafe" id="salirYa">Cerrar sesión</button></div></div>`;
+  document.getElementById('salirYa').onclick = () => { Cuentas.salir(); location.reload(); };
+}
+
+const yaDentro = Cuentas.sesion();
+if(yaDentro) pintarYaDentro(yaDentro);
+else if(PAGINA === 'login') pintarLogin(); else pintarRegistro('elegir');
 // el lienzo crece si el cuadro es más alto (paso 2)
 new ResizeObserver(() => {
   const l = document.getElementById('lienzo');

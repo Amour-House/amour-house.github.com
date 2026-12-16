@@ -11,6 +11,7 @@ const REGIONES = ['Arica y Parinacota', 'Tarapacá', 'Antofagasta', 'Atacama', '
   "O'Higgins", 'Maule', 'Ñuble', 'Biobío', 'La Araucanía', 'Los Ríos', 'Los Lagos', 'Aysén', 'Magallanes'];
 const SI_NO = ['Sí', 'No'];
 
+/* En las preguntas, "|" marca dónde se corta la línea (como en el Figma). */
 const PASOS = [
   { titulo:'Datos personales', campos:[
     { id:'nombre',  label:'Nombre y Apellido', tipo:'texto',    ph:'Paulo Porncheuer' },
@@ -31,11 +32,11 @@ const PASOS = [
   ]},
   { titulo:'Experiencia y compromiso', campos:[
     { id:'antes',      label:'¿Has tenido gatos anteriormente?', tipo:'opciones', opciones:SI_NO },
-    { id:'porque',     label:'¿Por qué te gustaría adoptar un gato adulto o senior?', tipo:'texto', ph:'Cuéntanos un poco' },
-    { id:'solo',       label:'¿Cuánto tiempo pasará el gato solo en casa?', tipo:'opciones',
+    { id:'porque',     label:'¿Por qué te gustaría adoptar un|gato adulto o senior?', tipo:'texto', ph:'Cuéntanos un poco' },
+    { id:'solo',       label:'¿Cuánto tiempo pasará el gato|solo en casa?', tipo:'opciones',
       opciones:['Menos de 4 horas al día', 'Entre 4 y 8 horas al día', 'Más de 8 horas al día'] },
-    { id:'veterinario',label:'¿Estás dispuest@ a cubrir sus necesidades veterinarias toda su vida?', tipo:'opciones', opciones:SI_NO },
-    { id:'adaptacion', label:'¿Qué harías si el gato necesita un período de adaptación?', tipo:'texto', ph:'Ej: darle su espacio y tiempo' },
+    { id:'veterinario',label:'¿Estás dispuest@ a cubrir sus|necesidades veterinarias toda su vida?', tipo:'opciones', opciones:SI_NO },
+    { id:'adaptacion', label:'¿Qué harías si el gato necesita un|período de adaptación?', tipo:'texto', ph:'Ej: darle su espacio y tiempo' },
   ]},
   { titulo:'Seguimiento postadopción', info:true },
 ];
@@ -62,13 +63,23 @@ function htmlCampo(c){
   } else {
     const tipo = { correo:'email', telefono:'tel', numero:'number' }[c.tipo] || 'text';
     control = `<input id="c_${c.id}" type="${tipo}" value="${esc(v)}" placeholder="${esc(c.ph || '')}"${c.min ? ` min="${c.min}"` : ''}${c.max ? ` max="${c.max}"` : ''}>`;
-    if(c.icono === 'insta') control = `<span class="con-icono">${control}<img class="ico-insta" src="Imagenes/PAGINA/Web/ico-insta.png" alt=""><img class="ico-abajo" src="Imagenes/PAGINA/Web/ico-flecha-abajo.png" alt=""></span>`;
+    // red social: la flechita abre un menú para elegir entre Instagram y Facebook (igual que en el registro)
+    if(c.icono === 'insta'){
+      const fb = RESPUESTAS_ADOPCION.redTipo === 'facebook';
+      if(fb) control = control.replace('placeholder="@AmorGatuno"', 'placeholder="AmorGatuno"');
+      control = `<span class="con-icono red-social">${control}<img class="ico-insta" id="redIco" src="Imagenes/PAGINA/Web/ico-${fb ? 'facebook' : 'insta'}.png" alt="${fb ? 'Facebook' : 'Instagram'}">
+        <button type="button" class="red-flecha" id="redFlecha" aria-label="Cambiar red social" aria-expanded="false"><img src="Imagenes/PAGINA/Web/ico-flecha-abajo.png" alt=""></button>
+        <div class="red-menu" id="redMenu">
+          <button type="button" data-red="instagram"${fb ? '' : ' class="sel"'}><img src="Imagenes/PAGINA/Web/ico-insta.png" alt="">Instagram</button>
+          <button type="button" data-red="facebook"${fb ? ' class="sel"' : ''}><img src="Imagenes/PAGINA/Web/ico-facebook.png" alt="">Facebook</button>
+        </div></span>`;
+    }
   }
   if(c.tipo === 'opciones') control = `<span class="con-icono">${control}<img class="ico-abajo grande" src="Imagenes/PAGINA/Web/ico-flecha-abajo.png" alt=""></span>`;
   // el "?" muestra la ayuda al pasar el mouse o al tocarlo (en celular)
   const ayuda = c.ayuda ? `<span class="ayuda-btn${c.ayudaDer ? ' der' : ''}" tabindex="0" role="button" aria-label="${esc(c.ayuda)}"><img src="Imagenes/PAGINA/Web/ico-ayuda.png" alt=""><span class="ayuda-globo">${esc(c.ayuda)}</span></span>` : '';
   return `<div class="campo${c.corto ? ' corto' : ''}" data-id="${c.id}">
-    <label class="etq-campo" for="c_${c.id}">${esc(c.label)}${ayuda}</label>${control}</div>`;
+    <label class="etq-campo${c.label.includes('|') ? ' cortes' : ''}" for="c_${c.id}">${esc(c.label).replace(/\|/g, '<br>')}${ayuda}</label>${control}</div>`;
 }
 
 function pasosHtml(){
@@ -79,6 +90,8 @@ function pasosHtml(){
   });
   return `<div class="pasos">${h}</div>`;
 }
+
+document.addEventListener('click', () => { const m = document.getElementById('redMenu'); if(m){ m.classList.remove('abierto'); const f = document.getElementById('redFlecha'); if(f) f.setAttribute('aria-expanded', false); } });
 
 function pintar(){
   const panel = document.getElementById('formPanel');
@@ -105,8 +118,23 @@ function pintar(){
     <div class="form-foto"><img src="${gato.foto}" alt="${esc(gato.nombre)}" onerror="sinFoto(this)" data-falta="Foto de ${esc(gato.nombre)} pronto"></div>`;
 
   // en el paso 1 la flecha vuelve a la ficha del gato
-  document.getElementById('atras').onclick = () => { if(paso === 0){ location.href = 'gato.html?gato=' + encodeURIComponent(gato.nombre); return; } guardar(); paso--; pintar(); };
+  document.getElementById('atras').onclick = () => { if(paso === 0){ irA('gato.html?gato=' + encodeURIComponent(gato.nombre)); return; } guardar(); paso--; pintar(); };
   panel.querySelectorAll('.ayuda-btn').forEach(b => b.onclick = e => { e.preventDefault(); b.classList.toggle('abierta'); });
+  const flecha = document.getElementById('redFlecha'), menu = document.getElementById('redMenu');
+  if(flecha){
+    const abrirMenu = si => { menu.classList.toggle('abierto', si); flecha.setAttribute('aria-expanded', si); };
+    flecha.onclick = e => { e.stopPropagation(); abrirMenu(!menu.classList.contains('abierto')); };
+    menu.querySelectorAll('[data-red]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      const fb = b.dataset.red === 'facebook';
+      RESPUESTAS_ADOPCION.redTipo = b.dataset.red;
+      menu.querySelectorAll('[data-red]').forEach(x => x.classList.toggle('sel', x === b));
+      const ico = document.getElementById('redIco');
+      ico.src = `Imagenes/PAGINA/Web/ico-${fb ? 'facebook' : 'insta'}.png`; ico.alt = fb ? 'Facebook' : 'Instagram';
+      const campo = document.getElementById('c_red'); campo.placeholder = fb ? 'AmorGatuno' : '@AmorGatuno'; campo.focus();
+      abrirMenu(false);
+    });
+  }
   document.getElementById('seguir').onclick = seguir;
   const t = document.getElementById('terminos');
   if(t){ const s = document.getElementById('seguir'); s.disabled = !t.checked; t.onchange = () => { aceptoTerminos = t.checked; s.disabled = !t.checked; }; }
@@ -146,7 +174,7 @@ function seguir(){
 // con sesión iniciada: los datos de la cuenta ya vienen escritos, y sale el aviso del diseño
 const yo = Cuentas.sesion();
 if(yo){
-  Object.assign(RESPUESTAS_ADOPCION, { nombre:yo.nombre || '', correo:yo.correo || '', numero:yo.numero || '', red:yo.red || '' });
+  Object.assign(RESPUESTAS_ADOPCION, { nombre:yo.nombre || '', correo:yo.correo || '', numero:yo.numero || '', red:yo.red || '', redTipo:yo.redTipo || 'instagram' });
   if(yo.region) RESPUESTAS_ADOPCION.region = yo.region === 'Santiago' ? 'Región Metropolitana' : yo.region;
   const m = document.createElement('div');
   m.className = 'form-modal';

@@ -1,0 +1,91 @@
+/* ══════════════════════════════════════════════════════════════════
+   VERSIÓN CELULAR
+   En pantallas angostas (≤ 760 px), js/web-comun.js pone la clase "movil" en <html>
+   solo en las páginas que ya tienen su diseño de celular (ver PAGINAS_MOVIL en web-comun.js).
+   Ahí la página deja de ser un lienzo fijo de 1279 px y las cosas se acomodan una debajo de otra.
+   En el computador nada de esto se aplica.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Lienzo: ancho del celular y alto según el contenido ── */
+html.movil .lienzo{width:100%;height:auto !important;zoom:1 !important;padding:64px 0 110px}
+html.movil .lienzo::before{background-size:640px auto}
+html.movil .lienzo > section, html.movil .lienzo > footer{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:auto !important;height:auto !important}
+html.movil .titulo, html.movil .bajada{position:static !important;white-space:normal}
+html.movil .hero .boton-verde, html.movil .panel .ver-mas{position:relative !important;left:auto !important;top:auto !important;transform:none !important}
+
+/* ── Encabezado con botón de menú (hamburguesa) ── */
+html.movil .encabezado{position:fixed;height:64px;z-index:60;box-shadow:0 4px 16px rgba(23,0,0,.35)}
+html.movil .encabezado .logo{left:16px;top:8px;width:50px;height:48px}
+html.movil .hamburguesa{position:absolute;right:14px;top:10px;width:44px;height:44px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--verde)}
+html.movil .hamburguesa span{width:22px;height:3px;border-radius:2px;background:var(--cafe);transition:transform .2s, opacity .2s}
+html.movil .encabezado.abierto .hamburguesa span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+html.movil .encabezado.abierto .hamburguesa span:nth-child(2){opacity:0}
+html.movil .encabezado.abierto .hamburguesa span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+/* el menú: cerrado no se ve; abierto baja debajo del encabezado */
+html.movil .encabezado nav, html.movil .encabezado .perfil, html.movil .encabezado .botones-sesion{display:none}
+html.movil .encabezado.abierto{height:auto;padding:72px 20px 20px}
+html.movil .encabezado.abierto nav{display:flex;flex-direction:column;gap:4px;transform:none}
+html.movil .encabezado.abierto nav a{position:static !important;font-size:20px;padding:10px 12px;margin:0;border-radius:12px}
+html.movil .encabezado.abierto nav a.activo{margin:0}
+html.movil .encabezado.abierto .botones-sesion{display:flex;position:static;margin-top:14px;gap:10px}
+html.movil .encabezado.abierto .botones-sesion a{flex:1;justify-content:center;height:46px}
+html.movil .encabezado.abierto .perfil{display:flex;flex-direction:column;align-items:stretch;position:static;margin-top:14px;padding-top:14px;border-top:1px solid rgba(251,200,167,.3)}
+html.movil .encabezado.abierto .perfil-btn{pointer-events:none}
+html.movil .encabezado.abierto .menu-sesion{position:static;display:flex !important;margin-top:12px;min-width:0;box-shadow:none}
+
+/* ── Botón "Ir al catio" ── */
+html.movil .ir-catio{right:14px;bottom:18px;font-size:15px;padding:10px 16px}
+
+/* ══ PORTADA (index.html) ══ */
+/* Inicio: título, texto y botón; abajo los dos gatos con su mancha */
+html.movil .hero{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"t t" "p p" "b b" "g1 g2";justify-items:center;padding:34px 18px 10px;text-align:center}
+html.movil .hero-adornos{display:none}
+html.movil .hero h1{grid-area:t;position:static;width:auto;font-size:34px;line-height:40px}
+html.movil .hero p{grid-area:p;position:static;width:auto;margin-top:14px;font-size:15px;line-height:21px}
+html.movil .hero p br{display:none}
+html.movil .hero .boton-verde{grid-area:b;width:auto !important;padding:0 26px;height:52px;margin-top:22px;font-size:20px}
+html.movil .hero img.capa{position:static !important;width:100% !important;height:auto !important;max-height:250px;object-fit:contain;margin-top:26px;
+  background:radial-gradient(ellipse 47% 30% at 50% 66%, var(--verde) 0 98%, transparent 100%)}
+html.movil .hero img.capa:first-of-type{grid-area:g1}
+html.movil .hero img.capa:last-of-type{grid-area:g2;background:radial-gradient(ellipse 47% 30% at 50% 66%, var(--cafe-claro) 0 98%, transparent 100%)}
+
+/* Tarjetas grandes (Adopciones, Mitos, Final feliz) */
+html.movil .lienzo > .panel{margin:24px 12px 0;padding:26px 16px 28px;border-radius:20px}
+html.movil .panel .titulo{font-size:30px}
+html.movil .panel .bajada{margin-top:6px;font-size:15px;line-height:20px}
+html.movil .panel .ver-mas{margin:24px auto 0;width:130px !important;height:45px}
+html.movil .flecha-carrusel, html.movil .puntos{display:none}
+
+/* Adopciones: dos gatos por fila */
+html.movil .grilla{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+html.movil .gato{width:auto;height:auto}
+html.movil #grilla .gato:nth-child(n+7){display:none}   /* en el celular la portada muestra 6 gatos */
+html.movil .gato .foto{width:100%;height:auto;aspect-ratio:1}
+html.movil .gato .info{height:56px}
+html.movil .gato .fila{left:9px;right:8px;top:6px;gap:5px}
+html.movil .gato .nombre, html.movil .gato .edad{font-size:15px}
+html.movil .gato .genero{width:16px;height:17px}
+html.movil .gato .region{left:9px;top:30px;font-size:13px}
+
+/* Mitos: las 3 tarjetas una debajo de otra */
+html.movil #mitos .mito{position:relative;left:auto !important;top:auto;width:100%;max-width:329px;margin:56px auto 0}
+html.movil #mitos .mito:first-of-type{margin-top:46px}
+
+/* Nosotros: la gatita con su mancha arriba y el texto abajo */
+html.movil #nosotros{display:grid;justify-items:center;padding:40px 20px 0}
+html.movil #nosotros .mancha{position:static;grid-area:1/1;width:290px;height:auto;align-self:end}
+html.movil #nosotros .felicia{position:static;grid-area:1/1;width:230px;height:auto;aspect-ratio:333/387}
+html.movil #nosotros .titulo{grid-area:2/1;justify-self:start;margin-top:26px;font-size:30px}
+html.movil #nosotros .texto{position:static;grid-area:3/1;width:auto;margin-top:10px;font-size:16px;line-height:23px}
+
+/* Final feliz: las historias se deslizan de lado */
+html.movil #historias{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -16px 0;padding:0 16px 6px;-webkit-overflow-scrolling:touch}
+html.movil .historia{position:relative;left:auto !important;top:auto;flex:none;scroll-snap-align:start}
+
+/* Pie de página */
+html.movil .pie{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 20px 10px;text-align:center}
+html.movil .pie .logo-amour{position:static;transform:none;margin-bottom:18px}
+html.movil .pie h4{position:static;transform:none;margin-top:14px}
+html.movil .pie .enlaces{position:static;transform:none}
+html.movil .pie hr{position:static;width:100%;margin:22px 0 10px}
+html.movil .pie .legal{position:static;transform:none;white-space:normal;font-size:13px}

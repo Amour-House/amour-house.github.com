@@ -1,4 +1,35 @@
 'use strict';
+
+/* ── ABRIR LA PÁGINA CON DOBLE CLIC (file://) EN FIREFOX ──
+   Firefox guarda los datos (cuentas, sesión, accesibilidad) por separado para cada archivo abierto
+   desde el PC, así que al pasar de registro.html a index.html "se olvidaba" la sesión.
+   Solución: solo cuando la página se abre como archivo, al cambiar de página los datos de Amour
+   viajan en el link (después de #amour=) y la página nueva los guarda. En GitHub Pages no hace nada. */
+const LLEVAR_DATOS = location.protocol === 'file:';
+function datosAmour(){
+  const o = {};
+  try { for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(k.startsWith('amour')) o[k] = localStorage.getItem(k); } } catch(e){}
+  return o;
+}
+function conDatos(url){
+  const u = new URL(url, location.href);
+  if(!LLEVAR_DATOS || !/\.html$/i.test(u.pathname) || /(catio|editor-escenario)\.html$/i.test(u.pathname)) return u.href;
+  const ancla = u.hash.slice(1);
+  u.hash = 'amour=' + encodeURIComponent(JSON.stringify(datosAmour())) + (ancla ? '|' + ancla : '');
+  return u.href;
+}
+function irA(url){ location.href = conDatos(url); }
+if(LLEVAR_DATOS && location.hash.startsWith('#amour=')){
+  const [datos, ancla] = location.hash.slice(7).split('|');
+  try {
+    const o = JSON.parse(decodeURIComponent(datos));
+    Object.keys(localStorage).filter(k => k.startsWith('amour') && !(k in o)).forEach(k => localStorage.removeItem(k));
+    for(const k in o) localStorage.setItem(k, o[k]);
+  } catch(e){}
+  history.replaceState(null, '', location.pathname + location.search + (ancla ? '#' + ancla : ''));
+  if(typeof leerAccesibilidad === 'function'){ leerAccesibilidad(); if(typeof aplicarAccesibilidad === 'function') aplicarAccesibilidad(); }
+  if(ancla) addEventListener('load', () => document.getElementById(ancla)?.scrollIntoView());
+}
 /* ── PARTES COMUNES DE LA PÁGINA WEB (portada, adopciones, ficha de cada gato) ──
    Lista de gatos en adopción, íconos, tarjeta de gato, encabezado, pie de página
    y el achicado de la página en pantallas angostas. */
@@ -9,8 +40,8 @@
 // Si la foto no existe, sale un recuadro "Foto pronto".
 const ADOPCIONES = [
   { nombre:'Zyra',        archivo:'Zyra',       edad:'2 años', region:'Santiago',   genero:'h', foto:'Portraits/ZyraPortrait.jpg', fundacion:'PatitasCallejeras',
-    // fotos de su ficha (se cambian con los puntitos; la 2ª es de prueba, de otro gato) y textos de su ficha como en el Figma
-    fotos:['Portraits/ZyraPortrait.jpg', 'Imagenes/PAGINA/Portada/final1.jpg'],
+    // fotos de su ficha (se cambian con los puntitos) y textos de su ficha como en el Figma
+    fotos:['Portraits/ZyraPortrait.jpg', 'Imagenes/PAGINA/Gatos/Zyra2.png', 'Imagenes/PAGINA/Gatos/Zyra3.png'],
     ficha:{ historia:'Fue rescatada de una colonia de más de 30 gatos sin contacto humano.', caracter:'Es tímida pero sociable y juguetona con otros gatos.',
       esterilizado:'Sí, hace 2 meses', ideal:'Familia con experiencia con gatos tímidos', salud:'Sana, desparasitada y retrovirales negativos',
       vacunas:['Vacuna triplefelina', 'Vacuna Leucemia'], ubicacion:['San Joaquín', 'Región Metropolitana'], subido:'23 de agosto del 2026' } },
@@ -101,7 +132,7 @@ const Cuentas = {
 // las fundaciones que se registran en este navegador aparecen también en Fundaciones
 Cuentas.todas().filter(c => c.tipo === 'fundacion' && c.fundacion && !FUNDACIONES.some(f => f.nombre === c.fundacion))
   .forEach(c => FUNDACIONES.push({ nombre:c.fundacion, tipo:c.tipoPerfil || 'Fundación', region:c.region || 'Santiago',
-    disponibles:0, adoptados:0, descripcion:'Nueva en Amour.', foto:'', instagram:c.red || '', donar:'', gatosAdoptados:[] }));
+    disponibles:0, adoptados:0, descripcion:'Nueva en Amour.', foto:'', instagram:c.redTipo === 'facebook' ? '' : (c.red || ''), facebook:c.redTipo === 'facebook' ? (c.red || '') : '', donar:'', gatosAdoptados:[] }));
 
 // esquina de arriba a la derecha: tu nombre (con sesión) o los botones Regístrate / Iniciar sesión
 function ponerSesion(){
@@ -112,7 +143,21 @@ function ponerSesion(){
     const nombre = (yo.nombre || 'Mi cuenta').split(' ')[0];
     caja.className = 'perfil';
     caja.innerHTML = `<button class="perfil-btn" aria-haspopup="true">${nombre} <img src="Imagenes/Portada/usuario.png" alt=""></button>
-      <div class="menu-sesion" hidden><span>${yo.correo}</span><button id="cerrarSesion">Cerrar sesión</button></div>`;
+      <div class="menu-sesion" hidden><span>${yo.correo}</span>
+        <div class="menu-acces">
+          <p class="menu-acces-titulo">Accesibilidad</p>
+          <label class="acc-fila"><span>Daltonismo</span>
+            <select id="webDalton">
+              <option value="">Desactivado</option>
+              <option value="protanopia">Protanopia (rojo)</option>
+              <option value="deuteranopia">Deuteranopia (verde)</option>
+              <option value="tritanopia">Tritanopia (azul)</option>
+            </select></label>
+          <div class="acc-fila"><span>Tamaño de letra</span>
+            <div class="acc-letra"><button id="webMenos" aria-label="Letra más chica">A−</button><b id="webValor">100%</b><button id="webMas" aria-label="Letra más grande">A+</button></div>
+          </div>
+        </div>
+        <button id="cerrarSesion">Cerrar sesión</button></div>`;
     cab.classList.remove('sin-sesion');
   } else {
     caja.className = 'botones-sesion';
@@ -124,8 +169,63 @@ function ponerSesion(){
   if(btn){
     btn.onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; };
     document.addEventListener('click', () => { menu.hidden = true; });
-    caja.querySelector('#cerrarSesion').onclick = () => { Cuentas.salir(); location.href = 'index.html'; };
+    caja.querySelector('#cerrarSesion').onclick = () => { Cuentas.salir(); irA('index.html'); };
+    menu.addEventListener('click', e => e.stopPropagation());   // usar los controles no cierra el menú
+    const sel = caja.querySelector('#webDalton');
+    sel.onchange = () => { accDalton = sel.value; guardarAccesibilidad(); aplicarAccesibilidadWeb(); };
+    caja.querySelector('#webMenos').onclick = () => { cambiarLetra(-ACCESIBILIDAD.letraPaso); aplicarAccesibilidadWeb(); };
+    caja.querySelector('#webMas').onclick = () => { cambiarLetra(ACCESIBILIDAD.letraPaso); aplicarAccesibilidadWeb(); };
+    aplicarAccesibilidadWeb();
   }
+}
+
+/* ── ACCESIBILIDAD EN LA PÁGINA WEB ──
+   Los mismos controles del catio (js/accesibilidad.js), dentro del menú de tu nombre:
+   daltonismo y tamaño de letra. Lo que elijas se guarda y vale para el catio y la web. */
+const FILTROS_DALTONISMO = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="f-protanopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.479 0.477 0.044 0 0  0.597 -0.689 1.091 0 0  0 0 0 1 0"/></filter>
+  <filter id="f-deuteranopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.163 0.725 0.112 0 0  0.455 -0.645 1.191 0 0  0 0 0 1 0"/></filter>
+  <filter id="f-tritanopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.741 -0.407 0.666 0 0  0.075 0.585 0.340 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></svg>`;
+// textos que crecen con "Tamaño de letra" (los títulos grandes y el menú quedan igual para que no se desarme el diseño)
+const TEXTOS_ESCALABLES = '.lienzo p, .lienzo li, .lienzo label, .lienzo .chico, .lienzo .dato span, .lienzo .tipo, .lienzo .etq, .lienzo input, .lienzo select, .lienzo textarea, .lienzo .boton-verde, .lienzo .enlaces a';
+function escalarTextos(){
+  if(typeof accLetra === 'undefined') return;
+  document.documentElement.style.setProperty('--letra', accLetra);
+  if(Math.abs(accLetra - 1) < .001){   // tamaño normal: se quitan los tamaños puestos y manda el CSS
+    document.querySelectorAll('[data-fs]').forEach(el => { el.style.removeProperty('font-size'); el.style.removeProperty('--fs'); delete el.dataset.fs; });
+    return;
+  }
+  document.querySelectorAll(TEXTOS_ESCALABLES).forEach(el => {
+    if(el.closest('.encabezado')) return;
+    if(!el.dataset.fs){
+      const yo = parseFloat(getComputedStyle(el).fontSize), papa = el.parentElement ? parseFloat(getComputedStyle(el.parentElement).fontSize) : 0;
+      if(el.parentElement && el.parentElement.style.fontSize && yo === papa){ el.dataset.fs = 'hereda'; return; }   // ya crece con su papá
+      el.dataset.fs = yo;
+    }
+    if(el.dataset.fs === 'hereda') return;
+    el.style.setProperty('--fs', el.dataset.fs + 'px');
+    el.style.fontSize = 'calc(var(--fs) * var(--letra, 1))';
+  });
+}
+function aplicarAccesibilidadWeb(){
+  if(typeof accDalton === 'undefined') return;
+  const html = document.documentElement;
+  html.classList.remove('dalt-protanopia', 'dalt-deuteranopia', 'dalt-tritanopia');
+  if(accDalton) html.classList.add('dalt-' + accDalton);
+  escalarTextos();
+  const sel = document.getElementById('webDalton'), val = document.getElementById('webValor');
+  if(sel) sel.value = accDalton;
+  if(val) val.textContent = Math.round(accLetra * 100) + '%';
+  const menos = document.getElementById('webMenos'), mas = document.getElementById('webMas');
+  if(menos) menos.disabled = accLetra <= ACCESIBILIDAD.letraMin + .001;
+  if(mas) mas.disabled = accLetra >= ACCESIBILIDAD.letraMax - .001;
+}
+if(typeof ACCESIBILIDAD !== 'undefined'){
+  document.body.insertAdjacentHTML('beforeend', FILTROS_DALTONISMO);
+  // las páginas que dibujan contenido después (tarjetas, pasos del formulario…) también crecen
+  let esperando = false;
+  new MutationObserver(() => { if(esperando) return; esperando = true; requestAnimationFrame(() => { esperando = false; escalarTextos(); }); })
+    .observe(document.body, { childList:true, subtree:true });
 }
 
 const ICONO_GENERO = {
@@ -176,7 +276,7 @@ function encabezado(activo){
 function pie(top){
   return `
   <footer class="pie">
-    <img class="logo-amour" src="Imagenes/Portada/logo-amour.png" alt="Amour" style="top:${top}px">
+    <img class="logo-amour" src="Imagenes/PAGINA/Web/logo-amour-grande.png" alt="Amour" style="top:${top}px">
     <h4 style="left:265px;top:${top + 135}px">Explora</h4>
     <div class="enlaces" style="left:265px;top:${top + 163}px"><a href="adopciones.html">Adopciones</a><a href="index.html#nosotros">Nosotros</a><a href="mitos.html">Mitos</a></div>
     <h4 style="left:860px;top:${top + 135}px">Contacto</h4>
@@ -194,9 +294,58 @@ function enlacesMuertos(){
 
 // el diseño mide 1279 px de ancho (como en Figma): la página se escala para ocupar justo el ancho de la pantalla,
 // se achica en pantallas angostas y se agranda en las anchas (así no quedan bordes vacíos a los lados)
+/* ── VERSIÓN CELULAR ──
+   Las páginas de esta lista ya tienen su diseño de celular (css/movil.css). En pantallas de 760 px
+   o menos se les pone la clase "movil" y dejan de achicarse; las demás se siguen achicando completas.
+   Cuando una página nueva tenga su diseño de celular, se agrega aquí su nombre. */
+const PAGINAS_MOVIL = ['index'];
+const ANCHO_MOVIL = 760;
+function paginaActual(){ return (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '') || 'index'; }
+
 function achicarLienzo(){
   ponerSesion();
   const lienzo = document.getElementById('lienzo'); if(!lienzo) return;
-  const ajustar = () => { lienzo.style.zoom = document.documentElement.clientWidth / 1279; };
+  const tieneMovil = PAGINAS_MOVIL.includes(paginaActual());
+  // botón de menú (hamburguesa) del celular
+  const cab = document.querySelector('.encabezado');
+  if(tieneMovil && cab && !cab.querySelector('.hamburguesa')){
+    const h = document.createElement('button');
+    h.className = 'hamburguesa'; h.setAttribute('aria-label', 'Abrir menú'); h.setAttribute('aria-expanded', 'false');
+    h.innerHTML = '<span></span><span></span><span></span>';
+    h.onclick = e => { e.stopPropagation(); const abierto = cab.classList.toggle('abierto'); h.setAttribute('aria-expanded', abierto); };
+    cab.appendChild(h);
+    cab.addEventListener('click', e => { if(e.target.closest('nav a')) cab.classList.remove('abierto'); });
+  }
+  const ajustar = () => {
+    const ancho = document.documentElement.clientWidth;
+    const movil = tieneMovil && ancho <= ANCHO_MOVIL;
+    document.documentElement.classList.toggle('movil', movil);
+    if(!movil && cab) cab.classList.remove('abierto');
+    lienzo.style.zoom = movil ? 1 : ancho / 1279;
+  };
   ajustar(); addEventListener('resize', ajustar);
+  aplicarAccesibilidadWeb();   // daltonismo y letra elegidos antes (también sirve sin sesión); va después de saber si es celular
 }
+
+
+/* ── TRANSICIÓN AL CAMBIAR DE PÁGINA ──
+   Cuando se hace clic en un link a otra página de Amour, primero se desvanece el contenido
+   (clase "saliendo" en <html>, ver css/paginas.css) y después se cambia de página. */
+(function(){
+  const SALIDA_MS = 220;
+  const sinAnimacion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', e => {
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if(!a || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-nada')) return;
+    const url = new URL(a.href, location.href);
+    if(url.origin !== location.origin || !/\.html$/i.test(url.pathname)) return;
+    if(url.pathname === location.pathname && url.search === location.search) return;   // mismo lugar (por ej. #nosotros)
+    e.preventDefault();
+    if(sinAnimacion){ location.href = conDatos(url.href); return; }
+    document.documentElement.classList.add('saliendo');
+    setTimeout(() => { location.href = conDatos(url.href); }, SALIDA_MS);
+  });
+  // si vuelven con el botón "atrás" del navegador, la página tiene que verse de nuevo
+  addEventListener('pageshow', () => document.documentElement.classList.remove('saliendo'));
+})();
