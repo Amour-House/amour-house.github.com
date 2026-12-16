@@ -144,19 +144,6 @@ function ponerSesion(){
     caja.className = 'perfil';
     caja.innerHTML = `<button class="perfil-btn" aria-haspopup="true">${nombre} <img src="Imagenes/Portada/usuario.png" alt=""></button>
       <div class="menu-sesion" hidden><span>${yo.correo}</span>
-        <div class="menu-acces">
-          <p class="menu-acces-titulo">Accesibilidad</p>
-          <label class="acc-fila"><span>Daltonismo</span>
-            <select id="webDalton">
-              <option value="">Desactivado</option>
-              <option value="protanopia">Protanopia (rojo)</option>
-              <option value="deuteranopia">Deuteranopia (verde)</option>
-              <option value="tritanopia">Tritanopia (azul)</option>
-            </select></label>
-          <div class="acc-fila"><span>Tamaño de letra</span>
-            <div class="acc-letra"><button id="webMenos" aria-label="Letra más chica">A−</button><b id="webValor">100%</b><button id="webMas" aria-label="Letra más grande">A+</button></div>
-          </div>
-        </div>
         <button id="cerrarSesion">Cerrar sesión</button></div>`;
     cab.classList.remove('sin-sesion');
   } else {
@@ -170,17 +157,49 @@ function ponerSesion(){
     btn.onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; };
     document.addEventListener('click', () => { menu.hidden = true; });
     caja.querySelector('#cerrarSesion').onclick = () => { Cuentas.salir(); irA('index.html'); };
-    menu.addEventListener('click', e => e.stopPropagation());   // usar los controles no cierra el menú
-    const sel = caja.querySelector('#webDalton');
-    sel.onchange = () => { accDalton = sel.value; guardarAccesibilidad(); aplicarAccesibilidadWeb(); };
-    caja.querySelector('#webMenos').onclick = () => { cambiarLetra(-ACCESIBILIDAD.letraPaso); aplicarAccesibilidadWeb(); };
-    caja.querySelector('#webMas').onclick = () => { cambiarLetra(ACCESIBILIDAD.letraPaso); aplicarAccesibilidadWeb(); };
-    aplicarAccesibilidadWeb();
   }
+  ponerAccesibilidad(cab);
+}
+
+/* Botón de accesibilidad (el mismo monito del catio), siempre arriba a la derecha:
+   con o sin sesión. Abre un panel con daltonismo y tamaño de letra. */
+function ponerAccesibilidad(cab){
+  if(typeof ACCESIBILIDAD === 'undefined' || cab.querySelector('.acces-web')) return;
+  const caja = document.createElement('div');
+  caja.className = 'acces-web';
+  caja.innerHTML = `
+    <button class="btn-acces" id="btnAccesWeb" aria-label="Accesibilidad" title="Accesibilidad" aria-expanded="false" aria-controls="panelAccesWeb">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path d="M4.5 8.2c2.5.8 5 1.2 7.5 1.2s5-.4 7.5-1.2M12 9.6v5.2M12 14.8l-3.2 6.4M12 14.8l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="panel-acces-web" id="panelAccesWeb" hidden>
+      <p class="menu-acces-titulo">Accesibilidad</p>
+      <label class="acc-fila"><span>Daltonismo</span>
+        <select id="webDalton">
+          <option value="">Desactivado</option>
+          <option value="protanopia">Protanopia (rojo)</option>
+          <option value="deuteranopia">Deuteranopia (verde)</option>
+          <option value="tritanopia">Tritanopia (azul)</option>
+        </select></label>
+      <div class="acc-fila"><span>Tamaño de letra</span>
+        <div class="acc-letra"><button id="webMenos" aria-label="Letra más chica">A−</button><b id="webValor">100%</b><button id="webMas" aria-label="Letra más grande">A+</button></div>
+      </div>
+    </div>`;
+  cab.appendChild(caja);
+  const btn = caja.querySelector('.btn-acces'), panel = caja.querySelector('.panel-acces-web');
+  const abrir = si => { panel.hidden = !si; btn.setAttribute('aria-expanded', si); };
+  btn.onclick = e => { e.stopPropagation(); abrir(panel.hidden); };
+  panel.addEventListener('click', e => e.stopPropagation());   // usar los controles no cierra el panel
+  document.addEventListener('click', () => abrir(false));
+  addEventListener('keydown', e => { if(e.key === 'Escape') abrir(false); });
+  const sel = caja.querySelector('#webDalton');
+  sel.onchange = () => { accDalton = sel.value; guardarAccesibilidad(); aplicarAccesibilidadWeb(); };
+  caja.querySelector('#webMenos').onclick = () => { cambiarLetra(-ACCESIBILIDAD.letraPaso); aplicarAccesibilidadWeb(); };
+  caja.querySelector('#webMas').onclick = () => { cambiarLetra(ACCESIBILIDAD.letraPaso); aplicarAccesibilidadWeb(); };
+  aplicarAccesibilidadWeb();
 }
 
 /* ── ACCESIBILIDAD EN LA PÁGINA WEB ──
-   Los mismos controles del catio (js/accesibilidad.js), dentro del menú de tu nombre:
+   Los mismos controles del catio (js/accesibilidad.js), en el botón del monito arriba a la derecha:
    daltonismo y tamaño de letra. Lo que elijas se guarda y vale para el catio y la web. */
 const FILTROS_DALTONISMO = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="f-protanopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.479 0.477 0.044 0 0  0.597 -0.689 1.091 0 0  0 0 0 1 0"/></filter>
@@ -298,7 +317,7 @@ function enlacesMuertos(){
    Las páginas de esta lista ya tienen su diseño de celular (css/movil.css). En pantallas de 760 px
    o menos se les pone la clase "movil" y dejan de achicarse; las demás se siguen achicando completas.
    Cuando una página nueva tenga su diseño de celular, se agrega aquí su nombre. */
-const PAGINAS_MOVIL = ['index'];
+const PAGINAS_MOVIL = ['index', 'adopciones', 'gato', 'mitos', 'fundaciones', 'perfil', 'formulario', 'login', 'registro'];
 const ANCHO_MOVIL = 760;
 function paginaActual(){ return (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '') || 'index'; }
 

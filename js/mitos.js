@@ -66,7 +66,7 @@ function lado(i, izq){
 function pintar(){
   const m = MITOS[actual], hayMas = m.largo.length > 0 || m.fuentes.length > 0;
   const cuerpo = abierto
-    ? m.largo.map(p => `<p>${p}</p>`).join('') +
+    ? m.largo.map(p => `<p>${document.documentElement.classList.contains('movil') ? p.replace(/<br>/g, ' ') : p}</p>`).join('') +
       (m.fuentes.length ? `<div class="fuentes"><b>Fuentes:</b><ul>${m.fuentes.map(u => `<li><a href="${u}" target="_blank" rel="noopener">${u}</a></li>`).join('')}</ul></div>` : '')
     : `<p>${m.corto}</p>`;
   document.getElementById('carrusel').innerHTML = `
