@@ -33,6 +33,10 @@ html.movil .encabezado.abierto .perfil{display:flex;flex-direction:column;align-
 html.movil .encabezado.abierto .perfil-btn{pointer-events:none}
 html.movil .encabezado.abierto .menu-sesion{position:static;display:flex !important;margin-top:12px;min-width:0;box-shadow:none}
 
+/* botón de accesibilidad: al lado del botón de menú */
+html.movil .acces-web{right:66px;top:11px}
+html.movil .panel-acces-web{position:fixed;right:12px;left:12px;top:72px;width:auto}
+
 /* ── Botón "Ir al catio" ── */
 html.movil .ir-catio{right:14px;bottom:18px;font-size:15px;padding:10px 16px}
 
@@ -59,7 +63,7 @@ html.movil .flecha-carrusel, html.movil .puntos{display:none}
 /* Adopciones: dos gatos por fila */
 html.movil .grilla{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 html.movil .gato{width:auto;height:auto}
-html.movil #grilla .gato:nth-child(n+7){display:none}   /* en el celular la portada muestra 6 gatos */
+html.movil #adopciones #grilla .gato:nth-child(n+7){display:none}   /* en el celular la portada muestra 6 gatos */
 html.movil .gato .foto{width:100%;height:auto;aspect-ratio:1}
 html.movil .gato .info{height:56px}
 html.movil .gato .fila{left:9px;right:8px;top:6px;gap:5px}
@@ -89,3 +93,169 @@ html.movil .pie h4{position:static;transform:none;margin-top:14px}
 html.movil .pie .enlaces{position:static;transform:none}
 html.movil .pie hr{position:static;width:100%;margin:22px 0 10px}
 html.movil .pie .legal{position:static;transform:none;white-space:normal;font-size:13px}
+
+/* ══ PÁGINAS INTERIORES ══ */
+/* lo que está suelto en el lienzo (títulos, textos, adornos) también pasa a ir uno debajo de otro */
+html.movil .lienzo > h1, html.movil .lienzo > p{position:relative !important;left:auto !important;top:auto !important;width:auto !important;transform:none !important;padding:0 20px}
+html.movil .lienzo > section.blanco, html.movil .lienzo > section.auth{margin:16px 12px 0;padding:22px 16px 24px;border-radius:20px}
+html.movil .gato .info .fila{flex-wrap:nowrap}
+
+/* ── ADOPCIONES ── */
+html.movil .filtro{position:static;width:auto;height:auto;padding:16px;border-radius:16px}
+html.movil .filtro h1{font-size:22px}
+html.movil .filtro .controles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;align-items:end}
+html.movil .filtro label{min-width:0}
+html.movil .filtro select{width:100%}
+html.movil .filtro .cuantos{grid-column:1 / -1;margin:0;padding:0;text-align:center}
+html.movil #listado .grilla{position:static;width:auto;margin-top:18px;grid-template-columns:1fr 1fr;gap:14px}
+html.movil #listado .vacio{position:static;width:auto;margin-top:20px}
+html.movil .paginas{position:static !important;justify-content:center;flex-wrap:wrap;margin-top:22px;width:auto !important}
+
+/* ── FICHA DEL GATO ── */
+html.movil #ficha{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:start}
+html.movil #ficha > *{position:static !important;left:auto !important;top:auto !important;width:auto !important;max-width:none !important}
+html.movil #ficha .foto-grande{grid-column:1 / -1;position:relative !important;width:100% !important;height:auto;aspect-ratio:471/455;border-radius:16px;overflow:hidden}
+html.movil #ficha .foto-grande img{width:100%;height:100%;object-fit:cover}
+html.movil #ficha .puntos-foto{position:absolute !important;bottom:12px}
+html.movil #ficha h1{grid-column:1;margin-top:16px;font-size:36px;line-height:42px}
+html.movil #ficha .genero-grande{grid-column:2;grid-row:2 / span 2;align-self:center;margin-top:12px}
+html.movil #ficha .genero-grande svg{width:50px;height:54px}
+html.movil #ficha .edad-grande{grid-column:1}
+html.movil #ficha .texto{grid-column:1 / -1;margin-top:12px}
+html.movil #ficha .raya{display:none}
+html.movil #ficha .dato{grid-column:1 / -1;display:flex;align-items:center;gap:12px;margin-top:14px}
+html.movil #ficha .dato > div{max-width:none !important}
+html.movil #ficha .ico-img{width:46px;height:46px;flex:none}
+html.movil #ficha .adoptar{grid-column:1 / -1;justify-self:center;margin-top:22px;position:relative !important;width:150px !important}
+html.movil #rescate{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:6px;align-items:center}
+html.movil #rescate > *{position:static !important;left:auto !important;top:auto !important;width:auto !important;transform:none !important}
+html.movil #rescate .etq{grid-column:1 / -1}
+html.movil #rescate .etq:nth-of-type(2){margin-top:14px}
+html.movil #rescate .avatar{grid-row:span 2;width:60px !important;height:60px}
+html.movil #rescate .avatar img{width:60px;height:60px}
+html.movil #rescate .insta{justify-self:start;width:auto !important;padding-right:12px}
+html.movil #rescate .ubicacion{grid-column:1 / -1;text-align:left}
+html.movil #rescate .subido{grid-column:1 / -1;margin-top:14px;text-align:center}
+html.movil #rescate .subido{order:9}
+
+/* ── MITOS ── */
+html.movil .mitos-titulo{margin-top:22px;font-size:40px}
+html.movil .mitos-bajada{margin-top:6px;font-size:16px !important;line-height:22px}
+html.movil .mitos-linea, html.movil .mito-lado, html.movil .sombra-mito, html.movil .mito-grande .recorte{display:none}
+html.movil #carrusel{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;padding:0 12px}
+html.movil .mito-grande{position:relative !important;left:auto !important;top:auto !important;width:100% !important;height:auto !important;margin-top:190px;padding:22px 18px 22px;order:0}
+html.movil .mito-grande > *{position:relative !important;left:auto !important;top:auto !important}
+html.movil .mito-grande .foto-gato{position:absolute !important;right:14px;top:-196px !important;left:auto !important;width:150px !important;height:212px !important;object-fit:contain;object-position:bottom}
+html.movil .mito-grande h2{width:auto;padding-right:0;font-size:26px;line-height:33px}
+html.movil .mito-grande .verdad{display:inline-flex;margin-top:12px}
+html.movil .mito-grande .cuerpo{width:auto !important;margin-top:14px;font-size:17px;line-height:24px}
+html.movil .mito-grande .fuentes a{white-space:normal;word-break:break-all}
+html.movil .mito-grande .ver{display:flex;margin:18px auto 0}
+html.movil .flecha-mito{position:static !important;width:48px;height:48px;order:1}
+html.movil .flecha-mito svg{width:40px;height:40px}
+html.movil .flecha-mito:last-of-type{order:3}
+html.movil .puntos-mito{position:static !important;width:auto !important;order:2}
+
+/* ── FUNDACIONES ── */
+html.movil .lienzo:has(#aliadas){display:flex;flex-wrap:wrap;justify-content:center}
+html.movil .lienzo:has(#aliadas) > *{flex:0 0 100%}
+html.movil .fund-manchas{display:none}
+html.movil .fund-titulo{order:1;margin-top:24px;font-size:38px}
+html.movil .fund-bajada{order:2;margin-top:10px;font-size:16px !important;line-height:22px}
+html.movil img.fund-deco{order:3;position:static !important;flex:0 0 46% !important;width:46% !important;height:auto !important;max-height:230px;object-fit:contain;margin-top:14px;transform:none !important;
+  background:radial-gradient(ellipse 47% 30% at 50% 66%, var(--cafe-claro) 0 98%, transparent 100%)}
+html.movil img.fund-deco:last-of-type{background:radial-gradient(ellipse 47% 30% at 50% 66%, var(--verde) 0 98%, transparent 100%)}
+html.movil #aliadas{order:4}
+html.movil .pie{order:5}
+html.movil #aliadas h2{position:static;width:auto;font-size:28px;line-height:34px}
+html.movil #listaFund{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+html.movil a.fundacion{position:relative !important;left:auto !important;top:auto !important;width:100%;height:auto;padding:16px;display:grid;grid-template-columns:72px 1fr 1fr;column-gap:12px;align-items:center}
+html.movil a.fundacion > *{position:static !important;left:auto !important;top:auto !important;width:auto !important;max-width:none !important}
+html.movil a.fundacion:hover{transform:none}
+html.movil .fundacion .avatar{grid-row:1 / span 2;width:72px !important;height:72px;font-size:30px}
+html.movil .fundacion h3{grid-column:2 / -1;font-size:18px;line-height:24px}
+html.movil .fundacion .tipo{grid-column:2 / -1;align-self:start}
+html.movil .fundacion .num{grid-row:3;margin-top:10px;font-size:22px}
+html.movil .fundacion .num:nth-child(4){grid-column:1 / span 2}
+html.movil .fundacion .num:nth-child(6){grid-column:3}
+html.movil .fundacion .etq{grid-row:4;font-size:14px}
+html.movil .fundacion .etq:nth-child(5){grid-column:1 / span 2}
+html.movil .fundacion .etq:nth-child(7){grid-column:3}
+html.movil .fundacion .raya{grid-column:1 / -1;margin:12px 0}
+html.movil .fundacion p{grid-column:1 / -1;font-size:15px}
+
+/* ── PERFIL DE FUNDACIÓN ── */
+html.movil #perfil{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;justify-items:center;padding:26px 18px 0;text-align:center}
+html.movil #perfil > *{position:static !important;left:auto !important;top:auto !important;width:auto !important;transform:none !important}
+html.movil .perfil-avatar{grid-column:1 / -1;width:160px !important;height:160px}
+html.movil .perfil-avatar img{width:160px;height:160px}
+html.movil .perfil-nombre{grid-column:1 / -1;margin-top:14px;font-size:34px;line-height:40px;overflow-wrap:anywhere}
+html.movil .perfil-tipo{grid-column:1 / -1;font-size:22px;line-height:28px;white-space:normal}
+html.movil .perfil-num{grid-row:4;margin-top:16px;font-size:48px;line-height:56px}
+html.movil .perfil-etq{grid-row:5;font-size:22px;line-height:28px}
+html.movil .perfil-desc{grid-column:1 / -1;margin-top:20px;font-size:17px !important;line-height:25px;text-align:left}
+html.movil .perfil-raya{grid-column:1 / -1;justify-self:stretch;margin:22px 0}
+html.movil .perfil-boton{grid-column:1 / -1;justify-self:stretch;position:relative !important;width:auto !important;height:60px;line-height:60px;margin-bottom:12px;font-size:20px;padding-left:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+html.movil .perfil-boton .ico{top:9px;width:42px;height:42px}
+html.movil .perfil-boton .flecha{top:15px;width:30px;height:30px}
+html.movil .perfil-panel{grid-column:1 / -1;justify-self:stretch;margin:18px 0 0 !important;text-align:left}
+html.movil .perfil-panel > *{position:static !important;left:auto !important;top:auto !important;width:auto !important;transform:none !important}
+html.movil .perfil-panel h2{font-size:26px;line-height:32px}
+html.movil .perfil-panel .ver-todos{display:inline-flex;margin-top:10px;width:auto !important;padding:0 16px}
+html.movil .fila-gatos{display:flex;gap:12px;overflow-x:auto;margin:16px -16px 0;padding:0 16px 8px;scroll-snap-type:x mandatory}
+html.movil .fila-gatos .gato{flex:0 0 200px;width:200px;scroll-snap-align:start}
+
+/* ── FORMULARIO DE ADOPCIÓN ── */
+html.movil .form-titulo{margin-top:22px;font-size:32px !important;line-height:38px !important}
+html.movil .form-bajada{margin-top:8px;font-size:15px !important}
+html.movil #formPanel{display:flex;flex-direction:column;gap:14px}
+html.movil #formPanel > *{position:relative !important;left:auto !important;top:auto !important;width:auto !important}
+html.movil .form-foto{order:-1;height:200px !important;border-radius:16px;overflow:hidden}
+html.movil .form-foto img{width:100%;height:100%;object-fit:cover}
+html.movil .form-atras{position:absolute !important;left:16px !important;top:236px !important;width:36px !important}
+html.movil .form-seccion{padding-left:48px;min-height:34px;display:flex;align-items:center;width:auto !important}
+html.movil .pasos{align-self:center}
+html.movil .campos{display:flex !important;flex-direction:column;gap:16px}
+html.movil .campo{height:auto !important;justify-content:flex-start}
+html.movil .campo .etq-campo{width:auto !important}
+html.movil .campo .etq-campo.cortes{white-space:normal}
+html.movil .campo .etq-campo.cortes br{display:none}
+html.movil .campo input, html.movil .campo select{width:100%}
+html.movil .campo.corto input{width:90px}
+html.movil .form-seguir{align-self:flex-start}
+html.movil .form-aviso{order:9}
+
+/* ── INICIAR SESIÓN y REGÍSTRATE ── */
+html.movil .auth-manchas, html.movil .auth-deco{display:none !important}
+html.movil .lienzo > section.auth{position:relative !important;left:auto !important;top:auto !important;width:auto !important;height:auto !important;margin-top:22px;padding:22px 18px 26px}
+html.movil .auth .cabeza-auth{display:flex !important;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+html.movil .auth .cabeza-auth h1{position:static !important;font-size:28px !important;line-height:34px !important;white-space:normal !important}
+html.movil .auth .cabeza-auth img{position:static !important;width:110px !important;flex:none}
+html.movil .auth .paso, html.movil .auth .sub, html.movil .auth .acepto, html.movil .auth .acciones, html.movil .auth .elegir, html.movil .auth .campos-auth, html.movil .auth .gracias, html.movil .auth .gracias h2, html.movil .auth .gracias p{position:static !important;left:auto !important;top:auto !important;width:auto !important}
+html.movil .auth .paso{margin-top:8px}
+html.movil .auth .campos-auth{display:flex !important;flex-direction:column;gap:14px;margin-top:16px}
+html.movil .auth .campo{position:static !important;width:auto !important}
+html.movil .auth .campo input, html.movil .auth .campo select{width:100%}
+html.movil .auth .acepto{display:flex;margin-top:16px}
+html.movil .auth .elegir{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+html.movil .auth .elegir button{width:100%}
+html.movil .auth .acciones{margin-top:20px}
+html.movil .auth .aviso-auth{position:static !important}
+html.movil .auth .o{width:100% !important}
+html.movil .auth.fund .tipo-perfil{gap:12px}
+html.movil .auth .gracias{text-align:center;padding:20px 0 0}
+html.movil .auth .gracias h2{font-size:32px !important;line-height:40px !important}
+html.movil .auth .gracias p{margin-top:8px !important}
+html.movil .auth.fin .acciones.ya-dentro{flex-wrap:wrap}
+html.movil .lienzo:has(#aliadas) > section{flex-basis:calc(100% - 24px)}
+html.movil #perfil > .perfil-boton{position:relative !important}
+html.movil #perfil > .perfil-panel{height:auto !important;padding:22px 16px 24px;border-radius:20px}
+html.movil #perfil > .perfil-boton{font-size:17px;padding-right:46px}
+html.movil #formPanel > .form-atras{position:absolute !important;left:16px !important;top:236px !important;width:36px !important}
+html.movil #formPanel > .form-seccion{justify-content:flex-start}
+/* ícono de la red social pegado a la derecha del campo */
+html.movil .campo .ico-insta{left:auto;right:46px}
+html.movil .red-social .red-flecha{left:auto;right:8px}
+html.movil .red-menu{right:0}
+html.movil .auth.paso1 .acciones{margin-top:18px !important}
+html.movil .mito-grande .cuerpo p{margin-bottom:10px}

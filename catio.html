@@ -80,6 +80,10 @@
 <div class="panel-fondo" id="card" hidden>
   <div class="panel" role="dialog" aria-labelledby="cName">
     <button class="close" id="cardClose" aria-label="Cerrar">×</button>
+    <!-- botón para agendar una visita (al lado de la X): abre el calendario de js/visitas.js -->
+    <button class="btn-visita" id="btnVisita" aria-label="Agendar una visita" title="Agendar una visita">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.8h13a2.7 2.7 0 0 1 2.7 2.7v2.3H2.8V7.5a2.7 2.7 0 0 1 2.7-2.7z" fill="currentColor"/><rect x="2.8" y="4.8" width="18.4" height="16.4" rx="2.7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.6 2.6v4.2M16.4 2.6v4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="6" y="12.3" width="3" height="2.8" rx=".7" fill="currentColor"/><rect x="10.5" y="12.3" width="3" height="2.8" rx=".7" fill="currentColor"/><rect x="15" y="12.3" width="3" height="2.8" rx=".7" fill="currentColor"/><rect x="6" y="16.6" width="3" height="2.8" rx=".7" fill="currentColor"/><rect x="10.5" y="16.6" width="3" height="2.8" rx=".7" fill="currentColor"/></svg>
+    </button>
     <div class="panel-foto">
       <img id="cFoto" alt="">
       <canvas id="portrait"></canvas>
@@ -95,6 +99,41 @@
       <p class="edad" id="cEdad"></p>
     </div>
     <button class="accion" id="cardAccion">Ver edad <img class="flecha" src="Imagenes/Flecha.png" alt=""></button>
+  </div>
+</div>
+
+<!-- Agendar una visita (simulado): calendario, hora y correo. Lo maneja js/visitas.js -->
+<div class="panel-fondo" id="visita" hidden>
+  <div class="panel panel-visita" role="dialog" aria-labelledby="vTitulo">
+    <button class="close" id="visitaClose" aria-label="Cerrar">×</button>
+    <h2 id="vTitulo">Agenda una visita</h2>
+    <p class="visita-sub">Ven a conocer a <b id="vGato"></b> en persona</p>
+    <div class="calendario">
+      <div class="cal-cabeza">
+        <button class="cal-flecha" id="calAntes" aria-label="Mes anterior">‹</button>
+        <b id="calMes"></b>
+        <button class="cal-flecha" id="calDespues" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="cal-dias-semana"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="cal-dias" id="calDias"></div>
+    </div>
+    <p class="visita-etq">Hora</p>
+    <div class="horas" id="visitaHoras"></div>
+    <label class="visita-etq" for="visitaCorreo">Tu correo</label>
+    <input type="email" id="visitaCorreo" placeholder="nombre@ejemplo.com" autocomplete="email">
+    <p class="visita-aviso" id="visitaAviso"></p>
+    <button class="accion" id="visitaConfirmar" disabled>Confirmar visita</button>
+  </div>
+</div>
+
+<!-- Aviso de visita agendada -->
+<div class="panel-fondo" id="visitaOk" hidden>
+  <div class="panel panel-visita-ok" role="alertdialog" aria-labelledby="vOkTitulo">
+    <div class="visita-ok-ico">✓</div>
+    <h2 id="vOkTitulo">¡Visita agendada!</h2>
+    <p>Revisa tu correo</p>
+    <p class="visita-ok-detalle" id="visitaDetalle"></p>
+    <button class="accion" id="visitaOkCerrar">¡Listo!</button>
   </div>
 </div>
 
@@ -119,5 +158,6 @@
 <!-- El orden importa: cada archivo usa cosas de los anteriores -->
 <!-- Todo el código del catio lo carga js/carga.js en orden: primero la pantalla de carga y después el resto -->
 <script src="js/carga.js"></script>
+<script src="js/visitas.js"></script>
 </body>
 </html>

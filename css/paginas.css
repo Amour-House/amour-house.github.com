@@ -601,3 +601,23 @@ html.dalt-tritanopia body{background:#351804}
 /* botón "Ir al catio" un poco más arriba */
 .ir-catio{bottom:60px}
 @media (max-width:760px){ .ir-catio{bottom:40px} }
+
+/* ── BOTÓN DE ACCESIBILIDAD del encabezado (siempre lo más a la derecha) ── */
+.acces-web{position:absolute;right:41px;top:28px;z-index:21}
+.btn-acces{width:42px;height:42px;border-radius:50%;background:var(--verde);color:var(--cafe);display:grid;place-items:center;transition:transform .15s, background .15s}
+.btn-acces svg{width:26px;height:26px}
+.btn-acces:hover{transform:translateY(-2px)}
+.btn-acces[aria-expanded="true"]{background:var(--cafe-claro)}
+.panel-acces-web{position:absolute;right:0;top:54px;width:250px;background:var(--cafe-claro);color:var(--cafe);border-radius:14px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(23,0,0,.35)}
+.panel-acces-web[hidden]{display:none}
+.panel-acces-web .acc-fila{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px}
+.panel-acces-web select{width:100%;font:600 14px 'Host Grotesk',sans-serif;color:var(--cafe);background:#fff;border:2px solid var(--cafe);border-radius:10px;padding:6px 8px;cursor:pointer}
+.panel-acces-web .acc-letra{display:flex;align-items:center;gap:10px}
+.panel-acces-web .acc-letra button{min-width:40px;padding:6px 10px;border-radius:10px;background:var(--cafe);color:var(--cafe-claro);font-weight:700;font-size:15px}
+.panel-acces-web .acc-letra button:disabled{opacity:.35;cursor:default}
+.panel-acces-web .acc-letra b{min-width:44px;text-align:center;font-size:14px}
+/* el perfil y los botones de sesión se corren a la izquierda para dejarle espacio */
+.encabezado .perfil{right:97px}
+.botones-sesion{left:922px}
+.encabezado.sin-sesion nav{transform:translateX(-192px)}
+.encabezado:not(.sin-sesion) nav{transform:translateX(-60px)}
