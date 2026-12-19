@@ -6,6 +6,7 @@ const portrait = document.getElementById('portrait'), pctx = portrait.getContext
 
 document.querySelectorAll('[data-tool]').forEach(btn => btn.addEventListener('click', () => {
   tool = btn.dataset.tool;
+  if(tool === 'ball') avisarPelota();   // la pelota brilla y late unos segundos (js/objetos.js)
   document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b === btn));
   if(tool !== 'laser') laser.on = false;
   cv.style.cursor = tool === 'laser' ? 'none' : (tool === 'pet' || tool === 'info') ? 'default' : 'crosshair';

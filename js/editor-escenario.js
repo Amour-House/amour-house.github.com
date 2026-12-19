@@ -197,16 +197,16 @@
   render = function(){
     renderJuego();
     const g = ctx; g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    g.font = '600 13px Fredoka, sans-serif'; g.textBaseline = 'bottom';
+    g.font = '600 13px "Host Grotesk", sans-serif'; g.textBaseline = 'bottom';
     for(const id of IDS){
       const r = rectObjeto(id); if(!r) continue;
       const sel = id === elegido;
       g.lineWidth = sel ? 3 : 1.5; g.setLineDash(sel ? [] : [6, 5]);
-      g.strokeStyle = sel ? '#e8616b' : 'rgba(43,33,30,.55)';
+      g.strokeStyle = sel ? '#d2553f' : 'rgba(43,33,30,.55)';
       g.strokeRect(r.x, r.y, r.w, r.h);
       if(sel){
         const t = NOMBRES[id], tw = g.measureText(t).width + 12, ty = Math.max(r.y, 22);
-        g.setLineDash([]); g.fillStyle = '#e8616b'; g.fillRect(r.x, ty - 20, tw, 20);
+        g.setLineDash([]); g.fillStyle = '#d2553f'; g.fillRect(r.x, ty - 20, tw, 20);
         g.fillStyle = '#fff'; g.fillText(t, r.x + 6, ty - 3);
       }
     }
@@ -214,21 +214,21 @@
     cajasColision().forEach((r, i) => {
       const sel = editCajas && i === cajaSel;
       g.setLineDash(sel ? [] : [7, 5]); g.lineWidth = sel ? 3 : 2;
-      g.fillStyle = editCajas ? 'rgba(232,97,107,.32)' : 'rgba(232,97,107,.16)';
-      g.strokeStyle = editCajas ? '#e8616b' : 'rgba(232,97,107,.6)';
+      g.fillStyle = editCajas ? 'rgba(210,85,63,.32)' : 'rgba(210,85,63,.16)';
+      g.strokeStyle = editCajas ? '#d2553f' : 'rgba(210,85,63,.6)';
       g.fillRect(r.x, r.y, r.w, r.h); g.strokeRect(r.x, r.y, r.w, r.h);
       if(sel){
-        g.setLineDash([]); g.fillStyle = '#fff'; g.strokeStyle = '#e8616b'; g.lineWidth = 2;
+        g.setLineDash([]); g.fillStyle = '#fff'; g.strokeStyle = '#d2553f'; g.lineWidth = 2;
         g.fillRect(r.x + r.w - HANDLE + 2, r.y + r.h - HANDLE + 2, HANDLE - 4, HANDLE - 4);
         g.strokeRect(r.x + r.w - HANDLE + 2, r.y + r.h - HANDLE + 2, HANDLE - 4, HANDLE - 4);
       }
-      if(editCajas){ g.setLineDash([]); g.fillStyle = '#e8616b'; g.fillText('Sin paso ' + (i + 1), r.x + 5, r.y + 17); }
+      if(editCajas){ g.setLineDash([]); g.fillStyle = '#d2553f'; g.fillText('Sin paso ' + (i + 1), r.x + 5, r.y + 17); }
     });
     // dónde se paran los gatos en cada mueble (puntito amarillo)
     g.setLineDash([]);
     for(const s of spots){
       if(s.off || s.x === undefined || !['t1','t2','t3','s1','s2','bed','box'].includes(s.id)) continue;
-      g.fillStyle = '#ffd56b'; g.strokeStyle = INK; g.lineWidth = 2;
+      g.fillStyle = '#86ba26'; g.strokeStyle = INK; g.lineWidth = 2;
       g.beginPath(); g.arc(s.x, s.y - s.z, 5, 0, TAU); g.fill(); g.stroke();
     }
     g.restore();

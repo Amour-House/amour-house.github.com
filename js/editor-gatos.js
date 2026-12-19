@@ -118,7 +118,7 @@
       for(const P of PARTES) if(!elegidas[P.id] || elegidas[P.id] === DIBUJO) elegidas[P.id] = DIBUJO;
       cambioPartes();
       aviso('¡Gato armado! Míralo a la derecha');
-    } catch(e){ $('error').textContent = '⚠️ ' + e.message; $('avance').textContent = ''; armado = null; }
+    } catch(e){ $('error').textContent = '' + e.message; $('avance').textContent = ''; armado = null; }
     actualizarBotones();
   };
 
@@ -140,7 +140,7 @@
   function agregarSalud(t){ t = t.trim(); if(!t || salud.some(x => x.replace(/^!/, '') === t.replace(/^!/, ''))) return; salud.push(t); pintarSalud(); cambioFicha(); }
   $('saludNueva').onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); agregarSalud(e.target.value); e.target.value = ''; } };
   for(const r of RAPIDOS){
-    const b = document.createElement('button'); b.textContent = r[0] === '!' ? r.slice(1) + ' ⚠' : r;
+    const b = document.createElement('button'); b.textContent = r[0] === '!' ? r.slice(1) + ' (!)' : r;
     b.onclick = () => agregarSalud(r); $('rapidos').appendChild(b);
   }
   for(const id of ['nombre', 'desc', 'edad', 'region', 'personalidad', 'hogar']) $(id).addEventListener('input', cambioFicha);
@@ -174,7 +174,7 @@
     const d = document.createElement('div'); d.className = 'sonido';
     d.innerHTML = `<span>${S.nombre}</span><span class="nombres" id="son_${S.id}">—</span>
       <span><label class="boton" style="padding:3px 8px;font-size:13px">Elegir<input type="file" accept="audio/*,.wav,.mp3" ${S.varios ? 'multiple' : ''} hidden></label>
-      <button title="Escuchar">▶</button><button title="Quitar">×</button></span>`;
+      <button title="Escuchar"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button><button title="Quitar">×</button></span>`;
     const [inp] = d.querySelectorAll('input'), [play, quitar] = d.querySelectorAll('button');
     inp.onchange = () => {
       const fs = [...inp.files]; if(!fs.length) return;
@@ -210,7 +210,7 @@
   let DPR = 1, VW = 0, VH = 0, proxParpadeo = 2, parpadeando = 0;
   for(const [k, n] of ANIM_INFO) if(ANIMS[k]) $('selAnim').add(new Option(n, k, k === cur, k === cur));
   $('selAnim').onchange = e => { cur = e.target.value; t = 0; };
-  $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? '⏸ Pausa' : '▶ Reproducir'; $('play').classList.toggle('sel', playing); };
+  $('play').onclick = () => { playing = !playing; $('play').innerHTML = playing ? '<svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg> Pausa' : '<svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Reproducir'; $('play').classList.toggle('sel', playing); };
   $('zoom').oninput = e => { zoom = +e.target.value; zoomManual = true; };
   lienzo.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(1, Math.min(10, zoom*(e.deltaY < 0 ? 1.1 : 1/1.1))); $('zoom').value = zoom; zoomManual = true; }, { passive:false });
 
@@ -282,7 +282,7 @@
     return { piezas:ordenadas, imagenes, respaldo };
   }
   function pintarPartes(){
-    const opciones = () => (armado ? [[DIBUJO, '✏️ Dibujo nuevo']] : []).concat(gatosCatio.map(g => [g.nombre, g.nombre]));
+    const opciones = () => (armado ? [[DIBUJO, 'Dibujo nuevo']] : []).concat(gatosCatio.map(g => [g.nombre, g.nombre]));
     const todo = $('todoDe'); todo.innerHTML = '';
     todo.add(new Option('— elegir —', ''));
     for(const [v, t] of opciones()) todo.add(new Option(t, v));
@@ -327,7 +327,7 @@
   }
   function etiqueta(){
     const e = $('etiqueta');
-    if(!spNuevo) e.innerHTML = 'Referencia: <b>lol</b><small>Así queda un gato armado. Sube las capas y aprieta ✂️ Armar gato, o elige sus partes de otros gatos.</small>';
+    if(!spNuevo) e.innerHTML = 'Referencia: <b>lol</b><small>Así queda un gato armado. Sube las capas y aprieta Armar gato, o elige sus partes de otros gatos.</small>';
     else e.innerHTML = `<b>${($('nombre').value.trim() || 'Gato nuevo').replace(/</g, '&lt;')}</b>` + ($('comparar').checked ? '<small>En transparente: lol, para comparar</small>' : '');
   }
   $('comparar').onchange = etiqueta;
@@ -344,11 +344,11 @@
     for(let x = -Math.ceil(ox/paso)*paso; x < VW - ox; x += paso){ g.beginPath(); g.moveTo(x, -oy); g.lineTo(x, VH - oy); g.stroke(); }
     for(let y = -Math.ceil(oy/paso)*paso; y < VH - oy; y += paso){ g.beginPath(); g.moveTo(-ox, y); g.lineTo(VW - ox, y); g.stroke(); }
     g.fillStyle = 'rgba(120,80,40,.18)'; g.fillRect(-ox, 0, VW, VH - oy);
-    g.strokeStyle = '#2b211e'; g.lineWidth = 2; g.beginPath(); g.moveTo(-ox, 0); g.lineTo(VW - ox, 0); g.stroke();
+    g.strokeStyle = '#531c04'; g.lineWidth = 2; g.beginPath(); g.moveTo(-ox, 0); g.lineTo(VW - ox, 0); g.stroke();
     g.restore();
     const sp = spNuevo || spRef;
     if(!sp || !sp.ready){
-      g.fillStyle = '#2b211e'; g.font = '600 16px Fredoka, sans-serif';
+      g.fillStyle = '#531c04'; g.font = '600 16px "Host Grotesk", sans-serif';
       g.fillText(sp && sp.failed ? 'No se pudieron cargar las piezas.' : 'Cargando piezas…', 20, VH - 30); return;
     }
     const pose = muestrear(ANIMS[cur], t), ex = { parpadeo:parpadeando > 0, puntos:$('puntos').checked, radioPunto:3.6/zoom };
@@ -495,7 +495,7 @@ ${nombres.map(n => `  '${n}',`).join('\n')}
       await guardar('js/CATS/lista-gatos.js', textoLista(lista));
 
       sinGuardar = false; actualizarBotones();
-      dialogo(`¡${nombre} quedó guardado! 🐱`, `<p>Ya está en el catio: abre <b>catio.html</b> (o recárgalo con Ctrl + F5) y lo vas a ver.</p>
+      dialogo(`¡${nombre} quedó guardado!`, `<p>Ya está en el catio: abre <b>catio.html</b> (o recárgalo con Ctrl + F5) y lo vas a ver.</p>
         <p style="margin-top:8px">Para que aparezca en la página de internet, sube a GitHub estos ${escritos.length} archivos (con sus carpetas):</p>
         <ul>${escritos.map(r => `<li>${r}</li>`).join('')}</ul>`);
     } catch(e){ dialogo('No se pudo guardar', `<p>${e.message}</p>`); }

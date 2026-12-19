@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amour House · Editor de animaciones</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{ --ink:#2b211e; --paper:#fbf1de; --paper2:#fff8ea; --gold:#ffd56b; --red:#e8616b; --bg:#e9d3ae; }
+  :root{ --ink:#531c04; --paper:#fff4ec; --paper2:#ffffff; --gold:#86ba26; --red:#d2553f; --bg:#fbc8a7; }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-user-select:none;user-select:none}
+  html,body{height:100%;font-family:'Host Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-user-select:none;user-select:none}
   body{display:grid;grid-template-rows:auto 1fr auto;height:100vh}
   button,select,input{font-family:inherit;font-size:14px;color:var(--ink)}
   button{background:var(--paper2);border:2.5px solid var(--ink);border-radius:10px;padding:5px 10px;cursor:pointer;font-weight:600;white-space:nowrap}
@@ -24,14 +24,14 @@
   header label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
   #estado{font-size:13px;font-weight:600;padding:3px 8px;border-radius:8px;border:2px solid var(--ink);background:#fff}
   #estado.sucio{background:#ffe0e0}
-  #estado.ok{background:#dff5d8}
+  #estado.ok{background:#e8f3d3}
   .grow{flex:1}
 
   main{display:grid;grid-template-columns:1fr 300px;min-height:0}
   #vista{position:relative;min-height:0;overflow:hidden}
   #cv{display:block;width:100%;height:100%;cursor:grab}
   #cv.arrastrando{cursor:grabbing}
-  #info{position:absolute;left:12px;top:10px;background:rgba(255,248,234,.92);border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.35;max-width:360px;pointer-events:none}
+  #info{position:absolute;left:12px;top:10px;background:rgba(255,244,236,.92);border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.35;max-width:360px;pointer-events:none}
   #info b{font-weight:700}
 
   aside{background:var(--paper);border-left:3px solid var(--ink);overflow:auto;padding:10px 12px}
@@ -41,7 +41,7 @@
   #listaPiezas button{font-size:12.5px;padding:3px 8px;border-width:2px}
   #listaPiezas button.sel{background:var(--gold)}
   .fila{display:grid;grid-template-columns:58px 1fr 62px;align-items:center;gap:6px;margin:5px 0;font-size:13px;font-weight:600}
-  .fila input[type=range]{width:100%;accent-color:#e8616b}
+  .fila input[type=range]{width:100%;accent-color:#d2553f}
   .fila input[type=number]{width:62px;padding:2px 4px}
   .fila.oculta{display:none}
   .nota{font-size:12px;opacity:.75;line-height:1.3;margin-top:4px}
@@ -55,7 +55,7 @@
   #tiempo{font-weight:700;font-size:14px;min-width:150px}
   #tl{display:block;width:100%;height:236px;background:var(--paper2);border:2.5px solid var(--ink);border-radius:10px;cursor:pointer}
 
-  #ayuda{position:fixed;inset:0;background:rgba(43,33,30,.45);display:flex;align-items:center;justify-content:center;z-index:10}
+  #ayuda{position:fixed;inset:0;background:rgba(83,28,4,.45);display:flex;align-items:center;justify-content:center;z-index:10}
   #ayuda[hidden]{display:none}
   #ayuda .caja{background:var(--paper);border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:18px 22px;max-width:640px;max-height:85vh;overflow:auto;font-size:14.5px;line-height:1.45}
   #ayuda h2{margin-bottom:8px}
@@ -67,26 +67,41 @@
 
   /* botones para ir de un editor a otro */
   .editores{display:flex;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;flex:none}
-  .editores a{font:600 13.5px 'Fredoka',system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:5px 11px;background:var(--paper2);white-space:nowrap}
+  .editores a{font:600 13.5px 'Host Grotesk',system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:5px 11px;background:var(--paper2);white-space:nowrap}
   .editores a+a{border-left:2.5px solid var(--ink)}
   .editores a:hover{background:#fff}
   .editores a.actual{background:var(--gold);cursor:default}
+
+  /* estilo de la página principal: encabezado café, logo de Amour, íconos dibujados */
+  header{background:var(--ink) !important;border-bottom-color:var(--ink) !important}
+  header h1{color:#fbc8a7;display:flex;align-items:center;gap:8px;font-weight:800}
+  header > label, header .chk{color:#fbc8a7}
+  .logo-editor{width:26px;height:26px;object-fit:contain}
+  .ico-b{width:13px;height:13px;vertical-align:-2px}
+  button.prim,.prim{background:var(--gold);color:var(--ink)}
+
+  /* más café: paneles café oscuro con tarjetas color piel, como en la página principal */
+  aside, #form, footer, #vistaBarra{background:var(--ink) !important;color:#fbc8a7;border-color:#3a1302 !important}
+  aside section, #form section{background:#fbc8a7 !important;color:var(--ink);border:0 !important;border-radius:16px;padding:11px 12px;margin-bottom:12px}
+  #form section h2 .num{background:var(--ink);color:#fbc8a7}
+  #vistaBarra .chk, #vistaBarra label, footer label, footer #tiempo, footer span{color:#fbc8a7}
+  header{border-bottom:3px solid #3a1302 !important}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Editor de animaciones <span>♥</span></h1>
-  <nav class="editores" aria-label="Editores"><a href="editor.html" class="actual" aria-current="page">🎬 Animaciones</a><a href="editor-escenario.html">🏠 Escenario</a><a href="editor-gatos.html">🐱 Gatos</a></nav>
+  <h1>Editor de animaciones <img class="logo-editor" src="Imagenes/PAGINA/Web/icono-amour.png" alt=""></h1>
+  <nav class="editores" aria-label="Editores"><a href="editor.html" class="actual" aria-current="page">Animaciones</a><a href="editor-escenario.html">Escenario</a><a href="editor-gatos.html">Gatos</a></nav>
   <label>Gato <select id="selGato"></select></label>
   <label>Animación <select id="selAnim"></select></label>
   <span class="grow"></span>
-  <span id="estado">✓ Sin cambios</span>
-  <button id="btnGuardar" class="prim" title="Guarda js/animaciones.js (lo que usa el catio)">💾 Guardar archivo</button>
-  <button id="btnCopiar" title="Copia el contenido de animaciones.js">📋 Copiar código</button>
+  <span id="estado">Sin cambios</span>
+  <button id="btnGuardar" class="prim" title="Guarda js/animaciones.js (lo que usa el catio)">Guardar archivo</button>
+  <button id="btnCopiar" title="Copia el contenido de animaciones.js">Copiar código</button>
   <button id="btnDescartar" title="Borra el borrador y vuelve a lo que dice js/animaciones.js">↺ Descartar borrador</button>
-  <button id="btnCatio" title="Abre el catio en otra pestaña (usa el borrador en vivo)">🐾 Ver en el catio</button>
-  <button id="btnAyuda">❓ Ayuda</button>
+  <button id="btnCatio" title="Abre el catio en otra pestaña (usa el borrador en vivo)">Ver en el catio</button>
+  <button id="btnAyuda">Ayuda</button>
 </header>
 
 <main>
@@ -139,17 +154,17 @@
 
 <footer>
   <div class="barra">
-    <button id="btnInicio" title="Ir al inicio">⏮</button>
-    <button id="btnAnt" title="Clave anterior (←)">◀</button>
-    <button id="btnPlay" class="prim" title="Reproducir / pausar (Espacio)">▶ Reproducir</button>
-    <button id="btnSig" title="Clave siguiente (→)">▶</button>
+    <button id="btnInicio" title="Ir al inicio"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="3" height="15" rx="1" fill="currentColor"/><path d="M19.5 4.5v15L8 12z" fill="currentColor"/></svg></button>
+    <button id="btnAnt" title="Clave anterior (←)"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4.5v15L4.5 12z" fill="currentColor"/></svg></button>
+    <button id="btnPlay" class="prim" title="Reproducir / pausar (Espacio)"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Reproducir</button>
+    <button id="btnSig" title="Clave siguiente (→)"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
     <span id="tiempo">0.00 s</span>
     <span class="sep"></span>
-    <button id="btnClave" title="Agregar clave a la pieza elegida (K)">➕ Clave</button>
-    <button id="btnClaveTodo" title="Agregar clave a todas las piezas (Shift+K)">➕ Clave en todo</button>
-    <button id="btnCopiarPose" title="Copiar la pose actual (C)">📄 Copiar pose</button>
-    <button id="btnPegarPose" title="Pegar la pose copiada aquí (V)">📋 Pegar pose</button>
-    <button id="btnBorrarClave" title="Borrar la clave de la pieza elegida aquí (Supr)">🗑 Borrar clave</button>
+    <button id="btnClave" title="Agregar clave a la pieza elegida (K)">Clave</button>
+    <button id="btnClaveTodo" title="Agregar clave a todas las piezas (Shift+K)">Clave en todo</button>
+    <button id="btnCopiarPose" title="Copiar la pose actual (C)">Copiar pose</button>
+    <button id="btnPegarPose" title="Pegar la pose copiada aquí (V)">Pegar pose</button>
+    <button id="btnBorrarClave" title="Borrar la clave de la pieza elegida aquí (Supr)">Borrar clave</button>
     <span class="sep"></span>
     <button id="btnDeshacer" title="Deshacer (Ctrl+Z)">↶ Deshacer</button>
     <button id="btnRehacer" title="Rehacer (Ctrl+Y)">↷ Rehacer</button>
@@ -175,14 +190,14 @@
       <li>Cada pieza tiene <b>su propia fila</b> de claves. Al mover una pieza solo se crea o cambia la clave <b>de esa pieza</b>.</li>
       <li>Clic en el nombre de una fila para elegir esa pieza; clic dentro de la fila para ir a ese momento.</li>
       <li><b>Arrastra un rombo</b> para cambiar cuándo pasa esa clave (solo esa pieza).</li>
-      <li>La fila <b>Todo</b> junta las claves de todas las piezas: arrastrar uno de sus rombos mueve todas las claves de ese momento, y <b>➕ Clave en todo</b> crea una clave en cada pieza.</li>
+      <li>La fila <b>Todo</b> junta las claves de todas las piezas: arrastrar uno de sus rombos mueve todas las claves de ese momento, y <b>Clave en todo</b> crea una clave en cada pieza.</li>
       <li>Para que una animación que se repite quede pareja, la primera y la última clave deben ser parecidas: usa <b>Copiar pose</b> y <b>Pegar pose</b> (pegar pone claves en todas las piezas).</li>
       <li>Atajos: <kbd>Espacio</kbd> reproducir, <kbd>←</kbd>/<kbd>→</kbd> clave anterior/siguiente de la fila elegida, <kbd>K</kbd> clave en la pieza, <kbd>Shift+K</kbd> clave en todo, <kbd>C</kbd>/<kbd>V</kbd> copiar/pegar pose, <kbd>Supr</kbd> borrar clave, <kbd>Ctrl+Z</kbd>/<kbd>Ctrl+Y</kbd> deshacer/rehacer, <kbd>Ctrl+S</kbd> guardar.</li>
     </ul>
     <h4>Guardar</h4>
     <ul>
       <li>Todo lo que haces se guarda solo como <b>borrador</b> en este computador. Si tienes el catio abierto en otra pestaña, se actualiza <b>en vivo</b>.</li>
-      <li><b>💾 Guardar archivo</b> escribe <code>js/animaciones.js</code>. La primera vez te pide dónde: elige la carpeta <b>AmourHouse → js → animaciones.js</b> y reemplázalo. Ese archivo es el que se sube con la página.</li>
+      <li><b>Guardar archivo</b> escribe <code>js/animaciones.js</code>. La primera vez te pide dónde: elige la carpeta <b>AmourHouse → js → animaciones.js</b> y reemplázalo. Ese archivo es el que se sube con la página.</li>
       <li>Si tu navegador no permite elegir dónde guardar, se descarga el archivo: muévelo a <code>AmourHouse/js/</code> reemplazando el anterior.</li>
       <li><b>↺ Descartar borrador</b> vuelve a lo que dice el archivo.</li>
     </ul>
@@ -269,8 +284,8 @@ function cambio(){
 function estado(){
   const e = $('estado');
   if(sucio){ e.textContent = '● Cambios sin guardar en el archivo'; e.className = 'sucio'; }
-  else if(desdeBorrador){ e.textContent = '✏️ Borrador cargado (sin guardar en el archivo)'; e.className = 'sucio'; }
-  else { e.textContent = '✓ Igual al archivo'; e.className = 'ok'; }
+  else if(desdeBorrador){ e.textContent = 'Borrador cargado (sin guardar en el archivo)'; e.className = 'sucio'; }
+  else { e.textContent = 'Igual al archivo'; e.className = 'ok'; }
 }
 let toastT = 0;
 function aviso(txt){ const el = $('toast'); el.textContent = txt; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1600); }
@@ -311,7 +326,7 @@ function actualizarPanel(){
     : enClave ? `Hay una clave de ${NOMBRE[sel]} aquí: los cambios se guardan en ella.`
               : `No hay clave de ${NOMBRE[sel]} aquí: al cambiarla se crea una (solo para esta pieza).`;
   $('btnBorrarClave').disabled = !enClave;
-  $('btnPlay').textContent = playing ? '⏸ Pausa' : '▶ Reproducir';
+  $('btnPlay').innerHTML = playing ? '<svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg> Pausa' : '<svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Reproducir';
   estado();
 }
 function cambiarValor(campo, val){
@@ -408,7 +423,7 @@ $('btnGuardar').onclick = async () => {
     try{
       if(!archivo) archivo = await window.showSaveFilePicker({ suggestedName:'animaciones.js', types:[{ description:'JavaScript', accept:{ 'text/javascript':['.js'] } }] });
       const w = await archivo.createWritable(); await w.write(txt); await w.close();
-      sucio = false; desdeBorrador = false; estado(); aviso('Guardado en ' + archivo.name + ' ✓');
+      sucio = false; desdeBorrador = false; estado(); aviso('Guardado en ' + archivo.name + '');
       return;
     }catch(e){ if(e.name === 'AbortError') return; archivo = null; }
   }
@@ -439,7 +454,7 @@ function aLocal(mx, my){ const [ox, oy] = origen(); return [(mx - ox)/(zoom*(vol
 function dibujarMira(p, activa){
   const r = 9/zoom;
   g.save(); g.translate(p[0], p[1]);
-  g.lineWidth = 2/zoom; g.strokeStyle = activa ? '#e8616b' : 'rgba(43,33,30,.55)'; g.fillStyle = activa ? 'rgba(255,213,107,.85)' : 'rgba(255,255,255,.6)';
+  g.lineWidth = 2/zoom; g.strokeStyle = activa ? '#d2553f' : 'rgba(83,28,4,.55)'; g.fillStyle = activa ? 'rgba(134,186,38,.85)' : 'rgba(255,255,255,.6)';
   g.beginPath(); g.ellipse(0, 0, r*1.6, r*.7, 0, 0, Math.PI*2); g.fill(); g.stroke();
   g.beginPath(); g.moveTo(-r*2.2, 0); g.lineTo(r*2.2, 0); g.moveTo(0, -r*1.3); g.lineTo(0, r*1.3); g.stroke();
   g.restore();
@@ -449,14 +464,14 @@ function dibujarVista(){
   g.clearRect(0, 0, VW, VH);
   const [ox, oy] = origen();
   g.save(); g.translate(ox, oy);
-  g.strokeStyle = 'rgba(43,33,30,.08)'; g.lineWidth = 1;
+  g.strokeStyle = 'rgba(83,28,4,.08)'; g.lineWidth = 1;
   const paso = 10*zoom;
   for(let x = -Math.ceil(ox/paso)*paso; x < VW - ox; x += paso){ g.beginPath(); g.moveTo(x, -oy); g.lineTo(x, VH - oy); g.stroke(); }
   for(let y = -Math.ceil(oy/paso)*paso; y < VH - oy; y += paso){ g.beginPath(); g.moveTo(-ox, y); g.lineTo(VW - ox, y); g.stroke(); }
   g.fillStyle = 'rgba(120,80,40,.18)'; g.fillRect(-ox, 0, VW, VH - oy);
-  g.strokeStyle = '#2b211e'; g.lineWidth = 2; g.beginPath(); g.moveTo(-ox, 0); g.lineTo(VW - ox, 0); g.stroke();
+  g.strokeStyle = '#531c04'; g.lineWidth = 2; g.beginPath(); g.moveTo(-ox, 0); g.lineTo(VW - ox, 0); g.stroke();
   g.restore();
-  if(!sp || !sp.ready){ g.fillStyle = '#2b211e'; g.font = '600 16px Fredoka, sans-serif'; g.fillText(sp && sp.failed ? 'No se pudieron cargar las piezas de este gato.' : 'Cargando piezas…', 20, 60); return; }
+  if(!sp || !sp.ready){ g.fillStyle = '#531c04'; g.font = '600 16px "Host Grotesk", sans-serif'; g.fillText(sp && sp.failed ? 'No se pudieron cargar las piezas de este gato.' : 'Cargando piezas…', 20, 60); return; }
 
   g.save(); g.translate(ox, oy); g.scale(zoom*(voltear ? -1 : 1), zoom);
   if(cebolla && !playing){
@@ -471,12 +486,12 @@ function dibujarVista(){
   if(m){
     g.save(); g.transform(m.m.a, m.m.b, m.m.c, m.m.d, m.m.e, m.m.f);
     const esc = Math.hypot(m.m.a, m.m.b)*zoom;
-    g.setLineDash([6/esc, 4/esc]); g.strokeStyle = '#e8616b'; g.lineWidth = 2/esc; g.strokeRect(0, 0, m.w, m.h);
+    g.setLineDash([6/esc, 4/esc]); g.strokeStyle = '#d2553f'; g.lineWidth = 2/esc; g.strokeRect(0, 0, m.w, m.h);
     g.restore();
     const p = ultimo.piv[sel];
-    if(p){ g.fillStyle = '#ffd56b'; g.strokeStyle = '#2b211e'; g.lineWidth = 1.5/zoom; g.beginPath(); g.arc(p[0], p[1], 5/zoom, 0, Math.PI*2); g.fill(); g.stroke(); }
+    if(p){ g.fillStyle = '#86ba26'; g.strokeStyle = '#531c04'; g.lineWidth = 1.5/zoom; g.beginPath(); g.arc(p[0], p[1], 5/zoom, 0, Math.PI*2); g.fill(); g.stroke(); }
   }
-  if(sel === 'raiz'){ const p = ultimo.piv.raizCentro; g.fillStyle = '#ffd56b'; g.strokeStyle = '#2b211e'; g.lineWidth = 1.5/zoom; g.beginPath(); g.arc(p[0], p[1], 5/zoom, 0, Math.PI*2); g.fill(); g.stroke(); }
+  if(sel === 'raiz'){ const p = ultimo.piv.raizCentro; g.fillStyle = '#86ba26'; g.strokeStyle = '#531c04'; g.lineWidth = 1.5/zoom; g.beginPath(); g.arc(p[0], p[1], 5/zoom, 0, Math.PI*2); g.fill(); g.stroke(); }
   g.restore();
 
   const ayudaDrag = {
@@ -558,21 +573,21 @@ function dibujarTL(){
   // filas
   FILAS.forEach(([k, nom], i) => {
     const y = TL_REGLA + i*fh;
-    if(k === sel){ gt.fillStyle = 'rgba(255,213,107,.55)'; gt.fillRect(0, y, TW, fh); }
-    else if(i % 2){ gt.fillStyle = 'rgba(43,33,30,.035)'; gt.fillRect(0, y, TW, fh); }
-    gt.fillStyle = '#2b211e'; gt.font = `${k === 'todo' ? 700 : 600} 12px Fredoka, sans-serif`; gt.textAlign = 'left'; gt.textBaseline = 'middle';
+    if(k === sel){ gt.fillStyle = 'rgba(134,186,38,.55)'; gt.fillRect(0, y, TW, fh); }
+    else if(i % 2){ gt.fillStyle = 'rgba(83,28,4,.035)'; gt.fillRect(0, y, TW, fh); }
+    gt.fillStyle = '#531c04'; gt.font = `${k === 'todo' ? 700 : 600} 12px "Host Grotesk", sans-serif`; gt.textAlign = 'left'; gt.textBaseline = 'middle';
     gt.fillText(nom.replace(' (cerca)', ' ·cerca').replace(' (lejos)', ' ·lejos'), 8, y + fh/2);
-    if(k === 'todo'){ gt.strokeStyle = 'rgba(43,33,30,.3)'; gt.beginPath(); gt.moveTo(0, y + fh); gt.lineTo(TW, y + fh); gt.stroke(); }
+    if(k === 'todo'){ gt.strokeStyle = 'rgba(83,28,4,.3)'; gt.beginPath(); gt.moveTo(0, y + fh); gt.lineTo(TW, y + fh); gt.stroke(); }
   });
-  gt.strokeStyle = 'rgba(43,33,30,.25)'; gt.beginPath(); gt.moveTo(TL_ETQ - 6, 0); gt.lineTo(TL_ETQ - 6, TH); gt.stroke();
+  gt.strokeStyle = 'rgba(83,28,4,.25)'; gt.beginPath(); gt.moveTo(TL_ETQ - 6, 0); gt.lineTo(TL_ETQ - 6, TH); gt.stroke();
   // regla
   const paso = dur > 6 ? 1 : dur > 2.5 ? .5 : dur > 1 ? .25 : .1;
-  gt.font = '600 11px Fredoka, sans-serif'; gt.textAlign = 'center'; gt.textBaseline = 'alphabetic';
+  gt.font = '600 11px "Host Grotesk", sans-serif'; gt.textAlign = 'center'; gt.textBaseline = 'alphabetic';
   for(let s = 0; s <= dur + 1e-6; s += paso/5){
     const x = xDeT(s), mayor = Math.abs(s/paso - Math.round(s/paso)) < 1e-4;
-    gt.strokeStyle = mayor ? 'rgba(43,33,30,.18)' : 'rgba(43,33,30,.07)'; gt.lineWidth = 1;
+    gt.strokeStyle = mayor ? 'rgba(83,28,4,.18)' : 'rgba(83,28,4,.07)'; gt.lineWidth = 1;
     gt.beginPath(); gt.moveTo(x, mayor ? 0 : 4); gt.lineTo(x, TH); gt.stroke();
-    if(mayor){ gt.fillStyle = '#2b211e'; gt.fillText(s.toFixed(paso < .25 ? 1 : 2).replace(/0$/, '') + 's', x, 16); }
+    if(mayor){ gt.fillStyle = '#531c04'; gt.fillText(s.toFixed(paso < .25 ? 1 : 2).replace(/0$/, '') + 's', x, 16); }
   }
   // rombos
   FILAS.forEach(([k], i) => {
@@ -580,15 +595,15 @@ function dibujarTL(){
     for(const tt of tiemposDe(k)){
       const x = xDeT(tt), aqui = Math.abs(tt - t) < EPS;
       gt.beginPath(); gt.moveTo(x, y - s); gt.lineTo(x + s, y); gt.lineTo(x, y + s); gt.lineTo(x - s, y); gt.closePath();
-      gt.fillStyle = aqui ? '#ffd56b' : k === 'todo' ? '#d9cbb8' : '#fff8ea'; gt.fill();
-      gt.strokeStyle = '#2b211e'; gt.lineWidth = 1.8; gt.stroke();
+      gt.fillStyle = aqui ? '#86ba26' : k === 'todo' ? '#d9cbb8' : '#ffffff'; gt.fill();
+      gt.strokeStyle = '#531c04'; gt.lineWidth = 1.8; gt.stroke();
     }
   });
-  if(anim().loop){ gt.fillStyle = 'rgba(43,33,30,.45)'; gt.textAlign = 'right'; gt.font = '600 11px Fredoka, sans-serif'; gt.fillText('↻ se repite', TW - TL_DER, 16); }
+  if(anim().loop){ gt.fillStyle = 'rgba(83,28,4,.45)'; gt.textAlign = 'right'; gt.font = '600 11px "Host Grotesk", sans-serif'; gt.fillText('se repite', TW - TL_DER, 16); }
   // cabezal
   const x = xDeT(t);
-  gt.strokeStyle = '#e8616b'; gt.lineWidth = 2.5; gt.beginPath(); gt.moveTo(x, 0); gt.lineTo(x, TH); gt.stroke();
-  gt.fillStyle = '#e8616b'; gt.beginPath(); gt.moveTo(x - 7, 0); gt.lineTo(x + 7, 0); gt.lineTo(x, 9); gt.closePath(); gt.fill();
+  gt.strokeStyle = '#d2553f'; gt.lineWidth = 2.5; gt.beginPath(); gt.moveTo(x, 0); gt.lineTo(x, TH); gt.stroke();
+  gt.fillStyle = '#d2553f'; gt.beginPath(); gt.moveTo(x - 7, 0); gt.lineTo(x + 7, 0); gt.lineTo(x, 9); gt.closePath(); gt.fill();
   $('tiempo').textContent = `${t.toFixed(2)} s de ${dur.toFixed(2)} s`;
 }
 let tlDrag = null;

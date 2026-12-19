@@ -17,12 +17,13 @@
    editor.html). Si a una animación le faltan claves, se usa el
    movimiento hecho por código de más abajo (poseDePie).
 
-   Tecla D: muestra/oculta los puntos de unión (para revisar).
+   Tecla D (desactivada): mostraba/ocultaba los puntos de unión (para revisar).
    ========================================================= */
 
 const POSE_DE_PIE = { sit:'stand', meow:'stand', happy:'stand', groom:'stand', loaf:'lie', sleep:'lie', erizado:'stand' };
 let verPuntos = false;
-window.addEventListener('keydown', e => { if(e.key === 'd' || e.key === 'D') verPuntos = !verPuntos; });
+// (desactivado) la tecla D mostraba los puntos de unión; para volver a usarla, borra las // de la línea de abajo
+// window.addEventListener('keydown', e => { if(e.key === 'd' || e.key === 'D') verPuntos = !verPuntos; });
 
 /* ---------- animaciones ----------
    Se usan las de js/animaciones.js. Si en este computador hay un

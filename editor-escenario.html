@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Amour House · Editor de escenario</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="Imagenes/AmourIcono.png">
 <style>
-  :root{ --ink:#2b211e; --paper:#fbf1de; --paper2:#fff8ea; --gold:#ffd56b; --red:#e8616b; --bg:#e9d3ae; }
+  :root{ --ink:#531c04; --paper:#fff4ec; --paper2:#ffffff; --gold:#86ba26; --red:#d2553f; --bg:#fbc8a7; }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-user-select:none;user-select:none}
+  html,body{height:100%;font-family:'Host Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-user-select:none;user-select:none}
   body{display:flex;flex-direction:column;height:100vh;height:100dvh}
   button{font-family:inherit;font-size:14px;color:var(--ink);background:var(--paper2);border:2.5px solid var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:600;white-space:nowrap;touch-action:manipulation}
   button:hover{background:#fff}
@@ -27,13 +27,13 @@
   .modos button+button{border-left:2.5px solid var(--ink)}
   .chk{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer}
   .chk input{width:18px;height:18px;accent-color:var(--red)}
-  #estado{font-size:13px;font-weight:600;padding:3px 8px;border-radius:8px;border:2px solid var(--ink);background:#dff5d8}
+  #estado{font-size:13px;font-weight:600;padding:3px 8px;border-radius:8px;border:2px solid var(--ink);background:#e8f3d3}
   #estado.sucio{background:#ffe0e0}
   .grow{flex:1}
 
   main{flex:1;display:flex;min-height:0}
   #vista{flex:1;position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px}
-  #marco{position:relative;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 6px 0 rgba(43,33,30,.25);flex:none}
+  #marco{position:relative;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 6px 0 rgba(83,28,4,.25);flex:none}
   #marco.cel{border-radius:26px;border-width:5px}
   #juego{border:0;display:block;transform-origin:0 0;position:absolute;left:0;top:0}
 
@@ -64,25 +64,41 @@
 
   /* botones para ir de un editor a otro */
   .editores{display:flex;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;flex:none}
-  .editores a{font:600 13.5px 'Fredoka',system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:5px 11px;background:var(--paper2);white-space:nowrap}
+  .editores a{font:600 13.5px 'Host Grotesk',system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:5px 11px;background:var(--paper2);white-space:nowrap}
   .editores a+a{border-left:2.5px solid var(--ink)}
   .editores a:hover{background:#fff}
   .editores a.actual{background:var(--gold);cursor:default}
+
+  /* estilo de la página principal: encabezado café, logo de Amour, íconos dibujados */
+  header{background:var(--ink) !important;border-bottom-color:var(--ink) !important}
+  header h1{color:#fbc8a7;display:flex;align-items:center;gap:8px;font-weight:800}
+  header > label, header .chk{color:#fbc8a7}
+  .logo-editor{width:26px;height:26px;object-fit:contain}
+  .ico-b{width:13px;height:13px;vertical-align:-2px}
+  button.prim,.prim{background:var(--gold);color:var(--ink)}
+
+  /* más café: paneles café oscuro con tarjetas color piel, como en la página principal */
+  aside, #form, footer, #vistaBarra{background:var(--ink) !important;color:#fbc8a7;border-color:#3a1302 !important}
+  aside section, #form section{background:#fbc8a7 !important;color:var(--ink);border:0 !important;border-radius:16px;padding:11px 12px;margin-bottom:12px}
+  #form section h2 .num{background:var(--ink);color:#fbc8a7}
+  #vistaBarra .chk, #vistaBarra label, footer label, footer #tiempo, footer span{color:#fbc8a7}
+  header{border-bottom:3px solid #3a1302 !important}
+  #vista{background:#7a3a1c}
 </style>
 </head>
 <body>
 <header>
-  <h1>Editor de escenario <span>♥</span></h1>
-  <nav class="editores" aria-label="Editores"><a href="editor.html">🎬 Animaciones</a><a href="editor-escenario.html" class="actual" aria-current="page">🏠 Escenario</a><a href="editor-gatos.html">🐱 Gatos</a></nav>
+  <h1>Editor de escenario <img class="logo-editor" src="Imagenes/PAGINA/Web/icono-amour.png" alt=""></h1>
+  <nav class="editores" aria-label="Editores"><a href="editor.html">Animaciones</a><a href="editor-escenario.html" class="actual" aria-current="page">Escenario</a><a href="editor-gatos.html">Gatos</a></nav>
   <div class="modos">
-    <button id="modoPC" class="sel">🖥️ PC</button>
-    <button id="modoCel">📱 Celular</button>
-    <button id="modoAndroid" title="Android de 1080 × 1920 (se ve como 412 × 732 en el navegador). Usa las mismas posiciones que Celular.">📱 Android</button>
+    <button id="modoPC" class="sel">PC</button>
+    <button id="modoCel">Celular</button>
+    <button id="modoAndroid" title="Android de 1080 × 1920 (se ve como 412 × 732 en el navegador). Usa las mismas posiciones que Celular.">Android</button>
   </div>
   <label class="chk"><input type="checkbox" id="verGatos"> Ver gatos</label>
   <span class="grow"></span>
   <span id="estado">Guardado</span>
-  <button class="prim" id="guardar">💾 Guardar</button>
+  <button class="prim" id="guardar">Guardar</button>
 </header>
 <main>
   <div id="vista"><div id="marco"><iframe id="juego" src="catio.html?editar" title="Vista del catio"></iframe></div></div>
@@ -107,8 +123,8 @@
       <h3>Cajas de colisión</h3>
       <label class="chk"><input type="checkbox" id="editarCajas"> Editar cajas</label>
       <div class="fila" style="margin-top:6px">
-        <button id="cajaNueva">➕ Agregar caja</button>
-        <button id="cajaBorrar" disabled>🗑️ Borrar caja</button>
+        <button id="cajaNueva">Agregar caja</button>
+        <button id="cajaBorrar" disabled>Borrar caja</button>
       </div>
       <p class="nota" id="cajasTxt">Las cajas rojas marcan zonas del suelo por donde los gatos no caminan (los rodean). Activa "Editar cajas" para moverlas: arrástralas, y agrándalas desde el cuadradito de la esquina. PC y celular tienen sus propias cajas.</p>
     </section>
@@ -118,7 +134,7 @@
         <button id="descartar">Descartar cambios</button>
         <button id="original">Todo como al principio</button>
       </div>
-      <p class="nota">💾 Guardar crea el archivo <b>escenario-guardado.js</b>. Ponlo en la carpeta <b>js</b> de AmourHouse (reemplazando el que hay) y súbelo a GitHub. Mientras no guardes, los cambios quedan apartados aquí en este navegador.</p>
+      <p class="nota">Guardar crea el archivo <b>escenario-guardado.js</b>. Ponlo en la carpeta <b>js</b> de AmourHouse (reemplazando el que hay) y súbelo a GitHub. Mientras no guardes, los cambios quedan apartados aquí en este navegador.</p>
     </section>
   </aside>
 </main>

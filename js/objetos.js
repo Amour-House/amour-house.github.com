@@ -345,16 +345,52 @@ function drawBedFront(){
   g.strokeStyle = INK; g.lineWidth = 12*k+3; g.stroke(p); g.strokeStyle = '#7c6cc4'; g.lineWidth = 12*k; g.stroke(p);
 }
 
+/* ── Aviso de la pelota ──
+   Al elegir la herramienta "Pelota", la pelota brilla (como los objetos) y late (se agranda y achica)
+   unos segundos, para que se vea dónde está. */
+const AVISO_PELOTA = {
+  duracion:3,       // segundos que dura el aviso
+  latidos:1.6,      // latidos por segundo
+  crecer:.45,       // cuánto se agranda en cada latido (0.45 = 45 % más grande)
+};
+var avisoPelotaDesde = -1e9;
+function avisarPelota(){ avisoPelotaDesde = performance.now(); }
+
 function drawBall(){
   const k = G*depth(ball.y), r = 9*k, g = ctx;
+  const ta = (performance.now() - avisoPelotaDesde)/1000;
+  const aviso = ta >= 0 && ta < AVISO_PELOTA.duracion;
+  // fuerza del aviso: entra rápido y se apaga suave al final
+  const fuerza = aviso ? Math.min(1, ta/.15) * Math.min(1, (AVISO_PELOTA.duracion - ta)/.6) : 0;
+  const latido = aviso ? .5 - .5*Math.cos(ta*TAU*AVISO_PELOTA.latidos) : 0;
+  if(aviso){
+    // onda que sale de la pelota en cada latido
+    const fase = (ta*AVISO_PELOTA.latidos) % 1;
+    g.save(); g.globalAlpha = (1 - fase)*.9*fuerza; g.strokeStyle = BRILLO_OBJETO.color; g.lineWidth = 4.5*k; g.shadowColor = BRILLO_OBJETO.color; g.shadowBlur = 12*k*DPR;
+    g.beginPath(); g.arc(ball.x, ball.y - r, r*(1.3 + fase*2.6), 0, TAU); g.stroke(); g.restore();
+    g.save();   // se agranda desde el centro de la pelota
+    const esc = 1 + AVISO_PELOTA.crecer*latido*fuerza;
+    g.translate(ball.x, ball.y - r); g.scale(esc, esc); g.translate(-ball.x, -(ball.y - r));
+  }
   g.fillStyle = 'rgba(60,35,20,.22)'; g.beginPath(); g.ellipse(ball.x, ball.y+1, r*1.1, r*.35, 0, 0, TAU); g.fill();
   const p = new Path2D(); p.arc(ball.x, ball.y-r, r, 0, TAU);
+  if(aviso){   // brillo por detrás, igual al de los objetos
+    // halo grande y suave alrededor
+    const rh = r*(3.2 + 1.2*latido), cy = ball.y - r;
+    const halo = g.createRadialGradient(ball.x, cy, r*.6, ball.x, cy, rh);
+    halo.addColorStop(0, 'rgba(255, 226, 140, .95)'); halo.addColorStop(.45, 'rgba(255, 214, 110, .45)'); halo.addColorStop(1, 'rgba(255, 214, 110, 0)');
+    g.save(); g.globalAlpha = fuerza; g.fillStyle = halo; g.beginPath(); g.arc(ball.x, cy, rh, 0, TAU); g.fill(); g.restore();
+    // brillo pegado a la pelota, como el de los objetos pero más fuerte
+    g.save(); g.shadowColor = BRILLO_OBJETO.color; g.shadowBlur = (34 + 24*latido)*k*fuerza*DPR; g.globalAlpha = fuerza;
+    g.fillStyle = BRILLO_OBJETO.color; for(let i = 0; i < 4; i++) g.fill(p); g.restore();
+  }
   outlineFill(g, p, '#e86a8f', 2.2);
   g.save(); g.clip(p); g.translate(ball.x, ball.y-r); g.rotate(ball.rot);
   g.strokeStyle = '#ffb3c8'; g.lineWidth = 1.6;
   for(let i=-2;i<=2;i++){ g.beginPath(); g.ellipse(i*3.4*k, 0, r*.5, r*1.2, .5, 0, TAU); g.stroke(); }
   g.restore();
   g.strokeStyle = '#e86a8f'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(ball.x+r*.6, ball.y-r*.3); g.quadraticCurveTo(ball.x+r*1.8, ball.y, ball.x+r*2.4, ball.y-1); g.stroke();
+  if(aviso) g.restore();
 }
 
 /* Premio: el pescadito dibujado (Imagenes/pescado.png) */
