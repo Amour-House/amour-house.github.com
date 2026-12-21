@@ -138,13 +138,23 @@ function dibujarConBrillo(m, T, x, y0, w, hh, X, Y, e){
 const ventanaProducto = document.getElementById('producto');
 let productoAbiertoEn = 0;
 // Imagen de cada sponsor (carpeta Imagenes/SPONSOR). ancho:true = imagen horizontal, la ventana se agranda.
-// nombre = título que sale en la ventana · link = botón "Visitar sitio" (abre en otra pestaña)
+// nombre = título que sale en la ventana · desc = descripción corta debajo del título · link = botón "Visitar sitio" (abre en otra pestaña)
 const SPONSORS = {
-  poster:   { img:'Imagenes/SPONSOR/Gatofest.jpg', nombre:'Gatofest', ancho:true, link:'https://gatofest.cl/' },
-  saco1:    { img:'Imagenes/SPONSOR/bravery.png',  nombre:'Bravery: alimento seco para gatos', link:'https://bravery.cl/categoria-producto/gato/alimento-seco/' },
-  saco2:    { img:'Imagenes/SPONSOR/biofresh.png', nombre:'Biofresh Gatos Senior', link:'https://biofreshchile.cl/producto/gatos-senior/' },
-  aguaVaso: { img:'Imagenes/SPONSOR/Podgats.jpg',  nombre:'Podgats', link:'https://podgats.com/collections/todos-los-productos' },
-  churu:    { img:'Imagenes/SPONSOR/Churu.webp',   nombre:'Churu de Inaba', link:'https://inabafoods.com/product-category/cat/' },
+  poster:   { img:'Imagenes/SPONSOR/Gatofest.jpg', nombre:'Gatofest', ancho:true,
+              desc:'El festival de la adopción de gatos en Santiago: gatos rescatados que buscan un hogar, charlas sobre salud felina y tenencia responsable, y stands de emprendedores.',
+              link:'https://gatofest.cl/' },
+  saco1:    { img:'Imagenes/SPONSOR/bravery.png',  nombre:'Bravery: alimento seco para gatos',
+              desc:'Alimento seco súper premium de origen español, sin granos y con recetas de una sola proteína animal (pollo, salmón o arenque). Tiene versiones para gatitos, adultos y esterilizados.',
+              link:'https://bravery.cl/categoria-producto/gato/alimento-seco/' },
+  saco2:    { img:'Imagenes/SPONSOR/biofresh.png', nombre:'Biofresh Gatos Senior',
+              desc:'Alimento súper premium pensado para gatos mayores: alto en proteína, sin granos y hecho para cuidar su digestión, su pelaje y su salud dental.',
+              link:'https://biofreshchile.cl/producto/gatos-senior/' },
+  aguaVaso: { img:'Imagenes/SPONSOR/Podgats.jpg',  nombre:'Podgats',
+              desc:'Fuente de agua para gatos: el agua circula y pasa por un filtro, y el chorrito en movimiento los anima a tomar más. Con su diseño de vidrio, se ve bonita en cualquier rincón de la casa.',
+              link:'https://podgats.com/collections/todos-los-productos' },
+  churu:    { img:'Imagenes/SPONSOR/Churu.webp',   nombre:'Churu de Inaba',
+              desc:'Snack cremoso en tubitos que se da directo de la mano. Sirve como premio, para que tome más líquido o para ayudarle a tomar sus remedios.',
+              link:'https://inabafoods.com/product-category/cat/' },
 };
 function abrirProducto(grupo){
   if(!ventanaProducto) return;
@@ -153,6 +163,8 @@ function abrirProducto(grupo){
   if(foto){ foto.hidden = !s; if(s){ foto.src = s.img; foto.alt = s.nombre; } }
   const titulo = document.getElementById('productoTitulo'), link = document.getElementById('productoLink');
   if(titulo) titulo.textContent = s ? s.nombre : '';
+  const desc = document.getElementById('productoDesc');
+  if(desc){ desc.textContent = (s && s.desc) || ''; desc.hidden = !(s && s.desc); }
   if(link){ link.hidden = !(s && s.link); if(s && s.link) link.href = s.link; }
   ventanaProducto.querySelector('.panel-producto').classList.toggle('ancho', !!(s && s.ancho));
   ventanaProducto.hidden = false; productoAbiertoEn = performance.now();
