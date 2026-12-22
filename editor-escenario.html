@@ -129,6 +129,11 @@
       <p class="nota" id="cajasTxt">Las cajas rojas marcan zonas del suelo por donde los gatos no caminan (los rodean). Activa "Editar cajas" para moverlas: arrástralas, y agrándalas desde el cuadradito de la esquina. PC y celular tienen sus propias cajas.</p>
     </section>
     <section>
+      <h3>Tope de los gatos</h3>
+      <div class="fila"><button id="topeReiniciar">Volver al tope original</button></div>
+      <p class="nota">La línea verde del dibujo marca hasta dónde pueden subir los gatos (y la pelota). Arrástrala hacia arriba o hacia abajo para cambiarla. PC y celular tienen su propio tope.</p>
+    </section>
+    <section>
       <h3>Cambios</h3>
       <div class="fila">
         <button id="descartar">Descartar cambios</button>
@@ -153,7 +158,7 @@ const $ = id => document.getElementById(id);
 const copia = o => JSON.parse(JSON.stringify(o || {}));
 let guardado = copia(window.ESCENARIO_GUARDADO);           // lo que está en js/escenario-guardado.js
 guardado.pc = guardado.pc || {}; guardado.cel = guardado.cel || {};
-const conCajas = a => { a.colisiones = a.colisiones || {}; a.colisiones.pc = a.colisiones.pc || []; a.colisiones.cel = a.colisiones.cel || []; return a; };
+const conCajas = a => { a.colisiones = a.colisiones || {}; a.colisiones.pc = a.colisiones.pc || []; a.colisiones.cel = a.colisiones.cel || []; a.tope = a.tope || {}; return a; };
 conCajas(guardado);
 let ajustes = copia(guardado), modo = 'pc', vistaSel = 'pc', nombres = {}, elegido = null, listo = false;
 try { const b = localStorage.getItem(CLAVE); if(b) ajustes = JSON.parse(b); } catch(e){}
@@ -191,6 +196,7 @@ function hayCambios(){ return JSON.stringify(ordenar(ajustes)) !== JSON.stringif
 function ordenar(a){
   const r = {}; for(const m of ['pc','cel']){ r[m] = {}; for(const id of Object.keys(a[m] || {}).sort()) r[m][id] = a[m][id]; }
   const c = a.colisiones || {}; r.colisiones = { pc:c.pc || [], cel:c.cel || [] };
+  const t = a.tope || {}; r.tope = { pc: typeof t.pc === 'number' ? t.pc : null, cel: typeof t.cel === 'number' ? t.cel : null };
   return r;
 }
 function actualizarEstado(){
@@ -247,6 +253,7 @@ $('reiniciar').onclick = () => enviar({ tipo:'reiniciar' });
 $('editarCajas').onchange = e => { enviar({ tipo:'editarCajas', si:e.target.checked }); $('cajaBorrar').disabled = true; };
 $('cajaNueva').onclick = () => { if(!$('editarCajas').checked){ $('editarCajas').checked = true; enviar({ tipo:'editarCajas', si:true }); } enviar({ tipo:'cajaNueva' }); };
 $('cajaBorrar').onclick = () => enviar({ tipo:'cajaBorrar' });
+$('topeReiniciar').onclick = () => enviar({ tipo:'topeReiniciar' });
 $('descartar').onclick = () => {
   if(!hayCambios()) return aviso('No hay cambios sin guardar');
   if(!confirm('¿Descartar los cambios y volver a lo último guardado?')) return;
@@ -254,7 +261,7 @@ $('descartar').onclick = () => {
 };
 $('original').onclick = () => {
   if(!confirm('¿Volver TODOS los objetos (PC y celular) a donde estaban al principio?')) return;
-  ajustes = conCajas({ pc:{}, cel:{}, colisiones:copia(ajustes.colisiones) }); enviar({ tipo:'ajustes', ajustes }); actualizarEstado(); pintarLista();   // las cajas de colisión se mantienen
+  ajustes = conCajas({ pc:{}, cel:{}, colisiones:copia(ajustes.colisiones), tope:copia(ajustes.tope) }); enviar({ tipo:'ajustes', ajustes }); actualizarEstado(); pintarLista();   // las cajas de colisión se mantienen
 };
 
 // ── guardar ──
@@ -268,7 +275,9 @@ function textoArchivo(){
          '  "pc":  ' + (Object.keys(a.pc).length ? linea(a.pc) : '{}') + ',\n' +
          '  "cel": ' + (Object.keys(a.cel).length ? linea(a.cel) : '{}') + ',\n' +
          '  // cajas de colisión: zonas por donde los gatos no caminan → [x, y, ancho, alto] en píxeles del fondo\n' +
-         '  "colisiones": { "pc": ' + JSON.stringify(a.colisiones.pc) + ',\n                  "cel": ' + JSON.stringify(a.colisiones.cel) + ' }\n};\n';
+         '  "colisiones": { "pc": ' + JSON.stringify(a.colisiones.pc) + ',\n                  "cel": ' + JSON.stringify(a.colisiones.cel) + ' },\n' +
+         '  // tope de los gatos: hasta qué altura pueden subir (en píxeles del fondo, desde arriba del dibujo; null = el original)\n' +
+         '  "tope": { "pc": ' + a.tope.pc + ', "cel": ' + a.tope.cel + ' }\n};\n';
 }
 function marcarGuardado(){ guardado = copia(ajustes); actualizarEstado(); }
 $('guardar').onclick = async () => {

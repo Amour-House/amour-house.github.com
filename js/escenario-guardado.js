@@ -26,5 +26,7 @@ window.ESCENARIO_GUARDADO = {
            "sacos": { "x": 30, "y": -26, "escala": 1 } },
   // cajas de colisión: zonas por donde los gatos no caminan → [x, y, ancho, alto] en píxeles del fondo
   "colisiones": { "pc": [[1658,381,260,272],[779,259,74,239],[1211,370,145,138]],
-                  "cel": [[849,562,193,375],[696,603,148,140],[472,620,110,136]] }
+                  "cel": [[849,562,193,375],[696,603,148,140],[472,620,110,136]] },
+  // tope de los gatos: hasta qué altura pueden subir (en píxeles del fondo, desde arriba del dibujo; null = el original)
+  "tope": { "pc": 452, "cel": 706 }
 };

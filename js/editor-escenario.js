@@ -67,7 +67,7 @@
     return AJUSTES_ESCENARIO[m][id] = AJUSTES_ESCENARIO[m][id] || { x:0, y:0, escala:1 };
   }
   function limpiar(){   // quita los objetos que quedaron sin cambios
-    for(const m in AJUSTES_ESCENARIO) if(m !== 'colisiones') for(const id in AJUSTES_ESCENARIO[m]){
+    for(const m in AJUSTES_ESCENARIO) if(m !== 'colisiones' && m !== 'tope') for(const id in AJUSTES_ESCENARIO[m]){
       const a = AJUSTES_ESCENARIO[m][id];
       a.x = Math.round(a.x || 0); a.y = Math.round(a.y || 0); a.escala = Math.round((a.escala || 1)*100)/100;
       if(!a.x && !a.y && a.escala === 1) delete AJUSTES_ESCENARIO[m][id];
@@ -103,11 +103,23 @@
     listaCajas().splice(cajaSel, 1); cambiado(); elegirCaja(-1);
   }
 
+  // ── tope de los gatos: línea que se arrastra hacia arriba o abajo ──
+  // se guarda en píxeles del fondo (igual que las cajas), contando desde arriba del dibujo
+  const cercaTope = y => Math.abs(y - walkTop) <= 9;
+  function ponerTope(y){
+    const fi = fondoImg(); if(!fi) return;
+    AJUSTES_ESCENARIO.tope = AJUSTES_ESCENARIO.tope || {};
+    AJUSTES_ESCENARIO.tope[modoEscenario()] = Math.round((clamp(y, 10, floorBot - 40) - fi.y)/unidadEscenario());
+    cambiado();
+  }
+
   // ── arrastrar ──
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)*W/r.width, (e.clientY - r.top)*H/r.height]; };
   window.addEventListener('pointerdown', e => {
     if(e.target !== cv) return;
     e.stopPropagation(); e.preventDefault();
+    { const [, y] = pos(e);   // la línea del tope tiene prioridad
+      if(!editCajas && cercaTope(y)){ elegir(null); arrastre = { tope:true, p:e.pointerId }; cv.setPointerCapture(e.pointerId); return; } }
     if(editCajas){
       const [x, y] = pos(e);
       let i = cajaSel >= 0 && enHandle(cajaSel, x, y) ? cajaSel : cajaBajo(x, y);
@@ -127,6 +139,8 @@
     if(e.target !== cv && !arrastre) return;
     e.stopPropagation();
     const [x, y] = pos(e);
+    if(arrastre && arrastre.tope){ cv.style.cursor = 'ns-resize'; ponerTope(y); return; }
+    if(!arrastre && !editCajas && cercaTope(y)){ cv.style.cursor = 'ns-resize'; return; }
     if(editCajas){
       if(!arrastre || arrastre.caja === undefined){ cv.style.cursor = cajaSel >= 0 && enHandle(cajaSel, x, y) ? 'nwse-resize' : cajaBajo(x, y) >= 0 ? 'grab' : 'default'; return; }
       const c = listaCajas()[arrastre.caja]; if(!c) return;
@@ -147,6 +161,7 @@
   const soltar = e => {
     if(!arrastre) return;
     e.stopPropagation();
+    if(arrastre.tope){ arrastre = null; cambiado(); return; }
     if(arrastre.caja !== undefined){ arrastre = null; cambiado(); elegirCaja(cajaSel); return; }
     arrastre = null; limpiar(); cambiado(); elegir(elegido);
   };
@@ -187,6 +202,7 @@
     else if(m.tipo === 'cajaNueva') cajaNueva();
     else if(m.tipo === 'cajaBorrar') cajaBorrar();
     else if(m.tipo === 'gatos') mostrarGatos(!!m.ver);
+    else if(m.tipo === 'topeReiniciar'){ if(AJUSTES_ESCENARIO.tope) delete AJUSTES_ESCENARIO.tope[modoEscenario()]; cambiado(); }
     else if(m.tipo === 'mover' && elegido){ const a = ajuste(elegido); a.x += m.dx || 0; a.y += m.dy || 0; limpiar(); cambiado(); elegir(elegido); }
     else if(m.tipo === 'escala' && elegido){ ajuste(elegido).escala = m.valor; limpiar(); cambiado(); elegir(elegido); }
     else if(m.tipo === 'reiniciar' && elegido){ delete (AJUSTES_ESCENARIO[modoEscenario()] || {})[elegido]; cambiado(); elegir(elegido); }
@@ -197,7 +213,7 @@
   render = function(){
     renderJuego();
     const g = ctx; g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    g.font = '600 13px "Host Grotesk", sans-serif'; g.textBaseline = 'bottom';
+    g.font = '600 13px "Host Grotesk", sans-serif'; g.textBaseline = 'bottom'; g.textAlign = 'left';
     for(const id of IDS){
       const r = rectObjeto(id); if(!r) continue;
       const sel = id === elegido;
@@ -224,6 +240,20 @@
       }
       if(editCajas){ g.setLineDash([]); g.fillStyle = '#d2553f'; g.fillText('Sin paso ' + (i + 1), r.x + 5, r.y + 17); }
     });
+    // tope de los gatos: línea verde que se puede arrastrar
+    if(!editCajas){
+      const y = Math.round(walkTop) + .5, propio = typeof (AJUSTES_ESCENARIO.tope || {})[modoEscenario()] === 'number';
+      g.setLineDash([10, 6]); g.lineWidth = 6; g.strokeStyle = 'rgba(83,28,4,.55)';
+      g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+      g.lineWidth = 3; g.strokeStyle = '#86ba26'; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+      g.setLineDash([]);
+      const t = 'Tope de los gatos' + (propio ? '' : ' (original)') + ' · arrástralo', tw = g.measureText(t).width + 14;
+      g.fillStyle = '#86ba26'; g.strokeStyle = INK; g.lineWidth = 2;
+      const lx = Math.max(6, W/2 - tw/2), ly = y - 36;   // etiqueta centrada, encima de la manilla
+      g.beginPath(); g.roundRect(lx, ly, tw, 21, 6); g.fill(); g.stroke();
+      g.fillStyle = INK; g.fillText(t, lx + 7, ly + 17);
+      for(const hx of [W*.5]){ g.beginPath(); g.arc(hx, y, 8, 0, TAU); g.fillStyle = '#86ba26'; g.fill(); g.stroke(); }
+    }
     // dónde se paran los gatos en cada mueble (puntito amarillo)
     g.setLineDash([]);
     for(const s of spots){

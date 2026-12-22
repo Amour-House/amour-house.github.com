@@ -79,6 +79,9 @@ function layout(){
   floorTop = H*.5; floorBot = Math.min(H*.9, H-95);
   const fpPiso = fondoImg(); if(fpPiso) floorTop = clamp(fpPiso.muro + 2, H*.3, floorBot - 80);   // los gatos caminan desde donde termina la pared del dibujo
   walkTop = floorTop + 16*G;
+  // tope de los gatos (y de la pelota): si se movió la línea en el editor de escenario, se usa esa altura
+  { const tp = (AJUSTES_ESCENARIO.tope || {})[modoEscenario()], fiT = fondoImg();
+    if(typeof tp === 'number' && fiT) walkTop = clamp(fiT.y + tp*unidadEscenario(), 10, floorBot - 40); }
   const fy = f => floorTop + (floorBot-floorTop)*f;
 
   tree.x = W*.86; tree.y = fy(.36);
